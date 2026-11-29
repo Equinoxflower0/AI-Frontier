@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用DeepSeek API接入历史记录实现不限额对话 - AI 玩法教程 · AI Frontier</title>
+<title>用蚂蚁开源模型一键生成精美商品图 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-11-29
+      2026-11-30
     </div>
   </div>
 </nav>
@@ -40,13 +40,13 @@
         🔗 工具链
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★☆☆ · 3/5
+        ★★★★☆ · 4/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 30min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用DeepSeek API接入历史记录实现不限额对话</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用蚂蚁开源模型一键生成精美商品图</h1>
     
   </div>
 </header>
@@ -59,27 +59,23 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-    爱范儿 AI 应用 · A级
+    智东西 AI 工具评测 · A级
   </span>
   <span class="px-1.5 py-0.5 rounded text-xs bg-red-50 text-red-600 border border-red-200">国内</span>
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     权威媒体
   </span>
-  <a href="https://www.ifanr.com/1689869" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://zhidx.com/p/614931.html" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
     
-<div class="mb-4">
-  <div class="text-xs text-slate-500 mb-2 font-semibold">🛠 涉及工具</div>
-  <div class="flex items-center gap-1.5 flex-wrap"><span class="inline-flex items-center px-2 py-1 rounded text-xs bg-cyan-50 text-cyan-700 border border-cyan-200">DeepSeek</span></div>
-</div>
   </div>
 
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">用 DeepSeek API 接入历史对话记录，打造一个不限额、可长期记忆的私人 AI 助手。</p>
+  <p class="text-base text-slate-800 leading-relaxed">只需一张普通产品照片，借助蚂蚁开源的视觉生成模型，几分钟内就能产出可直接上架电商平台的精美商品图。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -90,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    很多用户在使用 DeepSeek 网页版时，会遇到对话长度限制或历史记录无法跨会话继承的问题。通过 API 接入并手动管理历史记录，你可以突破这些限制，实现无限轮次的连续对话，并且完全掌控数据。这个玩法适合需要长期项目讨论、角色扮演、代码调试等场景，也适合想深入理解大模型上下文机制的开发者。
+    电商卖家、自媒体和小团队常常苦于没有专业摄影棚和修图师，商品图质量直接影响转化率。蚂蚁集团近期开源了一款图像生成与编辑模型（如 Ant Group 的「百灵」多模态系列），支持通过提示词对商品图进行背景替换、光影重塑和风格化处理。智东西的评测展示了从原图到成品的完整链路，本教程将其拆解为可复现的实操步骤，帮你低成本批量产出高质量商品图。
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -100,24 +96,20 @@
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">DeepSeek 开放平台账号  <a href="https://platform.deepseek.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">用于获取 API Key，调用 DeepSeek 模型</div>
+      <div class="font-semibold text-slate-900">蚂蚁开源图像模型（如百灵 / Ant Group 多模态模型）  <a href="https://github.com/antgroup" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">核心生成引擎，用于商品图重绘与背景生成</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Python 3.8+ 环境  <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">运行脚本，管理对话历史</div>
+      <div class="font-semibold text-slate-900">ComfyUI 或 Diffusers 运行环境  <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">加载模型、编排工作流的可视化或代码工具</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">openai Python 包  <a href="https://pypi.org/project/openai/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">DeepSeek API 兼容 OpenAI SDK，用 pip install openai 安装</div>
+      <div class="font-semibold text-slate-900">商品原图（白底或简单背景） </div>
+      <div class="text-sm text-slate-600 mt-1">输入素材，建议分辨率不低于 1024×1024</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">文本编辑器或 IDE  <a href="https://code.visualstudio.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">编写和运行代码，如 VS Code、PyCharm</div>
-    </li>
-    <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">参考文章  <a href="https://www.ifanr.com/1689869" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">爱范儿 AI 应用原文，提供玩法背景</div>
+      <div class="font-semibold text-slate-900">提示词模板文档  <a href="https://zhidx.com/p/614931.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">参考智东西评测中的提示词写法</div>
     </li>
   </ul>
 </section>
@@ -130,55 +122,55 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         1
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：获取 DeepSeek API Key</h3>
-      <div class="text-base text-slate-700 leading-loose">登录 DeepSeek 开放平台，进入「API Keys」页面，点击「创建 API Key」，复制生成的密钥并妥善保存。注意：密钥只显示一次，丢失需重新创建。建议将密钥设置为环境变量，避免硬编码在代码中。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：准备商品原图并抠出主体</h3>
+      <div class="text-base text-slate-700 leading-loose">选择一张光线均匀、主体完整的商品照片，用在线抠图工具（如 remove.bg 或 SAM）去掉原背景，导出透明 PNG。确保主体边缘干净，避免毛发或透明材质残留杂边。将图片尺寸统一到 1024×1024 或模型推荐分辨率。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>免费额度有限，可先充值少量金额测试；密钥不要泄露到公开仓库。
+          💡 <span class="font-semibold">小贴士：</span>原图质量决定上限，尽量用手机后置摄像头在自然光下拍摄，避免闪光灯直射。
         </div>
     </div>
     <div id="step-2" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         2
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：安装依赖并初始化客户端</h3>
-      <div class="text-base text-slate-700 leading-loose">在终端执行 pip install openai 安装官方 SDK。然后新建 Python 文件，导入 OpenAI 类，用 api_key 和 base_url='https://api.deepseek.com' 初始化客户端。这样就能像调用 OpenAI 一样调用 DeepSeek 模型。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：部署蚂蚁开源模型与工作流</h3>
+      <div class="text-base text-slate-700 leading-loose">在本地或云端 GPU 环境安装 ComfyUI，从蚂蚁官方仓库下载模型权重并放入 models 目录。加载官方提供的商品图生成工作流（或根据评测文章中的节点配置手动搭建），确认模型能正常推理。首次运行建议用默认参数生成一张测试图验证环境。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>base_url 必须带 https://，且不要加 /v1 后缀（DeepSeek 兼容路径已内置）。
+          💡 <span class="font-semibold">小贴士：</span>显存不足 8GB 时优先使用 FP16 或量化版本，或改用云端 Colab 运行。
         </div>
     </div>
     <div id="step-3" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         3
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：设计历史记录存储结构</h3>
-      <div class="text-base text-slate-700 leading-loose">创建一个列表 messages 来保存对话历史，每条消息为 {'role': 'user'/'assistant', 'content': '文本'} 格式。每次用户输入后，将用户消息追加到列表，再调用 API 时把整个列表作为 messages 参数传入。这样模型就能看到完整上下文。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：编写提示词模板并生成背景</h3>
+      <div class="text-base text-slate-700 leading-loose">参考评测中的提示词结构：主体描述 + 场景 + 光影 + 风格 + 质量词。例如「一款白色陶瓷咖啡杯，置于浅木色桌面，晨光从左侧窗户照入，柔和阴影，极简日系风格，商业产品摄影，8K 高清」。将抠好的商品图作为条件输入，设置重绘幅度 0.4-0.6 保留商品细节，生成 4 张候选图。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>可以定期将 messages 保存到 JSON 文件，实现跨会话持久化。
+          💡 <span class="font-semibold">小贴士：</span>提示词中明确「保留商品主体不变」，并适当降低重绘幅度，防止商品变形。
         </div>
     </div>
     <div id="step-4" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         4
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：编写循环对话脚本</h3>
-      <div class="text-base text-slate-700 leading-loose">用 while True 循环接收用户输入，将输入追加到 messages，调用 client.chat.completions.create(model='deepseek-chat', messages=messages)，获取回复后追加到 messages 并打印。设置退出命令（如输入 'exit'）结束循环。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：筛选与局部修复</h3>
+      <div class="text-base text-slate-700 leading-loose">从候选图中选出构图和光影最自然的一张，检查商品边缘是否融合、logo 是否清晰。若有瑕疵，用模型的局部重绘（inpainting）功能圈选问题区域，微调提示词后重新生成该区域。重复 1-2 次直到边缘过渡自然。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>每次调用后检查返回的 usage 字段，监控 token 消耗，避免意外超支。
+          💡 <span class="font-semibold">小贴士：</span>重点检查商品与背景的接触面阴影，这是最容易穿帮的地方。
         </div>
     </div>
     <div id="step-5" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         5
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：导入历史记录并测试不限额对话</h3>
-      <div class="text-base text-slate-700 leading-loose">准备一个历史对话的 JSON 文件（格式与 messages 一致），在脚本启动时加载到 messages 列表。运行脚本，连续提问多个问题，观察模型是否能引用之前的对话内容。由于 API 按 token 计费，理论上只要余额充足，对话轮次无硬性限制。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：批量导出与尺寸适配</h3>
+      <div class="text-base text-slate-700 leading-loose">将成品图按电商平台要求导出（如主图 800×800、详情图 750 宽），用批量脚本或 ComfyUI 的批量节点一次处理多张商品图。保存时选择高质量 JPEG 或 PNG，并保留一份带透明通道的版本备用。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>如果历史记录过长，可手动截断最早的消息，或使用摘要技术压缩上下文。
+          💡 <span class="font-semibold">小贴士：</span>建立自己的提示词模板库，按品类（服饰、数码、食品）分类，后续直接套用效率翻倍。
         </div>
     </div>
   </div>
@@ -188,7 +180,7 @@
     <span class="text-3xl">✨</span> 完成后你会得到
   </h2>
   <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-base text-slate-800 leading-loose">
-    脚本运行后，你可以连续输入任意多轮对话，模型能准确记住并引用之前的所有内容，且对话历史保存在本地文件中，随时可恢复。相比网页版，你完全掌控了上下文长度和存储方式。
+    你将得到一组背景自然、光影协调、主体清晰的商品图，可直接用于淘宝、京东、小红书等平台的主图或详情页，效果接近专业摄影棚拍摄。
   </div>
 </section>
 <section id="faq" class="mb-10">
@@ -198,38 +190,38 @@
   <div class="space-y-2">
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>DeepSeek API 真的不限额吗？</span>
+        <span>没有 GPU 能玩吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">API 本身没有硬性轮次限制，但按 token 计费，余额耗尽则无法继续。只要账户有余额，就可以无限轮次对话。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以，使用云端 GPU 平台（如 AutoDL、Colab）或直接调用蚂蚁模型提供的在线 Demo/API，按量付费即可。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>历史记录太长导致 token 超限怎么办？</span>
+        <span>生成的商品图会改变产品外观吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">DeepSeek 模型有上下文窗口限制（如 64K），超出会报错。可以截断最早的消息，或使用摘要模型压缩历史，只保留关键信息。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">重绘幅度过高时可能微调细节，建议控制在 0.4-0.6，并用局部重绘修复，关键特征（logo、纹理）可先用蒙版保护。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>可以用其他模型吗？</span>
+        <span>支持哪些商品品类？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以，DeepSeek API 兼容 OpenAI 格式，只需修改 model 参数为 'deepseek-chat' 或 'deepseek-reasoner'，也可替换 base_url 使用其他兼容服务。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">模型对常见品类（杯具、鞋服、数码、化妆品）效果较好；透明材质（玻璃、水）和反光金属需要更多次调试。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>如何保证 API Key 安全？</span>
+        <span>商用有版权风险吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">将密钥存储在环境变量中，代码里用 os.getenv 读取；不要将密钥提交到 Git 仓库；定期轮换密钥。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">蚂蚁开源模型通常采用宽松许可证，但需确认具体模型卡中的商用条款；生成图建议二次修改后使用。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>对话历史如何跨设备同步？</span>
+        <span>一张图大概要多久？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">将 messages 列表保存到云存储（如数据库、对象存储），或使用网盘同步 JSON 文件，即可在多设备间共享历史。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">在 RTX 3060 级别显卡上，单张 1024 分辨率生成约 10-20 秒，批量处理时建议排队运行。</div>
     </details>
   </div>
 </section>
@@ -237,14 +229,14 @@
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">🚀</span> 进阶玩法
   </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：将历史记录存入 SQLite 数据库，实现多会话管理和快速检索。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：结合 Streamlit 或 Gradio 搭建 Web 界面，让不限额对话更易用。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：使用 LangChain 的 ConversationBufferMemory 自动管理历史，简化代码。</li></ul>
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：节日营销图——在提示词中加入「圣诞装饰」「红色礼盒」「暖色灯光」等场景词，批量生成节日主题商品图。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：模特上身图——用模型将平铺服饰图生成模特穿着效果，提示词描述模特姿态和场景，适合服装类卖家。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：多角度展示——固定商品主体，用不同提示词生成正面、侧面、细节特写等多角度图，组合成详情页。</li></ul>
 </section>
 <section class="mb-12">
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    核心在于用 API 手动维护 messages 列表，突破网页版限制，实现完全可控的无限轮次对话。
+    抠图保主体、提示词控场景、低重绘保细节，三步就能把普通照片变成电商级商品图。
   </blockquote>
 </section>
 <section class="mb-12">
@@ -254,17 +246,17 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 MarkItDown 把办公文档转成 Markdown</div>
-      <div class="text-xs text-amber-500">★★★☆☆</div>
-    </a>
-    <a href="../playground.html#play-github-play-autogen" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub AutoGen · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">微软18课从零构建AI智能体</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用MarkItDown把Office文档转成Markdown</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
     <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用LangChain搭建AI Agent工作流</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 LangChain 搭建可编排的 AI Agent 工作流</div>
+      <div class="text-xs text-amber-500">★★★☆☆</div>
+    </a>
+    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Deer-Flow搭建长任务超级智能体</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a></div>
 </section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用一行归一化修复向量相似度阈值失效 - AI 玩法教程 · AI Frontier</title>
+<title>用判断流程选对WorkBuddy扩展类型 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-11-29
+      2026-11-30
     </div>
   </div>
 </nav>
@@ -40,13 +40,13 @@
         🔗 工具链
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★☆☆ · 3/5
+        ★★★★★ · 5/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 30min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用一行归一化修复向量相似度阈值失效</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用判断流程选对WorkBuddy扩展类型</h1>
     
   </div>
 </header>
@@ -59,13 +59,13 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    博客园 AI 教程 · B级
+    掘金 AI 实战教程 · B级
   </span>
   <span class="px-1.5 py-0.5 rounded text-xs bg-red-50 text-red-600 border border-red-200">国内</span>
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://www.cnblogs.com/dawudexiaowu/p/23703439" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://juejin.cn/post/7713156703869190179" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">向量检索里相似度分数忽大忽小、阈值怎么设都不对？一行归一化就能让分数回到可解释的 0~1 区间。</p>
+  <p class="text-base text-slate-800 leading-relaxed">用 AI 工作台时，遇到「做不到」别急着装技能、专家或连接器——先跑一遍判断流程，确认是不是能力问题，再决定装哪种扩展类型。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    很多人在做 RAG 或语义搜索时，直接拿原始向量做点积或余弦相似度，结果发现分数挤成一团或者量纲爆炸，阈值根本没法设，排序也可能失效。根因是向量没有归一化：点积等于语义分乘以两个向量的范数，范数不受控，分数就不可控。本机实测原始向量点积在 11.7~36.2 之间，归一化后回到 0.232~0.734，阈值立刻变得可解释。修法只需一行代码，但入库和查询两侧都要做，否则依然对不齐。
+    很多人在 AI 工作台里一遇到任务失败，就冲动地安装各种扩展，结果装了一堆问题依旧，因为装错了类型。这篇教程给出一套可复用的判断流程：先确认「是不是能力问题」，再决定「装哪一类扩展」。掌握后能大幅减少无效安装，提升问题解决效率，尤其适合频繁使用 AI 工作台处理复杂任务的用户。
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -96,20 +96,16 @@
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Python 3.8+  <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">运行环境，用于编写归一化与检索脚本</div>
+      <div class="font-semibold text-slate-900">AI 工作台（如 WorkBuddy）  <a href="https://workbuddy.ai" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">用于执行任务并触发扩展安装判断</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">NumPy  <a href="https://numpy.org/install/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">向量计算与 L2 归一化</div>
+      <div class="font-semibold text-slate-900">浏览器（Chrome/Edge）  <a href="https://www.google.com/chrome/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">访问工作台和参考教程</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">sentence-transformers  <a href="https://www.sbert.net/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">生成文本嵌入向量（也可用 OpenAI Embedding API 替代）</div>
-    </li>
-    <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">FAISS 或 Chroma  <a href="https://github.com/facebookresearch/faiss" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">向量库，用于验证归一化前后的检索效果</div>
+      <div class="font-semibold text-slate-900">掘金 AI 实战教程原文  <a href="https://juejin.cn/post/7713156703869190179" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">参考完整判断流程和案例</div>
     </li>
   </ul>
 </section>
@@ -122,55 +118,55 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         1
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：复现问题，观察原始分数分布</h3>
-      <div class="text-base text-slate-700 leading-loose">先用 sentence-transformers 加载一个嵌入模型（如 all-MiniLM-L6-v2），把 10~20 条文本编码成向量。然后两两计算点积，打印最小值和最大值。你会看到分数跨度很大（例如 11.7~36.2），完全无法用 0.8 这种阈值来筛选。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：复现失败场景并记录错误信息</h3>
+      <div class="text-base text-slate-700 leading-loose">在工作台中执行原本失败的任务，完整记录 AI 的报错提示或卡点描述。例如「无法访问外部 API」「缺少领域知识」「无法解析 PDF」。把错误信息复制到记事本，作为后续判断依据。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>用 np.dot 计算点积即可，不要先做余弦相似度，否则会掩盖范数的影响。
+          💡 <span class="font-semibold">小贴士：</span>不要凭记忆判断，一定要看实际报错文本，很多「做不到」其实是提示词问题。
         </div>
     </div>
     <div id="step-2" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         2
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：写一行归一化函数</h3>
-      <div class="text-base text-slate-700 leading-loose">定义一个 normalize 函数：v / np.linalg.norm(v, axis=-1, keepdims=True)。注意要处理零向量，加一个极小值 eps 防止除零。这一行就是整个修复的核心。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：判断是否为「能力问题」</h3>
+      <div class="text-base text-slate-700 leading-loose">对照错误信息问自己：AI 是缺少某种执行能力（如联网、读写文件、调用 API），还是缺少知识/经验（如行业术语、公司规范），还是流程本身需要多步编排？如果错误明确指向「无法执行某操作」，就是能力问题；如果指向「不知道/不理解」，则是知识问题；如果指向「步骤太多/需要条件分支」，则是流程问题。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>keepdims=True 能保持维度，方便批量处理；eps 建议用 1e-12。
+          💡 <span class="font-semibold">小贴士：</span>能力问题通常有明确的「无法」「不支持」「权限不足」等关键词。
         </div>
     </div>
     <div id="step-3" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         3
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：入库侧统一归一化</h3>
-      <div class="text-base text-slate-700 leading-loose">在把向量写入 FAISS 或 Chroma 之前，先调用 normalize 函数处理所有文档向量。确保入库的每一个向量都是单位长度。如果你用的是 FAISS 的 IndexFlatIP，归一化后内积就等于余弦相似度。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：根据问题类型选择扩展类型</h3>
+      <div class="text-base text-slate-700 leading-loose">能力问题 → 安装「连接器」或「技能」（如联网搜索、数据库连接）；知识问题 → 安装「专家」或上传知识库；流程问题 → 使用「工作流」编排多步任务。对照工作台的扩展市场，按类型筛选，不要混装。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>批量归一化后再 add，不要逐条处理，避免遗漏。
+          💡 <span class="font-semibold">小贴士：</span>先只装一个最匹配的类型，验证有效后再考虑组合。
         </div>
     </div>
     <div id="step-4" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         4
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：查询侧同样归一化</h3>
-      <div class="text-base text-slate-700 leading-loose">用户查询编码成向量后，也必须做同样的归一化，再拿去检索。很多阈值失效的案例就是只归一化了入库侧，查询侧没做，导致两边量纲不一致。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：安装后做最小化验证</h3>
+      <div class="text-base text-slate-700 leading-loose">安装扩展后，用原任务或一个更小的测试任务验证是否解决。例如安装联网连接器后，先让 AI 查一个简单网页标题。如果问题依旧，回到第2步重新判断，而不是继续装更多扩展。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>把归一化封装成 encode_and_normalize 函数，入库和查询共用，杜绝不一致。
+          💡 <span class="font-semibold">小贴士：</span>验证时关闭其他无关扩展，避免干扰判断。
         </div>
     </div>
     <div id="step-5" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         5
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：验证分数区间与阈值</h3>
-      <div class="text-base text-slate-700 leading-loose">重新计算归一化后的点积，观察分数是否回到 0~1 附近（实测 0.232~0.734）。此时可以放心设置阈值，例如 0.5 以上为相关。再对比归一化前后的 Top-K 排序，确认排序稳定性提升。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：记录判断路径形成复用清单</h3>
+      <div class="text-base text-slate-700 leading-loose">把本次「错误信息 → 问题类型 → 扩展类型 → 验证结果」记录到笔记中，形成自己的判断清单。下次遇到类似报错，直接查清单，减少重复试错。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>用同一批 query 做 A/B 对比，记录阈值命中率和排序变化。
+          💡 <span class="font-semibold">小贴士：</span>可以用表格记录，按错误关键词索引，效率更高。
         </div>
     </div>
   </div>
@@ -180,7 +176,7 @@
     <span class="text-3xl">✨</span> 完成后你会得到
   </h2>
   <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-base text-slate-800 leading-loose">
-    归一化后，相似度分数从 11.7~36.2 收敛到 0.232~0.734，阈值可以按 0.5 左右稳定设置，Top-K 排序不再受向量范数干扰，检索结果可解释性大幅提升。
+    你能在 2 分钟内判断出问题属于能力、知识还是流程类型，并只安装对应类型的扩展，原任务成功执行，且不再盲目堆砌扩展。
   </div>
 </section>
 <section id="faq" class="mb-10">
@@ -190,31 +186,31 @@
   <div class="space-y-2">
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>为什么只归一化入库侧不够？</span>
+        <span>怎么快速区分能力问题和知识问题？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">点积是双向的，查询向量范数不受控时，分数依然会被放大或缩小，必须两侧都归一化才能让内积等价于余弦相似度。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">看报错关键词：出现「无法访问」「不支持」「权限」多为能力问题；出现「不知道」「不理解」「缺少信息」多为知识问题。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>归一化后还能用欧氏距离吗？</span>
+        <span>装了一个扩展还是不行，能继续装吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以，但单位向量下欧氏距离与余弦相似度单调对应，建议直接用内积或余弦，语义更直观。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">先别装。回到第2步重新判断，可能是类型选错或需要组合，盲目叠加会互相干扰。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>零向量怎么处理？</span>
+        <span>工作流和技能有什么区别？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">在分母加 eps（如 1e-12），避免除零；同时检查嵌入模型是否真的产出了零向量，那通常是异常输入。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">技能是单一能力（如翻译、总结），工作流是多步编排（含条件分支、循环），流程复杂时用工作流。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>所有嵌入模型都需要归一化吗？</span>
+        <span>判断流程适用于所有 AI 工作台吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">大多数模型输出未归一化向量，建议统一做；部分模型（如 OpenAI text-embedding-3）已归一化，但显式再做一次也无害。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">核心逻辑通用，但扩展名称和分类可能不同，按你所用工作台的类型映射即可。</div>
     </details>
   </div>
 </section>
@@ -222,14 +218,14 @@
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">🚀</span> 进阶玩法
   </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：在向量库层面开启归一化——FAISS 用 IndexFlatIP 前手动归一化，Chroma 可在写入前统一处理，Milvus 支持 IP 度量并建议归一化。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：把归一化封装进嵌入管道——用 LangChain 的 Embeddings 包装类，在 embed_documents 和 embed_query 里自动归一化，业务代码零改动。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：用余弦相似度替代点积——直接调用 sklearn 的 cosine_similarity，内部自动归一化，适合小规模验证，但大规模检索仍建议预归一化加内积。</li></ul>
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：把判断流程做成提示词模板，让 AI 自己分析报错并推荐扩展类型。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：团队共享判断清单，统一扩展安装规范，减少重复试错。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：结合工作流自动检测错误类型并触发对应扩展安装（需平台支持）。</li></ul>
 </section>
 <section class="mb-12">
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    向量检索阈值失效的根因是范数不受控，一行 L2 归一化并在入库与查询两侧同时执行，就能让分数回到可解释区间。
+    先判断问题类型，再装对应扩展——别让冲动安装掩盖了真正的能力缺口。
   </blockquote>
 </section>
 <section class="mb-12">
@@ -239,17 +235,17 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 MarkItDown 把办公文档转成 Markdown</div>
-      <div class="text-xs text-amber-500">★★★☆☆</div>
-    </a>
-    <a href="../playground.html#play-github-play-autogen" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub AutoGen · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">微软18课从零构建AI智能体</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用MarkItDown把Office文档转成Markdown</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
     <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用LangChain搭建AI Agent工作流</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 LangChain 搭建可编排的 AI Agent 工作流</div>
+      <div class="text-xs text-amber-500">★★★☆☆</div>
+    </a>
+    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Deer-Flow搭建长任务超级智能体</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a></div>
 </section>

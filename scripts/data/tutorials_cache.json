@@ -1,217 +1,4 @@
 {
-  "github-play-awesome-chatgpt-prompts-4f7ee941": {
-    "_sig": "f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, a|https://github.com/f/prompts.chat",
-    "tutorial": {
-      "intro": "今天带你挖一个17万星的GitHub宝藏——Awesome ChatGPT Prompts，让你直接抄作业，把ChatGPT变成你的私人专家团。",
-      "background": "这个项目原名Awesome ChatGPT Prompts，是GitHub上最火的提示词合集之一，目前已经收获超过17万颗星。它汇集了全球社区贡献的优质提示词模板，覆盖写作、编程、营销、教育、职业发展等几十个领域。你可以直接复制使用，也可以自建私有化部署，完全免费开源。对于不会写提示词、或者想快速提升ChatGPT输出质量的人来说，这就是一个现成的“提示词军火库”。",
-      "prerequisites": [
-        {
-          "name": "ChatGPT 账号",
-          "desc": "用于测试和使用提示词，免费版即可，Plus效果更佳",
-          "url": "https://chat.openai.com"
-        },
-        {
-          "name": "浏览器",
-          "desc": "访问GitHub仓库和在线版提示词库",
-          "url": "https://github.com/f/prompts.chat"
-        },
-        {
-          "name": "Git（可选）",
-          "desc": "如果你想克隆仓库到本地或自部署",
-          "url": "https://git-scm.com"
-        },
-        {
-          "name": "Node.js 或 Docker（可选）",
-          "desc": "用于自托管私有提示词库",
-          "url": "https://nodejs.org 或 https://www.docker.com"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：打开仓库，找到你需要的提示词分类",
-          "content": "访问 https://github.com/f/prompts.chat ，在README中你会看到按角色和场景分类的提示词列表，比如“Act as a Linux Terminal”“Act as a JavaScript Console”“Act as a Financial Analyst”等。点击任意提示词标题，就能看到完整的提示词内容。建议先浏览目录，找到与你当前任务最匹配的3-5个提示词。",
-          "tip": "不要贪多，先选一个最贴近你需求的提示词，直接复制到ChatGPT里试效果。"
-        },
-        {
-          "title": "第2步：复制提示词并粘贴到ChatGPT",
-          "content": "在GitHub页面点击提示词旁边的复制按钮，或者手动选中提示词全文（通常以“I want you to act as...”开头）。打开ChatGPT新对话，把提示词粘贴进去，然后按回车发送。ChatGPT会回复“OK”或类似确认，表示它已经进入角色。",
-          "tip": "如果提示词里有占位符如[主题]、[语言]，先替换成你的具体内容再发送。"
-        },
-        {
-          "title": "第3步：补充你的具体任务，获取专业输出",
-          "content": "在ChatGPT确认角色后，直接输入你的具体问题或任务。例如你用了“Act as a Financial Analyst”，就可以输入“帮我分析一下特斯拉2024年Q1财报的关键风险点”。ChatGPT会按照提示词设定的专业身份和输出格式来回答。如果输出不够满意，可以追加“请更详细”“用表格呈现”等指令。",
-          "tip": "把ChatGPT的第一次回复当作草稿，用“继续”“优化”“换一种风格”来迭代，效果会更好。"
-        },
-        {
-          "title": "第4步：收藏和整理你的常用提示词",
-          "content": "在GitHub仓库里，你可以给喜欢的提示词点Star，或者把内容复制到自己的Notion、飞书、Obsidian等笔记工具中，按“写作”“编程”“营销”等标签分类。建议建立一个“提示词库”文档，每次用完后记录效果和修改版本，形成自己的提示词资产。",
-          "tip": "用浏览器书签直接收藏GitHub上具体提示词的锚点链接，下次一键直达。"
-        },
-        {
-          "title": "第5步（可选）：自托管私有提示词库",
-          "content": "如果你在团队内使用，或者想完全私有化，可以克隆仓库并自部署。仓库提供了Docker和Node.js两种方式。基本命令：git clone https://github.com/f/prompts.chat.git，然后进入目录，运行docker compose up 或 npm install && npm run dev。部署后你就能在内网访问自己的提示词库，数据完全私有。",
-          "tip": "自托管适合企业内部分享，但需要一定的运维基础；个人用户直接用GitHub在线版就够了。"
-        }
-      ],
-      "expected_result": "你能够快速找到并复制高质量的ChatGPT提示词，让ChatGPT以特定专家身份（如财务分析师、Linux终端、面试官）与你对话，输出专业、结构化的内容。同时你拥有一个可随时查阅的提示词库，甚至能自建私有版本供团队使用。",
-      "faq": [
-        {
-          "q": "这些提示词是免费的吗？",
-          "a": "完全免费且开源，你可以随意使用、修改和分享，甚至商用。"
-        },
-        {
-          "q": "我需要会写代码才能用吗？",
-          "a": "不需要。99%的提示词都是纯文本，复制粘贴到ChatGPT即可，只有自托管才需要一点技术基础。"
-        },
-        {
-          "q": "提示词用中文还是英文？",
-          "a": "原版提示词大多是英文，但你可以直接翻译成中文使用，ChatGPT同样能理解。建议保留英文角色设定，任务描述用中文。"
-        },
-        {
-          "q": "为什么我用了提示词效果不好？",
-          "a": "可能是任务描述不够具体，或者模型版本不同。尝试补充背景信息、指定输出格式，或换用GPT-4。"
-        },
-        {
-          "q": "如何贡献自己的提示词？",
-          "a": "在GitHub仓库提交Pull Request，按照贡献指南添加你的提示词即可，被合并后全球用户都能看到。"
-        }
-      ],
-      "variants": [
-        "变体1：把提示词改造成“系统提示词”用于自定义GPT或API调用，让AI长期保持某个角色。",
-        "变体2：组合多个提示词形成工作流，例如先用“Act as a Market Researcher”做调研，再用“Act as a Copywriter”写文案。",
-        "变体3：基于Awesome ChatGPT Prompts的模板，用变量替换生成自己的提示词生成器，批量生产针对不同场景的提示词。"
-      ],
-      "summary": "把17万星的提示词宝库当成你的AI外脑，复制、微调、迭代，让ChatGPT瞬间变成任何领域的专家。"
-    },
-    "generated_at": "2026-09-12T03:38:58.372154+00:00",
-    "play_meta": {
-      "title_zh": "17万星的ChatGPT提示词宝库",
-      "title_en": "f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, a",
-      "source_id": "github-play-awesome-chatgpt-prompts",
-      "source_name": "GitHub Awesome ChatGPT Prompts",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "prompt",
-      "difficulty": 4,
-      "time_estimate": "5min",
-      "tools": [
-        "ChatGPT"
-      ],
-      "link": "https://github.com/f/prompts.chat",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 8.5
-    }
-  },
-  "github-play-awesome-chatgpt-prompts-a76616d3": {
-    "_sig": "jamez-bondos/awesome-gpt4o-images: Awesome curated collection of images and prom|https://github.com/jamez-bondos/awesome-gpt4o-images",
-    "tutorial": {
-      "intro": "想用 GPT-4o 和 Sora 生成惊艳图片却不知道怎么写提示词？这个 8141 星的 GitHub 合集直接给你现成模板，复制粘贴就能出神图。",
-      "background": "GPT-4o 和 gpt-image-1 的图像生成能力很强，但很多人卡在“不知道怎么写提示词”。GitHub 上的 Awesome GPT-4o Images 项目收集了大量由 GPT-4o 和 Sora 生成的图片及其对应提示词，覆盖写实、插画、3D、海报、表情包等风格。你可以把它当作一个“提示词图书馆”，按风格或场景找到喜欢的图，直接复用它的 prompt，再微调成自己的版本。适合设计师、自媒体运营、AI 绘画爱好者和想快速出图但不想从零写提示词的人。",
-      "prerequisites": [
-        {
-          "name": "ChatGPT（含 GPT-4o 图像生成）",
-          "desc": "用于输入提示词并生成图片，需 Plus/Pro 或 Team 订阅",
-          "url": "https://chatgpt.com"
-        },
-        {
-          "name": "Sora（可选）",
-          "desc": "用于生成视频或更高级的图像变体，需相应订阅",
-          "url": "https://sora.com"
-        },
-        {
-          "name": "GitHub 账号（可选）",
-          "desc": "用于收藏、fork 或提交自己的提示词到合集",
-          "url": "https://github.com"
-        },
-        {
-          "name": "Awesome GPT-4o Images 仓库",
-          "desc": "本教程的核心提示词来源，直接浏览或克隆",
-          "url": "https://github.com/jamez-bondos/awesome-gpt4o-images"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：打开合集仓库，按分类浏览",
-          "content": "访问 https://github.com/jamez-bondos/awesome-gpt4o-images ，在 README 中可以看到按风格、主题或模型分类的图片和提示词。建议先看“目录”或“Table of Contents”，找到你感兴趣的方向，比如“写实人像”“3D 卡通”“电影海报”“表情包”。点击图片或标题会展开对应的 prompt 文本。",
-          "tip": "如果仓库内容很多，直接用浏览器搜索（Ctrl+F）关键词，比如“cyberpunk”“watercolor”“logo”，能快速定位。"
-        },
-        {
-          "title": "第2步：复制提示词，在 ChatGPT 中试跑",
-          "content": "选中你喜欢的图片下方的 prompt 文本，完整复制。打开 ChatGPT，新建对话，选择 GPT-4o 模型，直接粘贴提示词并发送。等待几秒到几十秒，ChatGPT 会生成对应图片。如果第一次效果不理想，不要改提示词，先点“重新生成”看随机性。",
-          "tip": "GPT-4o 对英文提示词理解更准，如果原 prompt 是英文，建议保持英文；如果是中文，也可以直接跑，但可尝试翻译成英文对比效果。"
-        },
-        {
-          "title": "第3步：微调提示词，替换主体和风格",
-          "content": "找到原提示词中的主体词、风格词、颜色词、构图词，逐个替换成你想要的。例如把“a cat”换成“a corgi”，把“cyberpunk”换成“steampunk”，把“neon lights”换成“soft pastel colors”。每次只改 1-2 个变量，方便对比效果。改完后重新发送，观察变化。",
-          "tip": "保留原提示词的结构和修饰词顺序，只替换关键词，成功率最高。不要一次性大改，否则容易崩图。"
-        },
-        {
-          "title": "第4步：保存你的最佳提示词和出图",
-          "content": "把效果好的 prompt 和对应图片保存到本地或笔记软件（如 Notion、Obsidian）。建议按“风格_主体_日期”命名，例如“cyberpunk_city_2025-01”。如果愿意，可以 fork 仓库，把你的提示词和图片提交 Pull Request，贡献给社区。",
-          "tip": "在 ChatGPT 中可以直接右键保存图片，提示词建议同时存一份纯文本，方便以后复制。"
-        },
-        {
-          "title": "第5步：用 Sora 生成动态版本（可选）",
-          "content": "如果你有 Sora 权限，可以把 GPT-4o 生成的图片作为参考图上传到 Sora，再输入类似“animate this image with slow camera pan”的提示词，生成短视频。也可以直接把原提示词改写成视频描述，让 Sora 从零生成动态画面。",
-          "tip": "Sora 对运动描述更敏感，建议在提示词中加入“camera movement”“lighting change”“loop”等词，效果更可控。"
-        }
-      ],
-      "expected_result": "你会在 ChatGPT 中看到与合集示例风格接近的图片，并且能通过替换关键词生成自己的版本。最终你手里会有一组可复用的提示词模板，以及若干张由 GPT-4o 或 Sora 生成的原创图片/视频。",
-      "faq": [
-        {
-          "q": "没有 ChatGPT Plus 能用吗？",
-          "a": "免费版 ChatGPT 每天有少量 GPT-4o 图像生成额度，但次数有限。如果频繁使用，建议升级 Plus 或使用 API（gpt-image-1）。"
-        },
-        {
-          "q": "为什么我复制的提示词出图效果和示例不一样？",
-          "a": "图像生成有随机性，且模型版本、系统提示、对话历史都会影响结果。建议多试几次，并保持提示词完整复制。"
-        },
-        {
-          "q": "提示词是中文的，需要翻译成英文吗？",
-          "a": "GPT-4o 支持中文提示词，但英文提示词通常更稳定、细节更准。可以中英各跑一次对比。"
-        },
-        {
-          "q": "可以商用吗？",
-          "a": "需遵守 OpenAI 的使用条款和版权政策。建议不要直接生成受版权保护的角色或品牌，商用前确认授权。"
-        },
-        {
-          "q": "如何找到更多类似提示词？",
-          "a": "除了这个仓库，还可以搜索“awesome ChatGPT prompts”“GPT-4o image prompts”等关键词，或关注相关 GitHub 话题。"
-        }
-      ],
-      "variants": [
-        "变体1：把合集当作“风格迁移器”——选一张示例图，用 GPT-4o 的“以图生图”功能上传你的照片，再粘贴原提示词，让 AI 把你的照片转成该风格。",
-        "变体2：批量生成同一主题的系列图——固定提示词中的风格词，只替换主体词（如不同动物、不同城市），快速做一套统一风格的头像或海报。",
-        "变体3：结合 Sora 做“图生视频”故事板——先用 GPT-4o 生成 3-5 张连贯场景图，再逐张丢给 Sora 生成短片段，最后剪辑成小故事。"
-      ],
-      "summary": "这个玩法的精髓是：把高质量提示词合集当成“配方书”，先复制跑通，再替换变量微调，最后结合 Sora 做动态扩展，快速从 0 到 1 出神图。"
-    },
-    "generated_at": "2026-09-12T03:38:39.880125+00:00",
-    "play_meta": {
-      "title_zh": "GPT-4o 神图提示词合集",
-      "title_en": "jamez-bondos/awesome-gpt4o-images: Awesome curated collection of images and prompts g",
-      "source_id": "github-play-awesome-chatgpt-prompts",
-      "source_name": "GitHub Awesome ChatGPT Prompts",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "prompt",
-      "difficulty": 5,
-      "time_estimate": "5min",
-      "tools": [
-        "ChatGPT",
-        "Sora"
-      ],
-      "link": "https://github.com/jamez-bondos/awesome-gpt4o-images",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 8.5
-    }
-  },
   "hf-space-mrfakename-Z-Image-Turbo-c4631d1a": {
     "_sig": "Mrfakename/Z Image Turbo|https://huggingface.co/spaces/mrfakename/Z-Image-Turbo",
     "tutorial": {
@@ -414,105 +201,110 @@
       "playability_score": 8.5
     }
   },
-  "hf-space-selfit-camera-Omni-Image-Editor-c92f82c4": {
-    "_sig": "Selfit Camera/Omni Image Editor|https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
+  "zhidx-play-4c3fde92": {
+    "_sig": "蚂蚁文生图模型开源SOTA，精美商品图一键出，一个角色拆出35层|https://zhidx.com/p/614931.html",
     "tutorial": {
-      "intro": "用 Omni Image Editor 在线修图改图，无需安装任何软件，打开网页就能用 AI 快速编辑图片。",
-      "background": "Omni Image Editor 是 HuggingFace Spaces 上的一个 Gradio 应用，集成了多种图像编辑能力，支持文本指令修图、局部重绘、风格迁移等。它适合设计师快速出稿、自媒体人制作配图、普通用户修复老照片等场景。该 Space 已有近 3000 点赞，说明其效果和易用性得到了社区认可。你只需要一个浏览器和一张图片，就能体验 AI 修图的乐趣。",
+      "intro": "只需一张普通产品照片，借助蚂蚁开源的视觉生成模型，几分钟内就能产出可直接上架电商平台的精美商品图。",
+      "background": "电商卖家、自媒体和小团队常常苦于没有专业摄影棚和修图师，商品图质量直接影响转化率。蚂蚁集团近期开源了一款图像生成与编辑模型（如 Ant Group 的「百灵」多模态系列），支持通过提示词对商品图进行背景替换、光影重塑和风格化处理。智东西的评测展示了从原图到成品的完整链路，本教程将其拆解为可复现的实操步骤，帮你低成本批量产出高质量商品图。",
       "prerequisites": [
         {
-          "name": "HuggingFace 账号",
-          "desc": "用于访问 Space 和保存历史记录（部分功能需登录）",
-          "url": "https://huggingface.co/join"
+          "name": "蚂蚁开源图像模型（如百灵 / Ant Group 多模态模型）",
+          "desc": "核心生成引擎，用于商品图重绘与背景生成",
+          "url": "https://github.com/antgroup"
         },
         {
-          "name": "Omni Image Editor Space",
-          "desc": "在线修图工具本体，直接打开即可使用",
-          "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor"
+          "name": "ComfyUI 或 Diffusers 运行环境",
+          "desc": "加载模型、编排工作流的可视化或代码工具",
+          "url": "https://github.com/comfyanonymous/ComfyUI"
         },
         {
-          "name": "待编辑的图片",
-          "desc": "建议准备 1-2 张清晰图片，格式为 JPG/PNG，大小不超过 5MB",
-          "url": ""
+          "name": "商品原图（白底或简单背景）",
+          "desc": "输入素材，建议分辨率不低于 1024×1024",
+          "url": "无"
         },
         {
-          "name": "现代浏览器",
-          "desc": "Chrome/Edge/Firefox 最新版，确保 WebGL 和摄像头权限正常",
-          "url": ""
+          "name": "提示词模板文档",
+          "desc": "参考智东西评测中的提示词写法",
+          "url": "https://zhidx.com/p/614931.html"
         }
       ],
       "steps": [
         {
-          "title": "第1步：打开 Space 并上传图片",
-          "content": "在浏览器中访问 https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor ，等待页面加载完成。找到图片上传区域（通常标有“Upload Image”或拖拽框），点击上传你的图片，或直接将图片拖入框内。上传后页面会显示图片预览，确认图片方向正确。",
-          "tip": "如果图片较大，可先压缩到 2000px 以内，上传和生成速度会更快。"
+          "title": "第1步：准备商品原图并抠出主体",
+          "content": "选择一张光线均匀、主体完整的商品照片，用在线抠图工具（如 remove.bg 或 SAM）去掉原背景，导出透明 PNG。确保主体边缘干净，避免毛发或透明材质残留杂边。将图片尺寸统一到 1024×1024 或模型推荐分辨率。",
+          "tip": "原图质量决定上限，尽量用手机后置摄像头在自然光下拍摄，避免闪光灯直射。"
         },
         {
-          "title": "第2步：选择编辑模式并输入指令",
-          "content": "在界面中找到“Prompt”或“Instruction”输入框，用英文或中文描述你想要的修改，例如“把背景换成海滩”“给人物戴上墨镜”“修复老照片划痕”。部分模式需要额外设置，如局部重绘需用画笔涂抹区域，风格迁移需选择风格参考图。根据界面提示调整参数（如强度、步数），初学者保持默认即可。",
-          "tip": "指令越具体效果越好，比如“把天空变成日落时的橙红色”比“改天空”更明确。"
+          "title": "第2步：部署蚂蚁开源模型与工作流",
+          "content": "在本地或云端 GPU 环境安装 ComfyUI，从蚂蚁官方仓库下载模型权重并放入 models 目录。加载官方提供的商品图生成工作流（或根据评测文章中的节点配置手动搭建），确认模型能正常推理。首次运行建议用默认参数生成一张测试图验证环境。",
+          "tip": "显存不足 8GB 时优先使用 FP16 或量化版本，或改用云端 Colab 运行。"
         },
         {
-          "title": "第3步：点击生成并预览结果",
-          "content": "点击“Generate”或“Run”按钮，等待几秒到几十秒（取决于队列长度和图片大小）。生成完成后，右侧会显示编辑后的图片，可与原图对比。如果效果不满意，可微调指令或参数后重新生成，每次生成都会保留历史记录。",
-          "tip": "遇到排队时不要频繁刷新，可先复制 Space 链接到新标签页重新打开以加入新队列。"
+          "title": "第3步：编写提示词模板并生成背景",
+          "content": "参考评测中的提示词结构：主体描述 + 场景 + 光影 + 风格 + 质量词。例如「一款白色陶瓷咖啡杯，置于浅木色桌面，晨光从左侧窗户照入，柔和阴影，极简日系风格，商业产品摄影，8K 高清」。将抠好的商品图作为条件输入，设置重绘幅度 0.4-0.6 保留商品细节，生成 4 张候选图。",
+          "tip": "提示词中明确「保留商品主体不变」，并适当降低重绘幅度，防止商品变形。"
         },
         {
-          "title": "第4步：下载或继续编辑",
-          "content": "满意后点击图片下方的下载按钮保存到本地。如需继续修改，可将生成结果作为新输入再次上传，或直接在原图上叠加新指令。部分版本支持“Send to Inpainting”等按钮，可无缝衔接局部重绘。",
-          "tip": "保存时建议用 PNG 格式避免二次压缩损失，尤其适合需要后续印刷的场景。"
+          "title": "第4步：筛选与局部修复",
+          "content": "从候选图中选出构图和光影最自然的一张，检查商品边缘是否融合、logo 是否清晰。若有瑕疵，用模型的局部重绘（inpainting）功能圈选问题区域，微调提示词后重新生成该区域。重复 1-2 次直到边缘过渡自然。",
+          "tip": "重点检查商品与背景的接触面阴影，这是最容易穿帮的地方。"
+        },
+        {
+          "title": "第5步：批量导出与尺寸适配",
+          "content": "将成品图按电商平台要求导出（如主图 800×800、详情图 750 宽），用批量脚本或 ComfyUI 的批量节点一次处理多张商品图。保存时选择高质量 JPEG 或 PNG，并保留一份带透明通道的版本备用。",
+          "tip": "建立自己的提示词模板库，按品类（服饰、数码、食品）分类，后续直接套用效率翻倍。"
         }
       ],
-      "expected_result": "上传的图片经过 AI 编辑后，背景、人物细节或风格发生符合指令的变化，画面自然无明显瑕疵。你可以在结果区看到对比图，并成功下载编辑后的图片文件。",
+      "expected_result": "你将得到一组背景自然、光影协调、主体清晰的商品图，可直接用于淘宝、京东、小红书等平台的主图或详情页，效果接近专业摄影棚拍摄。",
       "faq": [
         {
-          "q": "需要付费吗？",
-          "a": "完全免费，HuggingFace Spaces 上的这个应用目前没有收费计划，但排队时间可能较长。"
+          "q": "没有 GPU 能玩吗？",
+          "a": "可以，使用云端 GPU 平台（如 AutoDL、Colab）或直接调用蚂蚁模型提供的在线 Demo/API，按量付费即可。"
         },
         {
-          "q": "支持中文指令吗？",
-          "a": "部分模型支持中文，但英文指令通常更准确，建议用简单英文或中英混合描述。"
+          "q": "生成的商品图会改变产品外观吗？",
+          "a": "重绘幅度过高时可能微调细节，建议控制在 0.4-0.6，并用局部重绘修复，关键特征（logo、纹理）可先用蒙版保护。"
         },
         {
-          "q": "图片上传失败怎么办？",
-          "a": "检查图片格式是否为 JPG/PNG，大小是否超过 5MB，或尝试更换浏览器/关闭广告拦截插件。"
+          "q": "支持哪些商品品类？",
+          "a": "模型对常见品类（杯具、鞋服、数码、化妆品）效果较好；透明材质（玻璃、水）和反光金属需要更多次调试。"
         },
         {
-          "q": "生成结果不理想如何调整？",
-          "a": "细化指令、增加关键词、调整“强度”参数，或改用局部重绘模式只修改特定区域。"
+          "q": "商用有版权风险吗？",
+          "a": "蚂蚁开源模型通常采用宽松许可证，但需确认具体模型卡中的商用条款；生成图建议二次修改后使用。"
         },
         {
-          "q": "可以商用吗？",
-          "a": "需遵守 HuggingFace 社区准则和模型许可证，建议生成后自行检查版权风险，避免直接商用受版权保护的素材。"
+          "q": "一张图大概要多久？",
+          "a": "在 RTX 3060 级别显卡上，单张 1024 分辨率生成约 10-20 秒，批量处理时建议排队运行。"
         }
       ],
       "variants": [
-        "变体1：老照片修复——上传模糊或划痕老照片，指令写“修复划痕并增强面部细节”，配合“Upscale”选项提升分辨率。",
-        "变体2：电商产品图换背景——上传产品图，用局部重绘涂抹背景区域，指令写“纯白背景，带柔和阴影”，快速生成白底图。",
-        "变体3：风格迁移——上传风景照，选择“Style Transfer”模式并上传一幅名画作为风格参考，生成艺术化效果。"
+        "变体1：节日营销图——在提示词中加入「圣诞装饰」「红色礼盒」「暖色灯光」等场景词，批量生成节日主题商品图。",
+        "变体2：模特上身图——用模型将平铺服饰图生成模特穿着效果，提示词描述模特姿态和场景，适合服装类卖家。",
+        "变体3：多角度展示——固定商品主体，用不同提示词生成正面、侧面、细节特写等多角度图，组合成详情页。"
       ],
-      "summary": "Omni Image Editor 把专业修图能力搬进浏览器，用自然语言指令就能完成改图，关键是描述具体、多试几次。"
+      "summary": "抠图保主体、提示词控场景、低重绘保细节，三步就能把普通照片变成电商级商品图。"
     },
-    "generated_at": "2026-11-08T07:07:35.787098+00:00",
+    "generated_at": "2026-11-29T16:43:11.981525+00:00",
     "play_meta": {
-      "title_zh": "用 Omni Image Editor 在线修图改图",
-      "title_en": "Selfit Camera/Omni Image Editor",
-      "source_id": "hf-space-selfit-camera/Omni-Image-Editor",
-      "source_name": "HuggingFace Spaces",
+      "title_zh": "用蚂蚁开源模型一键生成精美商品图",
+      "title_en": "蚂蚁文生图模型开源SOTA，精美商品图一键出，一个角色拆出35层",
+      "source_id": "zhidx-play",
+      "source_name": "智东西 AI 工具评测",
       "source_label": "权威媒体",
       "source_tier": "A",
       "source_color": "blue",
       "source_emoji": "🔵",
-      "play_type": "runnable_demo",
+      "play_type": "tool_chain",
       "difficulty": 4,
-      "time_estimate": "10min",
+      "time_estimate": "30min",
       "tools": [
-        "HF"
+        "未标注"
       ],
-      "link": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
-      "is_domestic": false,
+      "link": "https://zhidx.com/p/614931.html",
+      "is_domestic": true,
       "tags": [],
-      "playability_score": 8.2
+      "playability_score": 8.5
     }
   },
   "github-play-awesome-llm-47666e8f": {
@@ -737,231 +529,216 @@
       "playability_score": 8.5
     }
   },
-  "github-play-autogen-757dec3f": {
-    "_sig": "microsoft/ai-agents-for-beginners: 18 Lessons to Get Started Building AI Agents|https://github.com/microsoft/ai-agents-for-beginners",
+  "hf-space-selfit-camera-Omni-Image-Editor-c92f82c4": {
+    "_sig": "Selfit Camera/Omni Image Editor|https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
     "tutorial": {
-      "intro": "微软官方出品的《AI Agents for Beginners》18课教程，用 Jupyter Notebook 带你从零动手搭建 AI 智能体，零基础也能跟下来。",
-      "background": "很多人想学 AI Agent，但一上来就被 LangChain、AutoGen、函数调用、多智能体协作这些概念劝退。微软在 GitHub 上开源了 ai-agents-for-beginners 项目，把智能体开发拆成 18 节循序渐进的课，每节都有可运行的 Notebook 代码。它不讲空理论，而是直接带你调用模型、挂工具、做记忆、搭多智能体团队。适合想系统入门 AI Agent 的开发者、产品经理和学生，也适合作为团队内部培训材料。",
+      "intro": "用 Omni Image Editor 在线修图改图，无需安装任何软件，打开网页就能用 AI 快速编辑图片。",
+      "background": "Omni Image Editor 是 HuggingFace Spaces 上的一个 Gradio 应用，集成了多种图像编辑能力，支持文本指令修图、局部重绘、风格迁移等。它适合设计师快速出稿、自媒体人制作配图、普通用户修复老照片等场景。该 Space 已有近 3000 点赞，说明其效果和易用性得到了社区认可。你只需要一个浏览器和一张图片，就能体验 AI 修图的乐趣。",
       "prerequisites": [
         {
-          "name": "Git",
-          "desc": "克隆 GitHub 仓库",
-          "url": "https://git-scm.com/"
+          "name": "HuggingFace 账号",
+          "desc": "用于访问 Space 和保存历史记录（部分功能需登录）",
+          "url": "https://huggingface.co/join"
         },
         {
-          "name": "Python 3.10+",
-          "desc": "运行 Jupyter Notebook 和示例代码",
-          "url": "https://www.python.org/downloads/"
+          "name": "Omni Image Editor Space",
+          "desc": "在线修图工具本体，直接打开即可使用",
+          "url": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor"
         },
         {
-          "name": "Jupyter Notebook / VS Code",
-          "desc": "打开并逐格运行 .ipynb 教程文件",
-          "url": "https://jupyter.org/install"
+          "name": "待编辑的图片",
+          "desc": "建议准备 1-2 张清晰图片，格式为 JPG/PNG，大小不超过 5MB",
+          "url": ""
         },
         {
-          "name": "OpenAI API Key 或 Azure OpenAI",
-          "desc": "调用大模型驱动智能体",
-          "url": "https://platform.openai.com/api-keys"
-        },
-        {
-          "name": "GitHub 账号",
-          "desc": "Star 仓库、提 Issue、跟进更新",
-          "url": "https://github.com/microsoft/ai-agents-for-beginners"
+          "name": "现代浏览器",
+          "desc": "Chrome/Edge/Firefox 最新版，确保 WebGL 和摄像头权限正常",
+          "url": ""
         }
       ],
       "steps": [
         {
-          "title": "第1步：克隆仓库并搭好运行环境",
-          "content": "打开终端执行 git clone https://github.com/microsoft/ai-agents-for-beginners.git，进入目录后创建虚拟环境 python -m venv venv 并激活。然后 pip install -r requirements.txt 安装依赖。最后用 jupyter notebook 或 VS Code 打开任意 .ipynb 文件，确认能正常启动。",
-          "tip": "建议单独建一个 conda 环境，避免和本机其他项目的包版本冲突。"
+          "title": "第1步：打开 Space 并上传图片",
+          "content": "在浏览器中访问 https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor ，等待页面加载完成。找到图片上传区域（通常标有“Upload Image”或拖拽框），点击上传你的图片，或直接将图片拖入框内。上传后页面会显示图片预览，确认图片方向正确。",
+          "tip": "如果图片较大，可先压缩到 2000px 以内，上传和生成速度会更快。"
         },
         {
-          "title": "第2步：配置模型访问密钥",
-          "content": "在项目根目录创建 .env 文件，按教程说明填入 OPENAI_API_KEY 或 Azure OpenAI 的 endpoint、key、deployment 名称。多数 Notebook 会通过 python-dotenv 自动读取这个文件。配置好后先跑一个最简单的“Hello Agent”单元格，确认模型能正常返回内容。",
-          "tip": "不要把 .env 提交到 Git，仓库里通常有 .env.example 可以复制改名。"
+          "title": "第2步：选择编辑模式并输入指令",
+          "content": "在界面中找到“Prompt”或“Instruction”输入框，用英文或中文描述你想要的修改，例如“把背景换成海滩”“给人物戴上墨镜”“修复老照片划痕”。部分模式需要额外设置，如局部重绘需用画笔涂抹区域，风格迁移需选择风格参考图。根据界面提示调整参数（如强度、步数），初学者保持默认即可。",
+          "tip": "指令越具体效果越好，比如“把天空变成日落时的橙红色”比“改天空”更明确。"
         },
         {
-          "title": "第3步：按顺序刷前几课，理解 Agent 基本结构",
-          "content": "从第 1 课开始，依次学习“什么是 AI Agent”“探索 AI Agent 框架”“理解 Agentic 设计模式”等基础内容。每节课都先读 Markdown 讲解，再逐格运行代码，观察输入输出。重点理解 Agent 如何接收任务、调用模型、返回结果。",
-          "tip": "不要跳课，前几课的概念是后面工具调用和多智能体的基础。"
+          "title": "第3步：点击生成并预览结果",
+          "content": "点击“Generate”或“Run”按钮，等待几秒到几十秒（取决于队列长度和图片大小）。生成完成后，右侧会显示编辑后的图片，可与原图对比。如果效果不满意，可微调指令或参数后重新生成，每次生成都会保留历史记录。",
+          "tip": "遇到排队时不要频繁刷新，可先复制 Space 链接到新标签页重新打开以加入新队列。"
         },
         {
-          "title": "第4步：动手做工具调用和记忆模块",
-          "content": "进入工具调用相关课程，跟着 Notebook 把自定义函数注册成 Agent 可调用的工具，比如查天气、算汇率。再学习记忆模块，让 Agent 在多轮对话中记住上下文。运行后尝试修改函数参数，观察 Agent 行为变化。",
-          "tip": "工具函数的 docstring 要写清楚，模型靠它判断什么时候调用这个工具。"
-        },
-        {
-          "title": "第5步：搭建多智能体协作小项目",
-          "content": "学习多智能体协作课程，用 AutoGen 或 Semantic Kernel 创建多个角色，比如“产品经理”“程序员”“测试员”，让它们围绕一个任务互相讨论。运行示例后，尝试把任务换成你自己的小需求，比如“写一个待办清单网页”。",
-          "tip": "角色设定越具体，智能体之间的对话越有方向，别只写“你是助手”。"
-        },
-        {
-          "title": "第6步：选一个方向做自己的 Agent 并复盘",
-          "content": "从 18 课里挑一个你最感兴趣的方向，比如 RAG、代码执行、多模态或生产部署，基于示例改造成自己的小项目。完成后回到仓库 Star 并阅读 Issues，看看别人怎么扩展。把踩坑记录写成笔记，方便以后复用。",
-          "tip": "先跑通再优化，不要一上来就追求完美架构。"
+          "title": "第4步：下载或继续编辑",
+          "content": "满意后点击图片下方的下载按钮保存到本地。如需继续修改，可将生成结果作为新输入再次上传，或直接在原图上叠加新指令。部分版本支持“Send to Inpainting”等按钮，可无缝衔接局部重绘。",
+          "tip": "保存时建议用 PNG 格式避免二次压缩损失，尤其适合需要后续印刷的场景。"
         }
       ],
-      "expected_result": "你能独立运行 18 课中的大部分 Notebook，理解 AI Agent 的基本组成（模型、工具、记忆、规划、多智能体），并拥有一个自己改造的小型 Agent 项目。",
+      "expected_result": "上传的图片经过 AI 编辑后，背景、人物细节或风格发生符合指令的变化，画面自然无明显瑕疵。你可以在结果区看到对比图，并成功下载编辑后的图片文件。",
       "faq": [
         {
-          "q": "没有 OpenAI API Key 能学吗？",
-          "a": "可以。部分课程支持 Azure OpenAI、GitHub Models 或本地模型，但多数示例默认需要模型接口，建议至少准备一个可用的 API Key。"
+          "q": "需要付费吗？",
+          "a": "完全免费，HuggingFace Spaces 上的这个应用目前没有收费计划，但排队时间可能较长。"
         },
         {
-          "q": "需要很强的 Python 基础吗？",
-          "a": "不需要。会基本的变量、函数和 pip 安装即可，Notebook 已经把复杂逻辑拆成可运行的单元格。"
+          "q": "支持中文指令吗？",
+          "a": "部分模型支持中文，但英文指令通常更准确，建议用简单英文或中英混合描述。"
         },
         {
-          "q": "18 课要全部学完吗？",
-          "a": "不一定。前 6-8 课是核心，后面可按兴趣选学。想快速上手可以先看工具调用和多智能体协作。"
+          "q": "图片上传失败怎么办？",
+          "a": "检查图片格式是否为 JPG/PNG，大小是否超过 5MB，或尝试更换浏览器/关闭广告拦截插件。"
         },
         {
-          "q": "运行代码报错怎么办？",
-          "a": "先检查 Python 版本和依赖是否按 requirements.txt 安装，再确认 .env 配置正确。也可以去 GitHub Issues 搜报错关键词。"
+          "q": "生成结果不理想如何调整？",
+          "a": "细化指令、增加关键词、调整“强度”参数，或改用局部重绘模式只修改特定区域。"
         },
         {
-          "q": "这个教程和 LangChain 官方教程有什么区别？",
-          "a": "它更偏微软生态（AutoGen、Semantic Kernel、Azure），但概念通用，且结构更系统，适合从零建立完整认知。"
+          "q": "可以商用吗？",
+          "a": "需遵守 HuggingFace 社区准则和模型许可证，建议生成后自行检查版权风险，避免直接商用受版权保护的素材。"
         }
       ],
       "variants": [
-        "变体1：把示例中的 OpenAI 模型换成 Azure OpenAI 或本地 Ollama，搭建离线可用的 Agent 学习环境。",
-        "变体2：用课程里的多智能体模板，做一个“自动写周报”或“竞品分析”小助手，接入自己的数据。",
-        "变体3：把 Notebook 改造成 FastAPI 服务，部署到云端，做成可被其他应用调用的 Agent API。"
+        "变体1：老照片修复——上传模糊或划痕老照片，指令写“修复划痕并增强面部细节”，配合“Upscale”选项提升分辨率。",
+        "变体2：电商产品图换背景——上传产品图，用局部重绘涂抹背景区域，指令写“纯白背景，带柔和阴影”，快速生成白底图。",
+        "变体3：风格迁移——上传风景照，选择“Style Transfer”模式并上传一幅名画作为风格参考，生成艺术化效果。"
       ],
-      "summary": "跟着微软官方 18 课边读边跑，用最小成本把 AI Agent 从概念变成能跑起来的小项目。"
+      "summary": "Omni Image Editor 把专业修图能力搬进浏览器，用自然语言指令就能完成改图，关键是描述具体、多试几次。"
     },
-    "generated_at": "2026-09-12T03:41:19.976000+00:00",
+    "generated_at": "2026-11-08T07:07:35.787098+00:00",
     "play_meta": {
-      "title_zh": "微软官方18课：从零构建AI智能体",
-      "title_en": "microsoft/ai-agents-for-beginners: 18 Lessons to Get Started Building AI Agents",
-      "source_id": "github-play-autogen",
-      "source_name": "GitHub AutoGen",
-      "source_label": "官方一手",
-      "source_tier": "S",
-      "source_color": "green",
-      "source_emoji": "🟢",
-      "play_type": "tool_chain",
-      "difficulty": 2,
-      "time_estimate": "30min",
+      "title_zh": "用 Omni Image Editor 在线修图改图",
+      "title_en": "Selfit Camera/Omni Image Editor",
+      "source_id": "hf-space-selfit-camera/Omni-Image-Editor",
+      "source_name": "HuggingFace Spaces",
+      "source_label": "权威媒体",
+      "source_tier": "A",
+      "source_color": "blue",
+      "source_emoji": "🔵",
+      "play_type": "runnable_demo",
+      "difficulty": 4,
+      "time_estimate": "10min",
       "tools": [
-        "未标注"
+        "HF"
       ],
-      "link": "https://github.com/microsoft/ai-agents-for-beginners",
+      "link": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
       "is_domestic": false,
       "tags": [],
-      "playability_score": 8.5
+      "playability_score": 8.2
     }
   },
-  "github-play-awesome-comfyui-1e6df62d": {
-    "_sig": "ComfyUI-Workflow/awesome-comfyui: A collection of awesome custom nodes for Comfy|https://github.com/ComfyUI-Workflow/awesome-comfyui",
+  "cnblogs-play-141f0496": {
+    "_sig": "Antigravity 进阶工作流全解：从 Rules、Plan、Grill-me 到双模型接力、Swarm 与动态工作流 - BytesLoop|https://www.cnblogs.com/iwanc/p/23814667",
     "tutorial": {
-      "intro": "ComfyUI 的节点生态浩如烟海，但真正好用的自定义节点往往散落在各个仓库里。今天带你用 GitHub 上 739 星的 Awesome ComfyUI 合集，一次性把神级节点装进你的工作流，效率直接翻倍。",
-      "background": "ComfyUI 本身是一个基于节点流的 Stable Diffusion 前端，灵活但原生节点有限。社区开发了大量自定义节点，能实现换脸、高清修复、动态提示词、工作流管理等功能。Awesome ComfyUI 这个仓库由 ComfyUI-Workflow 维护，系统整理了最值得安装的节点包，并附有分类和链接。对于想从“能用”进阶到“好用”的玩家，这份合集就是你的节点超市。",
+      "intro": "别再跟 AI 在单个对话框里反复拉扯了，用 Antigravity 的工程化工作流把 AI 编程管得服服帖帖。",
+      "background": "很多开发者刚用 AI 编程时，习惯开一个对话框直接丢提示词让模型改代码，项目一复杂就出现改东忘西、反复返工、Token 消耗失控。真正决定开发体验上限的往往不是底层模型，而是外层的 Harness——工程化调度与约束体系。Antigravity 提供了一套结构化的工作流能力，把提示词、上下文、工具调用和验证环节拆开管理，让 AI 编程从「碰运气」变成「可复现的工程」。本文带你从零搭起这套工作流，适合中大型项目维护、多人协作和需要稳定产出的场景。",
       "prerequisites": [
         {
-          "name": "ComfyUI",
-          "desc": "核心运行环境，建议使用官方便携版或 git 克隆安装",
-          "url": "https://github.com/comfyanonymous/ComfyUI"
-        },
-        {
-          "name": "ComfyUI Manager",
-          "desc": "节点管理器，用于一键安装、更新、禁用自定义节点",
-          "url": "https://github.com/ltdrdata/ComfyUI-Manager"
+          "name": "Antigravity",
+          "desc": "核心工作流平台，用于编排 AI 编程任务与约束",
+          "url": "https://antigravity.dev"
         },
         {
           "name": "Git",
-          "desc": "用于克隆仓库或手动安装节点",
-          "url": "https://git-scm.com/"
+          "desc": "版本控制，用于每步变更的可回滚管理",
+          "url": "https://git-scm.com"
         },
         {
-          "name": "Python 3.10+",
-          "desc": "ComfyUI 运行依赖，部分节点需要特定版本",
-          "url": "https://www.python.org/downloads/"
+          "name": "VS Code",
+          "desc": "代码编辑器，配合 Antigravity 插件或工作区使用",
+          "url": "https://code.visualstudio.com"
         },
         {
-          "name": "Awesome ComfyUI 合集",
-          "desc": "本教程的核心参考列表，包含节点分类和链接",
-          "url": "https://github.com/ComfyUI-Workflow/awesome-comfyui"
+          "name": "Node.js 18+",
+          "desc": "运行本地脚本与工具链依赖",
+          "url": "https://nodejs.org"
+        },
+        {
+          "name": "一个待改造的中小型项目仓库",
+          "desc": "用于实战演练工作流，建议 5000 行以内",
+          "url": "https://github.com"
         }
       ],
       "steps": [
         {
-          "title": "第1步：安装 ComfyUI Manager 并打开节点管理面板",
-          "content": "如果你还没装 ComfyUI Manager，先进入 ComfyUI 的 custom_nodes 目录，执行 git clone https://github.com/ltdrdata/ComfyUI-Manager.git，然后重启 ComfyUI。在界面右侧会多出一个 Manager 按钮，点击后选择 Install Custom Nodes。这个面板就是后续所有节点安装的入口，支持搜索、安装、更新和禁用。",
-          "tip": "建议在安装任何节点前先更新 ComfyUI 本体和 Manager，避免版本冲突。"
+          "title": "第1步：拆解任务，建立工作流骨架",
+          "content": "在 Antigravity 中新建一个 Workflow，按「需求分析 → 代码修改 → 验证测试 → 提交」四个阶段建立节点。每个节点只负责一件事，避免把全部提示词塞进一个对话框。把项目 README 和目录结构作为全局上下文挂载到工作流入口，让后续每个节点都能复用。",
+          "tip": "节点粒度控制在「一次只改一个文件或一个函数」，返工率会明显下降。"
         },
         {
-          "title": "第2步：浏览 Awesome ComfyUI 合集，筛选你需要的节点",
-          "content": "打开 https://github.com/ComfyUI-Workflow/awesome-comfyui，你会看到按功能分类的节点列表，比如“图像处理”“动画”“工作流增强”“模型加载”等。先别急着全装，根据你当前的需求挑 3-5 个最常用的，比如 Impact Pack（人脸修复）、WAS Node Suite（万能工具）、Efficiency Nodes（简化工作流）。记下它们的仓库名或关键词。",
-          "tip": "仓库里带 ⭐ 数量越多的节点通常越稳定，优先选 500 星以上的。"
+          "title": "第2步：为每个节点编写约束型提示词模板",
+          "content": "在「代码修改」节点里使用结构化提示词模板：先声明角色（资深工程师）、再给出输入（当前文件内容 + 修改目标）、最后限定输出格式（只输出 diff 或完整文件）。把「不要改动无关代码」「不要引入新依赖」等硬约束写进模板固定位置，而不是每次临时补充。模板保存在 Antigravity 的 Prompt Library 中复用。",
+          "tip": "把「禁止事项」放在提示词末尾，模型遵循率通常更高。"
         },
         {
-          "title": "第3步：通过 Manager 一键安装选中的节点",
-          "content": "回到 ComfyUI 的 Manager 面板，在搜索框输入你记下的节点关键词，比如“Impact”或“WAS”。找到对应条目后点击 Install，Manager 会自动下载并安装依赖。安装完成后重启 ComfyUI，在节点菜单里就能看到新节点分类。如果 Manager 搜不到，可以手动 git clone 到 custom_nodes 目录，再运行 pip install -r requirements.txt。",
-          "tip": "安装时注意看控制台是否有报错，缺依赖是新手最常见的问题。"
+          "title": "第3步：接入工具链，让 AI 能读能写能验",
+          "content": "在 Antigravity 中为工作流配置工具调用：文件读写工具指向项目目录，终端工具用于运行测试命令，Git 工具用于每步自动暂存。配置完成后，AI 在「验证测试」节点可以自动执行 npm test 或 pytest，并把失败日志回传给「代码修改」节点形成闭环。",
+          "tip": "先只开放读权限跑通流程，确认稳定后再开放写权限和终端执行权限。"
         },
         {
-          "title": "第4步：搭建一个测试工作流验证节点是否生效",
-          "content": "新建一个工作流，从新安装的节点分类里拖出几个核心节点，比如用 Impact Pack 的 FaceDetailer 做面部修复，或者用 WAS Node Suite 的 Text Loader 加载提示词。连接好输入输出后，加载一张默认的 SD 模型，生成一张 512x512 的图片。如果节点能正常执行且没有红色报错，说明安装成功。",
-          "tip": "测试时先用低步数（如 10 步）快速跑通，确认流程无误再调高质量。"
+          "title": "第4步：设置人工确认卡点与 Token 预算",
+          "content": "在「代码修改」到「验证测试」之间插入人工确认节点，AI 产出 diff 后暂停，由你快速 review 再放行。同时在 Antigravity 的工作流设置里为每个节点设置 Token 上限和最大重试次数，防止模型陷入无限返工循环。超过预算自动中止并保留现场。",
+          "tip": "人工卡点不必每步都设，建议只在「写文件」和「执行终端命令」前设置。"
         },
         {
-          "title": "第5步：保存工作流并整理你的节点库",
-          "content": "测试通过后，点击 ComfyUI 的 Save 按钮把工作流保存为 JSON 文件，方便以后复用。同时回到 Manager 面板，把不常用的节点禁用（Disable），只保留高频使用的，这样界面更清爽、启动更快。你还可以在 Awesome ComfyUI 仓库里给作者点星，或者提交你发现的好节点。",
-          "tip": "定期用 Manager 的 Update All 更新节点，但更新前备份工作流，避免不兼容。"
+          "title": "第5步：跑通一个真实小任务并沉淀模板",
+          "content": "选一个真实小需求（例如给某个函数加参数校验），完整跑一遍工作流：需求分析节点产出修改计划，代码修改节点产出 diff，你确认后验证节点跑测试，最后 Git 节点自动提交。跑通后把本次的提示词模板、工具配置和卡点设置保存为可复用模板，下次同类任务一键套用。",
+          "tip": "第一次跑通后立刻复盘：哪个节点返工最多，就优先优化那个节点的提示词。"
         }
       ],
-      "expected_result": "完成以上步骤后，你的 ComfyUI 里会多出几个强大的自定义节点分类，比如 Impact Pack、WAS Node Suite 等。你能在节点菜单里直接调用它们，搭建出带人脸修复、动态提示词、工作流简化等高级功能的工作流，并且生成结果稳定无报错。",
+      "expected_result": "你拥有一个可复用的 Antigravity 工作流：输入需求后，AI 按阶段产出修改计划、代码 diff 和测试结果，关键节点有人工确认，Token 消耗有上限，每次变更都有 Git 记录可回滚。复杂项目的 AI 编程从「反复拉扯」变成「流水线作业」。",
       "faq": [
         {
-          "q": "安装节点后 ComfyUI 启动报错怎么办？",
-          "a": "先看控制台报错信息，常见原因是缺少 Python 依赖或节点与当前 ComfyUI 版本不兼容。可以尝试在 custom_nodes 目录下删除最近安装的节点，或者用 Manager 的 Fix 功能修复。"
+          "q": "Antigravity 和直接用 ChatGPT/Claude 对话框有什么区别？",
+          "a": "对话框是单轮无状态交互，Antigravity 把上下文、工具调用、验证和人工卡点编排成有状态的工作流，适合多步骤、可复现的工程任务。"
         },
         {
-          "q": "Awesome ComfyUI 里的节点都需要安装吗？",
-          "a": "不需要。这个合集是索引，不是必装清单。建议按需安装，装太多会导致启动变慢、冲突概率增加。"
+          "q": "工作流节点是不是越多越好？",
+          "a": "不是。节点过多会增加调度开销和 Token 消耗，建议 4-6 个核心节点，每个节点职责单一即可。"
         },
         {
-          "q": "Manager 搜索不到某个节点怎么办？",
-          "a": "可能是节点未收录或名称不同。可以手动 git clone 仓库到 custom_nodes，然后进入目录运行 pip install -r requirements.txt，重启即可。"
+          "q": "Token 预算设多少合适？",
+          "a": "先用小任务跑一轮看实际消耗，再按 1.5 倍设置上限。代码修改节点通常占大头，可单独放宽。"
         },
         {
-          "q": "节点安装后界面里找不到？",
-          "a": "先确认是否重启了 ComfyUI。如果还是找不到，检查节点是否被禁用，或者节点分类名称是否与你预期不同，可以在节点搜索框直接搜节点名。"
+          "q": "人工确认卡点会不会拖慢效率？",
+          "a": "短期看会多几次点击，但能避免 AI 改错文件后连锁返工，整体效率反而更高。熟练后可只保留写文件和执行命令前的卡点。"
         },
         {
-          "q": "如何更新已安装的节点？",
-          "a": "在 Manager 面板点击 Update All 可以批量更新，也可以单独更新某个节点。更新后建议重启 ComfyUI，并测试旧工作流是否正常。"
+          "q": "这套工作流适合多大的项目？",
+          "a": "最适合 5000 行以上、多人协作或需要稳定产出的项目。个人小脚本用单对话框更快，不必上工作流。"
         }
       ],
       "variants": [
-        "变体1：只安装 Impact Pack + Efficiency Nodes，打造极简高清修复工作流，适合人像摄影后期。",
-        "变体2：安装 WAS Node Suite + ComfyUI-Custom-Scripts，实现文本批处理和界面增强，适合批量生成提示词。",
-        "变体3：结合 AnimateDiff 节点和 Awesome ComfyUI 里的动画分类，制作短视频动画工作流。"
+        "变体1：CI 集成版——把 Antigravity 工作流的验证节点接到 GitHub Actions，AI 提交 PR 后自动跑测试并回传结果，实现半自动代码审查。",
+        "变体2：多模型路由版——在「代码修改」节点按任务类型路由到不同模型（如重构用 Claude、补测试用 GPT），在 Antigravity 中配置模型选择规则。",
+        "变体3：文档同步版——增加一个「文档更新」节点，代码修改通过后自动更新 README 或 API 文档，保持代码与文档一致。"
       ],
-      "summary": "用 Awesome ComfyUI 当导航，用 Manager 当抓手，按需安装、测试、整理，你就能把 ComfyUI 从裸机变成神装。"
+      "summary": "用 Antigravity 把 AI 编程拆成有约束、有验证、有卡点的流水线，让模型在工程化框架里干活，而不是在对话框里碰运气。"
     },
-    "generated_at": "2026-09-19T09:19:07.855020+00:00",
+    "generated_at": "2026-11-29T16:43:23.459607+00:00",
     "play_meta": {
-      "title_zh": "ComfyUI 神级节点合集，一键解锁",
-      "title_en": "ComfyUI-Workflow/awesome-comfyui: A collection of awesome custom nodes for ComfyUI",
-      "source_id": "github-play-awesome-comfyui",
-      "source_name": "GitHub Awesome ComfyUI",
+      "title_zh": "用Antigravity工程化工作流管住AI编程",
+      "title_en": "Antigravity 进阶工作流全解：从 Rules、Plan、Grill-me 到双模型接力、Swarm 与动态工作流 - BytesLoop",
+      "source_id": "cnblogs-play",
+      "source_name": "博客园 AI 教程",
       "source_label": "技术社区",
       "source_tier": "B",
       "source_color": "yellow",
       "source_emoji": "🟡",
       "play_type": "tool_workflow",
-      "difficulty": 4,
+      "difficulty": 2,
       "time_estimate": "30min",
       "tools": [
-        "Stable Diffusion"
+        "未标注"
       ],
-      "link": "https://github.com/ComfyUI-Workflow/awesome-comfyui",
-      "is_domestic": false,
+      "link": "https://www.cnblogs.com/iwanc/p/23814667",
+      "is_domestic": true,
       "tags": [],
-      "playability_score": 8.5
+      "playability_score": 7.5
     }
   },
   "github-play-awesome-ai-agents-63d3bcc4": {
@@ -1073,6 +850,214 @@
       "is_domestic": false,
       "tags": [],
       "playability_score": 7.5
+    }
+  },
+  "juejin-play-b3f088bc": {
+    "_sig": "WorkBuddy 使用指南：技能、专家、连接器|https://juejin.cn/post/7713156703869190179",
+    "tutorial": {
+      "intro": "用 AI 工作台时，遇到「做不到」别急着装技能、专家或连接器——先跑一遍判断流程，确认是不是能力问题，再决定装哪种扩展类型。",
+      "background": "很多人在 AI 工作台里一遇到任务失败，就冲动地安装各种扩展，结果装了一堆问题依旧，因为装错了类型。这篇教程给出一套可复用的判断流程：先确认「是不是能力问题」，再决定「装哪一类扩展」。掌握后能大幅减少无效安装，提升问题解决效率，尤其适合频繁使用 AI 工作台处理复杂任务的用户。",
+      "prerequisites": [
+        {
+          "name": "AI 工作台（如 WorkBuddy）",
+          "desc": "用于执行任务并触发扩展安装判断",
+          "url": "https://workbuddy.ai"
+        },
+        {
+          "name": "浏览器（Chrome/Edge）",
+          "desc": "访问工作台和参考教程",
+          "url": "https://www.google.com/chrome/"
+        },
+        {
+          "name": "掘金 AI 实战教程原文",
+          "desc": "参考完整判断流程和案例",
+          "url": "https://juejin.cn/post/7713156703869190179"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：复现失败场景并记录错误信息",
+          "content": "在工作台中执行原本失败的任务，完整记录 AI 的报错提示或卡点描述。例如「无法访问外部 API」「缺少领域知识」「无法解析 PDF」。把错误信息复制到记事本，作为后续判断依据。",
+          "tip": "不要凭记忆判断，一定要看实际报错文本，很多「做不到」其实是提示词问题。"
+        },
+        {
+          "title": "第2步：判断是否为「能力问题」",
+          "content": "对照错误信息问自己：AI 是缺少某种执行能力（如联网、读写文件、调用 API），还是缺少知识/经验（如行业术语、公司规范），还是流程本身需要多步编排？如果错误明确指向「无法执行某操作」，就是能力问题；如果指向「不知道/不理解」，则是知识问题；如果指向「步骤太多/需要条件分支」，则是流程问题。",
+          "tip": "能力问题通常有明确的「无法」「不支持」「权限不足」等关键词。"
+        },
+        {
+          "title": "第3步：根据问题类型选择扩展类型",
+          "content": "能力问题 → 安装「连接器」或「技能」（如联网搜索、数据库连接）；知识问题 → 安装「专家」或上传知识库；流程问题 → 使用「工作流」编排多步任务。对照工作台的扩展市场，按类型筛选，不要混装。",
+          "tip": "先只装一个最匹配的类型，验证有效后再考虑组合。"
+        },
+        {
+          "title": "第4步：安装后做最小化验证",
+          "content": "安装扩展后，用原任务或一个更小的测试任务验证是否解决。例如安装联网连接器后，先让 AI 查一个简单网页标题。如果问题依旧，回到第2步重新判断，而不是继续装更多扩展。",
+          "tip": "验证时关闭其他无关扩展，避免干扰判断。"
+        },
+        {
+          "title": "第5步：记录判断路径形成复用清单",
+          "content": "把本次「错误信息 → 问题类型 → 扩展类型 → 验证结果」记录到笔记中，形成自己的判断清单。下次遇到类似报错，直接查清单，减少重复试错。",
+          "tip": "可以用表格记录，按错误关键词索引，效率更高。"
+        }
+      ],
+      "expected_result": "你能在 2 分钟内判断出问题属于能力、知识还是流程类型，并只安装对应类型的扩展，原任务成功执行，且不再盲目堆砌扩展。",
+      "faq": [
+        {
+          "q": "怎么快速区分能力问题和知识问题？",
+          "a": "看报错关键词：出现「无法访问」「不支持」「权限」多为能力问题；出现「不知道」「不理解」「缺少信息」多为知识问题。"
+        },
+        {
+          "q": "装了一个扩展还是不行，能继续装吗？",
+          "a": "先别装。回到第2步重新判断，可能是类型选错或需要组合，盲目叠加会互相干扰。"
+        },
+        {
+          "q": "工作流和技能有什么区别？",
+          "a": "技能是单一能力（如翻译、总结），工作流是多步编排（含条件分支、循环），流程复杂时用工作流。"
+        },
+        {
+          "q": "判断流程适用于所有 AI 工作台吗？",
+          "a": "核心逻辑通用，但扩展名称和分类可能不同，按你所用工作台的类型映射即可。"
+        }
+      ],
+      "variants": [
+        "变体1：把判断流程做成提示词模板，让 AI 自己分析报错并推荐扩展类型。",
+        "变体2：团队共享判断清单，统一扩展安装规范，减少重复试错。",
+        "变体3：结合工作流自动检测错误类型并触发对应扩展安装（需平台支持）。"
+      ],
+      "summary": "先判断问题类型，再装对应扩展——别让冲动安装掩盖了真正的能力缺口。"
+    },
+    "generated_at": "2026-11-29T16:43:31.849931+00:00",
+    "play_meta": {
+      "title_zh": "用判断流程选对WorkBuddy扩展类型",
+      "title_en": "WorkBuddy 使用指南：技能、专家、连接器",
+      "source_id": "juejin-play",
+      "source_name": "掘金 AI 实战教程",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "tool_chain",
+      "difficulty": 5,
+      "time_estimate": "30min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://juejin.cn/post/7713156703869190179",
+      "is_domestic": true,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-play-awesome-comfyui-1e6df62d": {
+    "_sig": "ComfyUI-Workflow/awesome-comfyui: A collection of awesome custom nodes for Comfy|https://github.com/ComfyUI-Workflow/awesome-comfyui",
+    "tutorial": {
+      "intro": "ComfyUI 的节点生态浩如烟海，但真正好用的自定义节点往往散落在各个仓库里。今天带你用 GitHub 上 739 星的 Awesome ComfyUI 合集，一次性把神级节点装进你的工作流，效率直接翻倍。",
+      "background": "ComfyUI 本身是一个基于节点流的 Stable Diffusion 前端，灵活但原生节点有限。社区开发了大量自定义节点，能实现换脸、高清修复、动态提示词、工作流管理等功能。Awesome ComfyUI 这个仓库由 ComfyUI-Workflow 维护，系统整理了最值得安装的节点包，并附有分类和链接。对于想从“能用”进阶到“好用”的玩家，这份合集就是你的节点超市。",
+      "prerequisites": [
+        {
+          "name": "ComfyUI",
+          "desc": "核心运行环境，建议使用官方便携版或 git 克隆安装",
+          "url": "https://github.com/comfyanonymous/ComfyUI"
+        },
+        {
+          "name": "ComfyUI Manager",
+          "desc": "节点管理器，用于一键安装、更新、禁用自定义节点",
+          "url": "https://github.com/ltdrdata/ComfyUI-Manager"
+        },
+        {
+          "name": "Git",
+          "desc": "用于克隆仓库或手动安装节点",
+          "url": "https://git-scm.com/"
+        },
+        {
+          "name": "Python 3.10+",
+          "desc": "ComfyUI 运行依赖，部分节点需要特定版本",
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "name": "Awesome ComfyUI 合集",
+          "desc": "本教程的核心参考列表，包含节点分类和链接",
+          "url": "https://github.com/ComfyUI-Workflow/awesome-comfyui"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：安装 ComfyUI Manager 并打开节点管理面板",
+          "content": "如果你还没装 ComfyUI Manager，先进入 ComfyUI 的 custom_nodes 目录，执行 git clone https://github.com/ltdrdata/ComfyUI-Manager.git，然后重启 ComfyUI。在界面右侧会多出一个 Manager 按钮，点击后选择 Install Custom Nodes。这个面板就是后续所有节点安装的入口，支持搜索、安装、更新和禁用。",
+          "tip": "建议在安装任何节点前先更新 ComfyUI 本体和 Manager，避免版本冲突。"
+        },
+        {
+          "title": "第2步：浏览 Awesome ComfyUI 合集，筛选你需要的节点",
+          "content": "打开 https://github.com/ComfyUI-Workflow/awesome-comfyui，你会看到按功能分类的节点列表，比如“图像处理”“动画”“工作流增强”“模型加载”等。先别急着全装，根据你当前的需求挑 3-5 个最常用的，比如 Impact Pack（人脸修复）、WAS Node Suite（万能工具）、Efficiency Nodes（简化工作流）。记下它们的仓库名或关键词。",
+          "tip": "仓库里带 ⭐ 数量越多的节点通常越稳定，优先选 500 星以上的。"
+        },
+        {
+          "title": "第3步：通过 Manager 一键安装选中的节点",
+          "content": "回到 ComfyUI 的 Manager 面板，在搜索框输入你记下的节点关键词，比如“Impact”或“WAS”。找到对应条目后点击 Install，Manager 会自动下载并安装依赖。安装完成后重启 ComfyUI，在节点菜单里就能看到新节点分类。如果 Manager 搜不到，可以手动 git clone 到 custom_nodes 目录，再运行 pip install -r requirements.txt。",
+          "tip": "安装时注意看控制台是否有报错，缺依赖是新手最常见的问题。"
+        },
+        {
+          "title": "第4步：搭建一个测试工作流验证节点是否生效",
+          "content": "新建一个工作流，从新安装的节点分类里拖出几个核心节点，比如用 Impact Pack 的 FaceDetailer 做面部修复，或者用 WAS Node Suite 的 Text Loader 加载提示词。连接好输入输出后，加载一张默认的 SD 模型，生成一张 512x512 的图片。如果节点能正常执行且没有红色报错，说明安装成功。",
+          "tip": "测试时先用低步数（如 10 步）快速跑通，确认流程无误再调高质量。"
+        },
+        {
+          "title": "第5步：保存工作流并整理你的节点库",
+          "content": "测试通过后，点击 ComfyUI 的 Save 按钮把工作流保存为 JSON 文件，方便以后复用。同时回到 Manager 面板，把不常用的节点禁用（Disable），只保留高频使用的，这样界面更清爽、启动更快。你还可以在 Awesome ComfyUI 仓库里给作者点星，或者提交你发现的好节点。",
+          "tip": "定期用 Manager 的 Update All 更新节点，但更新前备份工作流，避免不兼容。"
+        }
+      ],
+      "expected_result": "完成以上步骤后，你的 ComfyUI 里会多出几个强大的自定义节点分类，比如 Impact Pack、WAS Node Suite 等。你能在节点菜单里直接调用它们，搭建出带人脸修复、动态提示词、工作流简化等高级功能的工作流，并且生成结果稳定无报错。",
+      "faq": [
+        {
+          "q": "安装节点后 ComfyUI 启动报错怎么办？",
+          "a": "先看控制台报错信息，常见原因是缺少 Python 依赖或节点与当前 ComfyUI 版本不兼容。可以尝试在 custom_nodes 目录下删除最近安装的节点，或者用 Manager 的 Fix 功能修复。"
+        },
+        {
+          "q": "Awesome ComfyUI 里的节点都需要安装吗？",
+          "a": "不需要。这个合集是索引，不是必装清单。建议按需安装，装太多会导致启动变慢、冲突概率增加。"
+        },
+        {
+          "q": "Manager 搜索不到某个节点怎么办？",
+          "a": "可能是节点未收录或名称不同。可以手动 git clone 仓库到 custom_nodes，然后进入目录运行 pip install -r requirements.txt，重启即可。"
+        },
+        {
+          "q": "节点安装后界面里找不到？",
+          "a": "先确认是否重启了 ComfyUI。如果还是找不到，检查节点是否被禁用，或者节点分类名称是否与你预期不同，可以在节点搜索框直接搜节点名。"
+        },
+        {
+          "q": "如何更新已安装的节点？",
+          "a": "在 Manager 面板点击 Update All 可以批量更新，也可以单独更新某个节点。更新后建议重启 ComfyUI，并测试旧工作流是否正常。"
+        }
+      ],
+      "variants": [
+        "变体1：只安装 Impact Pack + Efficiency Nodes，打造极简高清修复工作流，适合人像摄影后期。",
+        "变体2：安装 WAS Node Suite + ComfyUI-Custom-Scripts，实现文本批处理和界面增强，适合批量生成提示词。",
+        "变体3：结合 AnimateDiff 节点和 Awesome ComfyUI 里的动画分类，制作短视频动画工作流。"
+      ],
+      "summary": "用 Awesome ComfyUI 当导航，用 Manager 当抓手，按需安装、测试、整理，你就能把 ComfyUI 从裸机变成神装。"
+    },
+    "generated_at": "2026-09-19T09:19:07.855020+00:00",
+    "play_meta": {
+      "title_zh": "ComfyUI 神级节点合集，一键解锁",
+      "title_en": "ComfyUI-Workflow/awesome-comfyui: A collection of awesome custom nodes for ComfyUI",
+      "source_id": "github-play-awesome-comfyui",
+      "source_name": "GitHub Awesome ComfyUI",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "tool_workflow",
+      "difficulty": 4,
+      "time_estimate": "30min",
+      "tools": [
+        "Stable Diffusion"
+      ],
+      "link": "https://github.com/ComfyUI-Workflow/awesome-comfyui",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 8.5
     }
   },
   "github-play-awesome-comfyui-a7df3630": {
@@ -1736,112 +1721,6 @@
       "playability_score": 8.5
     }
   },
-  "sspai-play-ed4fa7aa": {
-    "_sig": "论文作图不求人，用 ChatGPT 和 Keynote 免费搞定机理图|https://sspai.com/post/119563",
-    "tutorial": {
-      "intro": "用 ChatGPT 生成绘图指令，再借助 Keynote 的矢量图形能力，零基础也能快速画出专业级论文机理图。",
-      "background": "写论文时，机理图往往比文字更让人头疼：专业绘图软件学习成本高，手绘又不规范。其实，你完全可以用 ChatGPT 帮你把机理逻辑拆解成图形元素和布局描述，再在 Keynote 里用基础形状拼装出来。Keynote 自带对齐、连接线和导出 PDF/SVG 功能，配合 ChatGPT 的“翻译”能力，就能低成本产出清晰、可编辑的机理图。这个方法特别适合科研小白、赶论文的研究生，以及需要快速迭代示意图的场合。",
-      "prerequisites": [
-        {
-          "name": "ChatGPT",
-          "desc": "用于生成机理图的元素拆解、布局描述和绘图指令",
-          "url": "https://chat.openai.com"
-        },
-        {
-          "name": "Keynote",
-          "desc": "macOS/iOS 自带的演示软件，用形状、线条和文本框绘制矢量图",
-          "url": "https://www.apple.com/keynote/"
-        },
-        {
-          "name": "论文机理逻辑草稿",
-          "desc": "用文字或简单草图列出图中要表达的核心步骤和关系",
-          "url": ""
-        },
-        {
-          "name": "参考图或风格样例（可选）",
-          "desc": "帮助 ChatGPT 理解你想要的视觉风格",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：用 ChatGPT 拆解机理逻辑",
-          "content": "打开 ChatGPT，输入你的研究主题和机理流程，例如“请帮我拆解‘光催化降解污染物’的机理图，列出图中应包含的模块、箭头关系和文字标注”。让 ChatGPT 输出一个结构化的元素清单，包括每个模块的名称、形状建议（矩形/圆形/箭头）和连接关系。如果已有草稿，可以直接粘贴给 ChatGPT 让它优化。",
-          "tip": "要求 ChatGPT 用表格输出，列名包括“元素ID、类型、文字内容、连接至”，后续画图时直接对照，不容易漏。"
-        },
-        {
-          "title": "第2步：让 ChatGPT 生成 Keynote 绘图指令",
-          "content": "在同一个对话中继续提问：“请把上面的元素清单转成 Keynote 绘图步骤，每一步说明插入什么形状、放在哪个位置、填什么颜色、加什么文字”。ChatGPT 会给出类似“插入一个圆角矩形，宽 3cm 高 1.5cm，填充浅蓝色，文字写‘催化剂’”的指令。把这些指令复制到备忘录或分屏显示，方便边看边画。",
-          "tip": "如果 ChatGPT 给出的尺寸太抽象，可以追加一句“请用 Keynote 默认画布（1920x1080）的坐标来描述位置”，它会给出更具体的数值。"
-        },
-        {
-          "title": "第3步：在 Keynote 中搭建基础图形",
-          "content": "打开 Keynote 新建空白演示文稿，删除默认文本框。按照 ChatGPT 的指令，从顶部工具栏的“形状”中插入矩形、圆形、箭头等基础图形。每插入一个就立刻设置填充色、边框和文字，并用右侧“排列”面板输入精确的 X/Y 坐标和宽高。先完成所有模块，再统一调整样式。",
-          "tip": "按住 Option 拖动图形可以快速复制，按住 Shift 拖动可以保持水平/垂直移动，对齐时多用“排列→对齐与分布”中的功能。"
-        },
-        {
-          "title": "第4步：用连接线表达机理关系",
-          "content": "从“形状”中选择带箭头的线条，连接各个模块。Keynote 的线条支持“连接点”：选中线条后，端点会出现小圆点，拖动到图形边缘即可自动吸附。按照 ChatGPT 给出的箭头关系逐一连接，并在箭头上添加文本框写反应条件或电子转移方向。完成后全选所有元素，用“排列→成组”组合成一个整体。",
-          "tip": "如果箭头太多显得乱，可以让 ChatGPT 帮你把关系分成“主流程”和“副反应”两层，主流程用粗实线，副反应用细虚线，视觉上更清晰。"
-        },
-        {
-          "title": "第5步：导出与微调",
-          "content": "选中组合后的机理图，点击“文件→导出为→PDF”或“图像”，选择合适的分辨率导出。如果期刊要求矢量图，导出 PDF 后可用 Adobe Illustrator 或 Inkscape 进一步编辑。导出前建议在 Keynote 中把画布背景设为透明（格式→背景→无填充），方便插入论文。",
-          "tip": "导出前按 Command+Shift+4 截屏检查整体效果，或者用 Keynote 的“播放”模式全屏预览，更容易发现对齐问题。"
-        }
-      ],
-      "expected_result": "你将得到一张结构清晰、配色统一的论文机理图，包含模块、箭头和文字标注，可导出为 PDF 或 PNG 插入论文。整个过程无需专业绘图软件，所有元素在 Keynote 中均可二次编辑。",
-      "faq": [
-        {
-          "q": "ChatGPT 给出的绘图指令太笼统怎么办？",
-          "a": "追加提示词，要求它“用 Keynote 默认画布的坐标和厘米单位描述每个图形的位置与大小”，或者直接让它输出一个表格，列名包括“形状、X坐标、Y坐标、宽、高、填充色、文字”。"
-        },
-        {
-          "q": "Keynote 只有 Mac 能用吗？",
-          "a": "Keynote 有 macOS、iOS 和 iCloud 网页版。Windows 用户可以用 iCloud 网页版 Keynote（需 Apple ID），或者用 PowerPoint 替代，ChatGPT 同样可以生成 PPT 绘图指令。"
-        },
-        {
-          "q": "机理图里的化学结构式怎么画？",
-          "a": "Keynote 不适合画复杂化学结构。建议用 ChemDraw 或 KingDraw 画好结构式，导出为透明 PNG 后拖入 Keynote 组合。也可以让 ChatGPT 帮你把结构式部分单独列出，最后拼合。"
-        },
-        {
-          "q": "导出的图分辨率不够怎么办？",
-          "a": "导出时选择 PDF 格式（矢量），插入 Word 或 LaTeX 后放大不会模糊。如果必须用 PNG，在导出设置中把分辨率调到 300 dpi 以上，并确保画布尺寸足够大。"
-        },
-        {
-          "q": "如何让机理图风格更接近目标期刊？",
-          "a": "把期刊的图例截图发给 ChatGPT（需支持图片输入），让它分析配色和线条风格，然后生成对应的 Keynote 样式指令，例如“主色调用深蓝和橙色，线条宽度 1.5pt，字体用 Helvetica”。"
-        }
-      ],
-      "variants": [
-        "变体1：用 ChatGPT + PowerPoint 画机理图——把 Keynote 指令替换为 PowerPoint 的“插入形状”和“对齐”功能，适合 Windows 用户，导出 EMF 矢量图。",
-        "变体2：用 ChatGPT + draw.io 画流程图式机理图——draw.io 免费且支持网页版，ChatGPT 可生成 draw.io 的 XML 或步骤指令，适合需要复杂分支和泳道的机理图。",
-        "变体3：用 ChatGPT + Figma 画高颜值机理图——Figma 的矢量编辑和组件功能更强，ChatGPT 可生成 Figma 的布局描述，适合需要精细配色和图标风格的场合。"
-      ],
-      "summary": "把机理逻辑交给 ChatGPT 拆解成绘图指令，把图形拼装交给 Keynote 的矢量形状，你就能用最低的学习成本画出可编辑、可发表的论文机理图。"
-    },
-    "generated_at": "2026-11-26T18:14:56.715067+00:00",
-    "play_meta": {
-      "title_zh": "用ChatGPT加Keynote免费绘制论文机理图",
-      "title_en": "论文作图不求人，用 ChatGPT 和 Keynote 免费搞定机理图",
-      "source_id": "sspai-play",
-      "source_name": "少数派 AI 工具",
-      "source_label": "权威媒体",
-      "source_tier": "A",
-      "source_color": "blue",
-      "source_emoji": "🔵",
-      "play_type": "tool_chain",
-      "difficulty": 3,
-      "time_estimate": "30min",
-      "tools": [
-        "ChatGPT"
-      ],
-      "link": "https://sspai.com/post/119563",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
   "github-play-awesome-rag-7bf9f818": {
     "_sig": "DEEP-PolyU/Awesome-GraphRAG: Awesome-GraphRAG: A curated list of resources (sur|https://github.com/DEEP-PolyU/Awesome-GraphRAG",
     "tutorial": {
@@ -1949,6 +1828,228 @@
       ],
       "link": "https://github.com/DEEP-PolyU/Awesome-GraphRAG",
       "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-play-autogen-757dec3f": {
+    "_sig": "microsoft/ai-agents-for-beginners: 18 Lessons to Get Started Building AI Agents|https://github.com/microsoft/ai-agents-for-beginners",
+    "tutorial": {
+      "intro": "微软官方出品的《AI Agents for Beginners》18课教程，用 Jupyter Notebook 带你从零动手搭建 AI 智能体，零基础也能跟下来。",
+      "background": "很多人想学 AI Agent，但一上来就被 LangChain、AutoGen、函数调用、多智能体协作这些概念劝退。微软在 GitHub 上开源了 ai-agents-for-beginners 项目，把智能体开发拆成 18 节循序渐进的课，每节都有可运行的 Notebook 代码。它不讲空理论，而是直接带你调用模型、挂工具、做记忆、搭多智能体团队。适合想系统入门 AI Agent 的开发者、产品经理和学生，也适合作为团队内部培训材料。",
+      "prerequisites": [
+        {
+          "name": "Git",
+          "desc": "克隆 GitHub 仓库",
+          "url": "https://git-scm.com/"
+        },
+        {
+          "name": "Python 3.10+",
+          "desc": "运行 Jupyter Notebook 和示例代码",
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "name": "Jupyter Notebook / VS Code",
+          "desc": "打开并逐格运行 .ipynb 教程文件",
+          "url": "https://jupyter.org/install"
+        },
+        {
+          "name": "OpenAI API Key 或 Azure OpenAI",
+          "desc": "调用大模型驱动智能体",
+          "url": "https://platform.openai.com/api-keys"
+        },
+        {
+          "name": "GitHub 账号",
+          "desc": "Star 仓库、提 Issue、跟进更新",
+          "url": "https://github.com/microsoft/ai-agents-for-beginners"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：克隆仓库并搭好运行环境",
+          "content": "打开终端执行 git clone https://github.com/microsoft/ai-agents-for-beginners.git，进入目录后创建虚拟环境 python -m venv venv 并激活。然后 pip install -r requirements.txt 安装依赖。最后用 jupyter notebook 或 VS Code 打开任意 .ipynb 文件，确认能正常启动。",
+          "tip": "建议单独建一个 conda 环境，避免和本机其他项目的包版本冲突。"
+        },
+        {
+          "title": "第2步：配置模型访问密钥",
+          "content": "在项目根目录创建 .env 文件，按教程说明填入 OPENAI_API_KEY 或 Azure OpenAI 的 endpoint、key、deployment 名称。多数 Notebook 会通过 python-dotenv 自动读取这个文件。配置好后先跑一个最简单的“Hello Agent”单元格，确认模型能正常返回内容。",
+          "tip": "不要把 .env 提交到 Git，仓库里通常有 .env.example 可以复制改名。"
+        },
+        {
+          "title": "第3步：按顺序刷前几课，理解 Agent 基本结构",
+          "content": "从第 1 课开始，依次学习“什么是 AI Agent”“探索 AI Agent 框架”“理解 Agentic 设计模式”等基础内容。每节课都先读 Markdown 讲解，再逐格运行代码，观察输入输出。重点理解 Agent 如何接收任务、调用模型、返回结果。",
+          "tip": "不要跳课，前几课的概念是后面工具调用和多智能体的基础。"
+        },
+        {
+          "title": "第4步：动手做工具调用和记忆模块",
+          "content": "进入工具调用相关课程，跟着 Notebook 把自定义函数注册成 Agent 可调用的工具，比如查天气、算汇率。再学习记忆模块，让 Agent 在多轮对话中记住上下文。运行后尝试修改函数参数，观察 Agent 行为变化。",
+          "tip": "工具函数的 docstring 要写清楚，模型靠它判断什么时候调用这个工具。"
+        },
+        {
+          "title": "第5步：搭建多智能体协作小项目",
+          "content": "学习多智能体协作课程，用 AutoGen 或 Semantic Kernel 创建多个角色，比如“产品经理”“程序员”“测试员”，让它们围绕一个任务互相讨论。运行示例后，尝试把任务换成你自己的小需求，比如“写一个待办清单网页”。",
+          "tip": "角色设定越具体，智能体之间的对话越有方向，别只写“你是助手”。"
+        },
+        {
+          "title": "第6步：选一个方向做自己的 Agent 并复盘",
+          "content": "从 18 课里挑一个你最感兴趣的方向，比如 RAG、代码执行、多模态或生产部署，基于示例改造成自己的小项目。完成后回到仓库 Star 并阅读 Issues，看看别人怎么扩展。把踩坑记录写成笔记，方便以后复用。",
+          "tip": "先跑通再优化，不要一上来就追求完美架构。"
+        }
+      ],
+      "expected_result": "你能独立运行 18 课中的大部分 Notebook，理解 AI Agent 的基本组成（模型、工具、记忆、规划、多智能体），并拥有一个自己改造的小型 Agent 项目。",
+      "faq": [
+        {
+          "q": "没有 OpenAI API Key 能学吗？",
+          "a": "可以。部分课程支持 Azure OpenAI、GitHub Models 或本地模型，但多数示例默认需要模型接口，建议至少准备一个可用的 API Key。"
+        },
+        {
+          "q": "需要很强的 Python 基础吗？",
+          "a": "不需要。会基本的变量、函数和 pip 安装即可，Notebook 已经把复杂逻辑拆成可运行的单元格。"
+        },
+        {
+          "q": "18 课要全部学完吗？",
+          "a": "不一定。前 6-8 课是核心，后面可按兴趣选学。想快速上手可以先看工具调用和多智能体协作。"
+        },
+        {
+          "q": "运行代码报错怎么办？",
+          "a": "先检查 Python 版本和依赖是否按 requirements.txt 安装，再确认 .env 配置正确。也可以去 GitHub Issues 搜报错关键词。"
+        },
+        {
+          "q": "这个教程和 LangChain 官方教程有什么区别？",
+          "a": "它更偏微软生态（AutoGen、Semantic Kernel、Azure），但概念通用，且结构更系统，适合从零建立完整认知。"
+        }
+      ],
+      "variants": [
+        "变体1：把示例中的 OpenAI 模型换成 Azure OpenAI 或本地 Ollama，搭建离线可用的 Agent 学习环境。",
+        "变体2：用课程里的多智能体模板，做一个“自动写周报”或“竞品分析”小助手，接入自己的数据。",
+        "变体3：把 Notebook 改造成 FastAPI 服务，部署到云端，做成可被其他应用调用的 Agent API。"
+      ],
+      "summary": "跟着微软官方 18 课边读边跑，用最小成本把 AI Agent 从概念变成能跑起来的小项目。"
+    },
+    "generated_at": "2026-09-12T03:41:19.976000+00:00",
+    "play_meta": {
+      "title_zh": "微软官方18课：从零构建AI智能体",
+      "title_en": "microsoft/ai-agents-for-beginners: 18 Lessons to Get Started Building AI Agents",
+      "source_id": "github-play-autogen",
+      "source_name": "GitHub AutoGen",
+      "source_label": "官方一手",
+      "source_tier": "S",
+      "source_color": "green",
+      "source_emoji": "🟢",
+      "play_type": "tool_chain",
+      "difficulty": 2,
+      "time_estimate": "30min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/microsoft/ai-agents-for-beginners",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 8.5
+    }
+  },
+  "sspai-play-ed4fa7aa": {
+    "_sig": "论文作图不求人，用 ChatGPT 和 Keynote 免费搞定机理图|https://sspai.com/post/119563",
+    "tutorial": {
+      "intro": "用 ChatGPT 生成绘图指令，再借助 Keynote 的矢量图形能力，零基础也能快速画出专业级论文机理图。",
+      "background": "写论文时，机理图往往比文字更让人头疼：专业绘图软件学习成本高，手绘又不规范。其实，你完全可以用 ChatGPT 帮你把机理逻辑拆解成图形元素和布局描述，再在 Keynote 里用基础形状拼装出来。Keynote 自带对齐、连接线和导出 PDF/SVG 功能，配合 ChatGPT 的“翻译”能力，就能低成本产出清晰、可编辑的机理图。这个方法特别适合科研小白、赶论文的研究生，以及需要快速迭代示意图的场合。",
+      "prerequisites": [
+        {
+          "name": "ChatGPT",
+          "desc": "用于生成机理图的元素拆解、布局描述和绘图指令",
+          "url": "https://chat.openai.com"
+        },
+        {
+          "name": "Keynote",
+          "desc": "macOS/iOS 自带的演示软件，用形状、线条和文本框绘制矢量图",
+          "url": "https://www.apple.com/keynote/"
+        },
+        {
+          "name": "论文机理逻辑草稿",
+          "desc": "用文字或简单草图列出图中要表达的核心步骤和关系",
+          "url": ""
+        },
+        {
+          "name": "参考图或风格样例（可选）",
+          "desc": "帮助 ChatGPT 理解你想要的视觉风格",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：用 ChatGPT 拆解机理逻辑",
+          "content": "打开 ChatGPT，输入你的研究主题和机理流程，例如“请帮我拆解‘光催化降解污染物’的机理图，列出图中应包含的模块、箭头关系和文字标注”。让 ChatGPT 输出一个结构化的元素清单，包括每个模块的名称、形状建议（矩形/圆形/箭头）和连接关系。如果已有草稿，可以直接粘贴给 ChatGPT 让它优化。",
+          "tip": "要求 ChatGPT 用表格输出，列名包括“元素ID、类型、文字内容、连接至”，后续画图时直接对照，不容易漏。"
+        },
+        {
+          "title": "第2步：让 ChatGPT 生成 Keynote 绘图指令",
+          "content": "在同一个对话中继续提问：“请把上面的元素清单转成 Keynote 绘图步骤，每一步说明插入什么形状、放在哪个位置、填什么颜色、加什么文字”。ChatGPT 会给出类似“插入一个圆角矩形，宽 3cm 高 1.5cm，填充浅蓝色，文字写‘催化剂’”的指令。把这些指令复制到备忘录或分屏显示，方便边看边画。",
+          "tip": "如果 ChatGPT 给出的尺寸太抽象，可以追加一句“请用 Keynote 默认画布（1920x1080）的坐标来描述位置”，它会给出更具体的数值。"
+        },
+        {
+          "title": "第3步：在 Keynote 中搭建基础图形",
+          "content": "打开 Keynote 新建空白演示文稿，删除默认文本框。按照 ChatGPT 的指令，从顶部工具栏的“形状”中插入矩形、圆形、箭头等基础图形。每插入一个就立刻设置填充色、边框和文字，并用右侧“排列”面板输入精确的 X/Y 坐标和宽高。先完成所有模块，再统一调整样式。",
+          "tip": "按住 Option 拖动图形可以快速复制，按住 Shift 拖动可以保持水平/垂直移动，对齐时多用“排列→对齐与分布”中的功能。"
+        },
+        {
+          "title": "第4步：用连接线表达机理关系",
+          "content": "从“形状”中选择带箭头的线条，连接各个模块。Keynote 的线条支持“连接点”：选中线条后，端点会出现小圆点，拖动到图形边缘即可自动吸附。按照 ChatGPT 给出的箭头关系逐一连接，并在箭头上添加文本框写反应条件或电子转移方向。完成后全选所有元素，用“排列→成组”组合成一个整体。",
+          "tip": "如果箭头太多显得乱，可以让 ChatGPT 帮你把关系分成“主流程”和“副反应”两层，主流程用粗实线，副反应用细虚线，视觉上更清晰。"
+        },
+        {
+          "title": "第5步：导出与微调",
+          "content": "选中组合后的机理图，点击“文件→导出为→PDF”或“图像”，选择合适的分辨率导出。如果期刊要求矢量图，导出 PDF 后可用 Adobe Illustrator 或 Inkscape 进一步编辑。导出前建议在 Keynote 中把画布背景设为透明（格式→背景→无填充），方便插入论文。",
+          "tip": "导出前按 Command+Shift+4 截屏检查整体效果，或者用 Keynote 的“播放”模式全屏预览，更容易发现对齐问题。"
+        }
+      ],
+      "expected_result": "你将得到一张结构清晰、配色统一的论文机理图，包含模块、箭头和文字标注，可导出为 PDF 或 PNG 插入论文。整个过程无需专业绘图软件，所有元素在 Keynote 中均可二次编辑。",
+      "faq": [
+        {
+          "q": "ChatGPT 给出的绘图指令太笼统怎么办？",
+          "a": "追加提示词，要求它“用 Keynote 默认画布的坐标和厘米单位描述每个图形的位置与大小”，或者直接让它输出一个表格，列名包括“形状、X坐标、Y坐标、宽、高、填充色、文字”。"
+        },
+        {
+          "q": "Keynote 只有 Mac 能用吗？",
+          "a": "Keynote 有 macOS、iOS 和 iCloud 网页版。Windows 用户可以用 iCloud 网页版 Keynote（需 Apple ID），或者用 PowerPoint 替代，ChatGPT 同样可以生成 PPT 绘图指令。"
+        },
+        {
+          "q": "机理图里的化学结构式怎么画？",
+          "a": "Keynote 不适合画复杂化学结构。建议用 ChemDraw 或 KingDraw 画好结构式，导出为透明 PNG 后拖入 Keynote 组合。也可以让 ChatGPT 帮你把结构式部分单独列出，最后拼合。"
+        },
+        {
+          "q": "导出的图分辨率不够怎么办？",
+          "a": "导出时选择 PDF 格式（矢量），插入 Word 或 LaTeX 后放大不会模糊。如果必须用 PNG，在导出设置中把分辨率调到 300 dpi 以上，并确保画布尺寸足够大。"
+        },
+        {
+          "q": "如何让机理图风格更接近目标期刊？",
+          "a": "把期刊的图例截图发给 ChatGPT（需支持图片输入），让它分析配色和线条风格，然后生成对应的 Keynote 样式指令，例如“主色调用深蓝和橙色，线条宽度 1.5pt，字体用 Helvetica”。"
+        }
+      ],
+      "variants": [
+        "变体1：用 ChatGPT + PowerPoint 画机理图——把 Keynote 指令替换为 PowerPoint 的“插入形状”和“对齐”功能，适合 Windows 用户，导出 EMF 矢量图。",
+        "变体2：用 ChatGPT + draw.io 画流程图式机理图——draw.io 免费且支持网页版，ChatGPT 可生成 draw.io 的 XML 或步骤指令，适合需要复杂分支和泳道的机理图。",
+        "变体3：用 ChatGPT + Figma 画高颜值机理图——Figma 的矢量编辑和组件功能更强，ChatGPT 可生成 Figma 的布局描述，适合需要精细配色和图标风格的场合。"
+      ],
+      "summary": "把机理逻辑交给 ChatGPT 拆解成绘图指令，把图形拼装交给 Keynote 的矢量形状，你就能用最低的学习成本画出可编辑、可发表的论文机理图。"
+    },
+    "generated_at": "2026-11-26T18:14:56.715067+00:00",
+    "play_meta": {
+      "title_zh": "用ChatGPT加Keynote免费绘制论文机理图",
+      "title_en": "论文作图不求人，用 ChatGPT 和 Keynote 免费搞定机理图",
+      "source_id": "sspai-play",
+      "source_name": "少数派 AI 工具",
+      "source_label": "权威媒体",
+      "source_tier": "A",
+      "source_color": "blue",
+      "source_emoji": "🔵",
+      "play_type": "tool_chain",
+      "difficulty": 3,
+      "time_estimate": "30min",
+      "tools": [
+        "ChatGPT"
+      ],
+      "link": "https://sspai.com/post/119563",
+      "is_domestic": true,
       "tags": [],
       "playability_score": 7.5
     }
@@ -2286,125 +2387,231 @@
       "playability_score": 8.5
     }
   },
-  "juejin-play-ed195f1a": {
-    "_sig": "700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考）|https://juejin.cn/post/7713002886971834406",
+  "cnblogs-play-57473383": {
+    "_sig": "提示词工程实践——从给人像贴胡子说起 - 寻找无名的特质|https://www.cnblogs.com/zhenl/p/23817460",
     "tutorial": {
-      "intro": "双4090 48G显卡实测27B大模型量化选型：FP8与AWQ-INT4在702轮对话中的表现对比，帮你快速决定部署方案。",
-      "background": "随着27B级别大模型本地部署需求增加，如何在有限显存（如双4090 48G）下选择量化格式成为关键。本文基于掘金实战教程，通过100道文本题和17道多模态题的实测数据，对比FP8和AWQ-INT4的精度与速度差异。实测显示两者在文本任务上几乎打平（98.3% vs 97.7%），多模态任务差距仅一步级，而INT4的prefill速度快4.9倍。适合需要本地部署大模型并追求性价比的开发者参考。",
+      "intro": "用 ComfyUI 搭配本地 Qwen Image 模型，把「人像提示词调试」变成一件可量化、可复现的事——这就是 zhenl/image-studio 的核心玩法。",
+      "background": "很多人在写 Stable Diffusion 人像提示词时，全靠盲猜和反复抽卡，效率极低。zhenl/image-studio 是一个基于 ComfyUI 的图片生成工具，支持文生图与图生图，同时内置了提示词调试能力：你可以固定种子、对比不同提示词变体、观察同一人物在不同描述下的变化。它适合需要批量产出人像素材的创作者、想系统学习提示词工程的新手，以及希望把调试过程沉淀为模板的进阶玩家。",
       "prerequisites": [
         {
-          "name": "双NVIDIA RTX 4090 48G显卡",
-          "desc": "提供48G显存，支持27B模型量化推理",
-          "url": "https://www.nvidia.com/zh-cn/geforce/graphics-cards/40-series/rtx-4090/"
+          "name": "ComfyUI",
+          "desc": "节点式 Stable Diffusion 工作流引擎，本玩法的基础运行环境",
+          "url": "https://github.com/comfyanonymous/ComfyUI"
         },
         {
-          "name": "Ubuntu 22.04 或 Windows WSL2",
-          "desc": "操作系统环境，推荐Linux以获得更好兼容性",
-          "url": "https://ubuntu.com/download"
+          "name": "zhenl/image-studio",
+          "desc": "基于 ComfyUI 的图片生成与提示词调试工具，提供文生图/图生图界面",
+          "url": "https://github.com/zhenl/image-studio"
         },
         {
-          "name": "CUDA 12.1+ 和 cuDNN",
-          "desc": "GPU加速库，确保驱动版本匹配",
-          "url": "https://developer.nvidia.com/cuda-downloads"
+          "name": "Qwen Image 模型",
+          "desc": "本地人像生成模型，需按项目文档下载并放入 ComfyUI 模型目录",
+          "url": "https://huggingface.co/Qwen"
         },
         {
-          "name": "vLLM 或 TensorRT-LLM",
-          "desc": "推理框架，支持FP8和AWQ量化模型加载",
-          "url": "https://github.com/vllm-project/vllm"
-        },
-        {
-          "name": "Hugging Face 账号及模型下载工具",
-          "desc": "获取27B模型权重（如Qwen2.5-27B）",
-          "url": "https://huggingface.co/"
-        },
-        {
-          "name": "Python 3.10+ 和 pip",
-          "desc": "运行推理脚本和依赖管理",
+          "name": "Python 3.10+ 与 Git",
+          "desc": "用于克隆项目、安装依赖和启动服务",
           "url": "https://www.python.org/downloads/"
+        },
+        {
+          "name": "参考教程",
+          "desc": "博客园原文，含完整开发与调试步骤",
+          "url": "https://www.cnblogs.com/zhenl/p/23817460"
         }
       ],
       "steps": [
         {
-          "title": "第1步：环境准备与模型下载",
-          "content": "在双4090机器上安装Ubuntu 22.04，配置CUDA 12.1和驱动。使用pip安装vLLM（pip install vllm）和huggingface_hub。从Hugging Face下载27B模型的FP8和AWQ-INT4量化版本（例如Qwen2.5-27B-Instruct-FP8和Qwen2.5-27B-Instruct-AWQ）。确保模型存放于SSD路径以加快加载速度。",
-          "tip": "下载前用huggingface-cli login登录，避免限速；模型文件较大，建议用aria2多线程下载。"
+          "title": "第1步：搭好 ComfyUI 与 image-studio 运行环境",
+          "content": "先按 ComfyUI 官方文档完成安装并确认能正常启动。然后 git clone zhenl/image-studio 到本地，进入目录安装 requirements.txt 依赖。把 Qwen Image 模型文件放入 ComfyUI 的 models/checkpoints 目录，并在 image-studio 配置中指向正确的 ComfyUI 服务地址。启动 image-studio 后，浏览器打开本地端口，确认界面能正常加载。",
+          "tip": "建议先用官方示例工作流跑通一次文生图，排除模型路径和环境问题后再进入提示词调试。"
         },
         {
-          "title": "第2步：部署FP8模型推理服务",
-          "content": "使用vLLM启动FP8模型服务：python -m vllm.entrypoints.openai.api_server --model /path/to/fp8-model --tensor-parallel-size 2 --dtype float8 --gpu-memory-utilization 0.9。等待服务启动后，用curl测试健康检查接口。记录首次加载时间和显存占用（约40G）。",
-          "tip": "若报错不支持float8，升级vLLM到最新版；可加--max-model-len 8192限制上下文长度节省显存。"
+          "title": "第2步：建立人像基线提示词与固定种子",
+          "content": "在 image-studio 的文生图界面输入一条基础人像提示词，例如「portrait of a young woman, natural light, 50mm lens, detailed skin」。将随机种子固定为一个具体数值，并记录当前采样步数、CFG 和分辨率。先生成一张基线图，作为后续所有对比的参照。这样每次只改提示词，其他变量保持不变。",
+          "tip": "把基线提示词和参数截图保存，后续调试时直接复制，避免手误引入额外变量。"
         },
         {
-          "title": "第3步：部署AWQ-INT4模型推理服务",
-          "content": "同样用vLLM启动AWQ模型：python -m vllm.entrypoints.openai.api_server --model /path/to/awq-model --tensor-parallel-size 2 --quantization awq --gpu-memory-utilization 0.9。注意端口与FP8服务区分（如8001）。测试接口连通性，记录显存占用（约28G）和加载时间。",
-          "tip": "AWQ模型需指定--quantization awq，否则可能加载失败；可同时运行两个服务对比，但需确保显存足够。"
+          "title": "第3步：用提示词变体做单变量对比",
+          "content": "在基线提示词基础上，每次只改一个描述维度：先只改光线（natural light → studio light），再只改镜头（50mm → 85mm），再只改表情或服装。每改一次生成一张图，并与基线图并排查看。把效果明显更好的变体记录下来，形成你自己的「人像提示词词库」。",
+          "tip": "一次只改一个词，才能判断到底是哪个词在起作用；同时改多个词会让你无法归因。"
         },
         {
-          "title": "第4步：运行文本与多模态测试集",
-          "content": "准备100道文本题（涵盖问答、推理、代码）和17道多模态题（图文问答）。编写Python脚本，分别向两个服务发送相同请求，记录响应内容、延迟和token数。使用OpenAI兼容接口调用，设置temperature=0保证确定性。保存结果到CSV文件。",
-          "tip": "多模态题需模型支持视觉，若27B模型不带视觉，可换用支持多模态的变体；测试时关闭流式输出以便统计。"
+          "title": "第4步：用图生图验证提示词稳定性",
+          "content": "把基线图或满意的人像图导入图生图模式，设置较低的重绘幅度（如 0.3-0.5），再叠加你调试出的提示词变体。观察同一张人脸在不同提示词下的保持程度和细节变化。如果人物结构崩坏，说明重绘幅度过高或提示词冲突，需要回调参数。",
+          "tip": "图生图是检验提示词是否「过度约束」的好方法：好提示词应该增强细节，而不是改变人物身份。"
         },
         {
-          "title": "第5步：统计精度与速度指标",
-          "content": "对文本题，用人工或自动评分（如GPT-4打分）计算准确率；对多模态题，按步骤级匹配评估。从日志中提取prefill时间（首token延迟）和decode时间（每token延迟）。计算FP8与AWQ-INT4的准确率差异和prefill速度比。整理成对比表格。",
-          "tip": "prefill速度受输入长度影响大，建议固定输入长度（如512token）测试；多次取平均减少波动。"
-        },
-        {
-          "title": "第6步：根据场景选择量化方案",
-          "content": "若应用以文本为主且对精度要求极高，选FP8（准确率98.3%）；若追求吞吐和低延迟（如聊天机器人），选AWQ-INT4（prefill快4.9倍，显存占用更低）。多模态任务两者差距仅一步级，可优先INT4节省资源。最终将选型结论写入部署文档。",
-          "tip": "实际业务可做A/B测试，用真实流量对比用户满意度；INT4适合高并发，FP8适合离线批处理。"
+          "title": "第5步：沉淀模板并批量复现",
+          "content": "把验证有效的提示词结构整理成模板，例如「主体描述 + 光线 + 镜头 + 质感 + 负面提示词」。在 image-studio 中保存这组参数，换主体时只替换主体描述部分。批量生成 4-8 张不同种子的人像，检查模板的泛化能力。最终把模板和对应参数记录到文档中，方便团队复用。",
+          "tip": "负面提示词也要一起固定，否则不同批次的画质差异会让你误判正面提示词的效果。"
         }
       ],
-      "expected_result": "成功在双4090上部署FP8和AWQ-INT4两个27B模型服务，完成702轮测试（100文本+17多模态），得到文本准确率FP8 98.3% vs INT4 97.7%，多模态差距一步级，INT4 prefill速度快4.9倍。显存占用FP8约40G，INT4约28G。可根据需求选择量化版本。",
+      "expected_result": "你能稳定复现同一风格的人像，并清楚知道每个提示词片段对光线、镜头感、皮肤质感的具体影响；手里有一套经过验证的人像提示词模板，换主体后仍能批量产出质量一致的人像图。",
       "faq": [
         {
-          "q": "双4090 48G能否同时运行FP8和AWQ-INT4两个服务？",
-          "a": "可以，但FP8占用约40G，INT4约28G，总和超48G，需分时运行或使用不同GPU。建议一次只跑一个，或使用NVLink桥接但显存不叠加。"
+          "q": "必须用 Qwen Image 模型吗？",
+          "a": "不是。image-studio 基于 ComfyUI，理论上可换用其他兼容的 Stable Diffusion 人像模型，但教程中的参数和效果以 Qwen Image 为准，换模型后需重新校准。"
         },
         {
-          "q": "AWQ-INT4精度损失大吗？",
-          "a": "实测文本任务仅差0.6个百分点，多模态差一步级，日常使用几乎无感。但对数学计算或长推理链可能略有影响，建议关键任务用FP8。"
+          "q": "固定种子后画面还是变化很大怎么办？",
+          "a": "检查是否同时改了采样器、步数或分辨率；另外图生图模式下重绘幅度也会引入变化，确保对比时只改提示词。"
         },
         {
-          "q": "为什么INT4的prefill快4.9倍？",
-          "a": "INT4权重体积小，内存带宽压力低，且AWQ量化对矩阵乘有优化，prefill阶段计算密集，INT4的低精度计算单元利用率更高。"
+          "q": "提示词越长越好吗？",
+          "a": "不是。过长且互相冲突的提示词会稀释重点，建议按「主体 + 光线 + 镜头 + 质感」分层，每层 1-2 个关键词，逐步叠加验证。"
         },
         {
-          "q": "27B模型必须用双4090吗？单卡4090 24G行不行？",
-          "a": "单卡24G无法加载27B FP8（需约27G权重），但AWQ-INT4约14G权重，单卡可跑但上下文长度受限，且速度较慢。推荐双卡并行。"
+          "q": "本地显存不够能跑吗？",
+          "a": "可以尝试降低分辨率或使用 ComfyUI 的低显存模式；如果仍然吃力，可先用较小尺寸调试提示词，定稿后再放大出图。"
         },
         {
-          "q": "测试脚本在哪里获取？",
-          "a": "可参考掘金原文的测试方法，或使用开源工具如lm-evaluation-harness。多模态测试需自行准备图文对，可用COCO数据集子集。"
+          "q": "调试好的模板换人物就失效？",
+          "a": "说明模板里混入了过强的主体绑定词。把主体描述抽离成可替换变量，保留光线、镜头、质感等风格层，泛化能力会明显提升。"
         }
       ],
       "variants": [
-        "变体1：将27B模型换成13B或70B，重复本流程测试不同规模下的量化选型，找到性价比拐点。",
-        "变体2：使用TensorRT-LLM替代vLLM，对比FP8和INT4在TensorRT下的性能差异，可能获得更低延迟。",
-        "变体3：结合LoRA微调，在AWQ-INT4模型上做领域适配，观察微调后精度是否追平FP8。"
+        "变体1：把「单变量对比」扩展成 A/B 测试表，每次同时跑两组提示词并记录评分，一周内就能建出个人人像词库。",
+        "变体2：用图生图 + 低重绘幅度做「人像风格迁移」，固定人物结构，只替换光线和质感提示词，适合做同人多风格套图。",
+        "变体3：把调试好的模板接入 image-studio 的批量接口，用脚本替换主体描述，自动生成整套人像素材，用于头像、角色设定或电商模特图。"
       ],
-      "summary": "量化选型没有绝对优劣，文本高精度选FP8，高吞吐低延迟选AWQ-INT4，用实测数据驱动决策。"
+      "summary": "固定种子、单变量对比、图生图验证、模板沉淀——用 ComfyUI 把提示词调试从玄学变成可复现的工程流程。"
     },
-    "generated_at": "2026-11-28T16:34:26.795076+00:00",
+    "generated_at": "2026-11-29T16:43:43.546039+00:00",
     "play_meta": {
-      "title_zh": "双4090实测27B量化选型：FP8 vs AWQ-INT4",
-      "title_en": "700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考）",
+      "title_zh": "用ComfyUI图片工具调试人像提示词",
+      "title_en": "提示词工程实践——从给人像贴胡子说起 - 寻找无名的特质",
+      "source_id": "cnblogs-play",
+      "source_name": "博客园 AI 教程",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "prompt",
+      "difficulty": 3,
+      "time_estimate": "5min",
+      "tools": [
+        "Stable Diffusion"
+      ],
+      "link": "https://www.cnblogs.com/zhenl/p/23817460",
+      "is_domestic": true,
+      "tags": [],
+      "playability_score": 6.5
+    }
+  },
+  "juejin-play-0f37ba4b": {
+    "_sig": "Agent 的“手和脚”：工具接口如何做到安全、可靠与可治理|https://juejin.cn/post/7713156703869321251",
+    "tutorial": {
+      "intro": "本教程教你用工具接口为 AI Agent 搭建一个安全可靠的执行层，让概率性模型提出的动作经过确定性平台的校验与执行，避免“模型乱来”的风险。",
+      "background": "Agent 工具层连接着概率性模型和确定性业务系统：模型负责提出动作，执行平台负责判断该动作是否允许、怎样执行以及失败后如何恢复。很多团队直接让模型调用业务 API，结果出现越权操作、参数错误、失败无重试等问题。本玩法通过设计一个“工具接口 + 执行工作流”的中间层，把模型输出转化为受控的、可审计的、可恢复的确定性执行流程。适用于需要让 Agent 安全操作数据库、调用内部服务或执行自动化任务的场景。",
+      "prerequisites": [
+        {
+          "name": "FastAPI",
+          "desc": "用于快速搭建执行层 HTTP 接口，定义工具路由和请求校验",
+          "url": "https://fastapi.tiangolo.com/"
+        },
+        {
+          "name": "Pydantic",
+          "desc": "定义工具入参和出参的强类型 Schema，实现模型输出到执行参数的转换与校验",
+          "url": "https://docs.pydantic.dev/"
+        },
+        {
+          "name": "OpenAI API 或兼容接口",
+          "desc": "提供模型能力，用于生成工具调用请求（function calling）",
+          "url": "https://platform.openai.com/docs/guides/function-calling"
+        },
+        {
+          "name": "SQLite / PostgreSQL",
+          "desc": "作为示例业务系统，演示执行层如何安全地读写数据",
+          "url": "https://www.sqlite.org/index.html"
+        },
+        {
+          "name": "Postman 或 curl",
+          "desc": "用于调试和测试执行层接口",
+          "url": "https://www.postman.com/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：定义工具接口契约（Tool Schema）",
+          "content": "在 FastAPI 中为每个工具定义 Pydantic 模型，明确入参字段、类型、必填项和取值范围。例如定义一个“查询订单”工具，入参包含 order_id（字符串，必填）和 fields（字符串列表，可选）。同时定义出参模型，包含状态码、数据和错误信息。这样模型输出的 JSON 会先经过 Pydantic 校验，不合法的参数直接拒绝，不会进入业务逻辑。",
+          "tip": "给每个字段加上 description，模型在 function calling 时会参考这些描述生成更准确的参数。"
+        },
+        {
+          "title": "第2步：实现执行层的“允许/拒绝”判断逻辑",
+          "content": "在执行层入口处增加策略校验：根据当前用户身份、工具名称和参数，判断是否允许执行。例如只允许查询当前用户自己的订单，禁止删除操作，限制单次返回条数。可以用一个简单的策略函数或配置文件实现，返回 allow 或 deny 及原因。拒绝时返回结构化错误，模型可以据此调整动作。",
+          "tip": "把策略写成独立模块，方便后续替换为 OPA 或 Casbin 等策略引擎。"
+        },
+        {
+          "title": "第3步：封装工具执行与失败恢复工作流",
+          "content": "为每个工具实现一个执行函数，内部包含：参数二次校验、业务调用、异常捕获、重试逻辑（如网络超时重试 2 次）、幂等键生成（防止重复执行）。执行结果统一包装为 {success, data, error, retryable} 结构。对于可重试错误，返回 retryable=true 并附带建议等待时间；对于不可重试错误，返回明确错误码。",
+          "tip": "用装饰器或中间件统一处理重试和日志，避免每个工具重复写。"
+        },
+        {
+          "title": "第4步：将工具接口注册为模型可调用的 function",
+          "content": "把第1步的 Pydantic 模型转换为 OpenAI function calling 的 JSON Schema，在调用模型时通过 tools 参数传入。模型返回 tool_calls 后，解析出工具名和参数，先经过执行层的策略校验，再调用对应的执行函数。将执行结果作为 tool 消息回传给模型，让模型继续推理或生成最终回答。",
+          "tip": "在 system prompt 中明确告诉模型：如果工具返回 denied 或 error，不要重复相同调用，应换一种方式或向用户说明。"
+        },
+        {
+          "title": "第5步：加入审计日志与可观测性",
+          "content": "在执行层记录每次工具调用的完整信息：时间、用户、工具名、原始参数、校验结果、执行耗时、返回结果、是否重试。将日志写入数据库或日志系统（如 ELK）。这样出现问题时可以回溯模型提出了什么动作、执行层如何判断、最终结果如何。",
+          "tip": "为每次调用生成唯一 trace_id，方便串联模型请求和执行日志。"
+        },
+        {
+          "title": "第6步：端到端测试与调优",
+          "content": "用 Postman 或 curl 直接测试执行层接口，覆盖正常、参数非法、策略拒绝、业务异常、重试成功等场景。然后通过模型发起完整对话，观察模型是否正确使用工具、执行层是否正确拦截。根据日志调整 Schema 描述、策略规则和重试参数。",
+          "tip": "准备一组“对抗性”测试用例，比如让模型尝试越权查询，验证执行层能否稳定拒绝。"
+        }
+      ],
+      "expected_result": "完成以上步骤后，你将得到一个可运行的 Agent 执行层：模型通过 function calling 提出工具调用，执行层自动完成参数校验、策略判断、执行与重试，并返回结构化结果。你可以看到非法参数被拒绝、越权操作被拦截、临时故障自动重试，所有调用都有审计日志。整个流程安全、可控、可恢复。",
+      "faq": [
+        {
+          "q": "模型生成的参数格式不对怎么办？",
+          "a": "在执行层用 Pydantic 严格校验，校验失败时返回详细错误信息给模型，模型通常会在下一轮修正。也可以在 system prompt 中强调参数格式要求。"
+        },
+        {
+          "q": "如何防止模型重复调用同一个工具造成副作用？",
+          "a": "为每个工具调用生成幂等键（如用户ID+工具名+关键参数哈希），执行层检查幂等键是否已处理，已处理则直接返回缓存结果。"
+        },
+        {
+          "q": "策略校验应该放在模型调用前还是后？",
+          "a": "放在模型返回 tool_calls 之后、实际执行之前。模型负责提出动作，执行层负责判断是否允许，这样职责清晰。"
+        },
+        {
+          "q": "重试会不会导致重复扣款等业务问题？",
+          "a": "只对幂等操作或带有幂等键的操作自动重试。非幂等操作（如支付）应返回 retryable=false，由上层决定是否人工介入。"
+        },
+        {
+          "q": "这个方案适合多工具复杂工作流吗？",
+          "a": "适合。你可以把每个工具独立注册，执行层统一管理策略和重试。复杂工作流可以进一步引入工作流引擎（如 Temporal）来编排多步工具调用。"
+        }
+      ],
+      "variants": [
+        "变体1：用 LangChain 的 StructuredTool 替代手写 Pydantic 模型，快速将执行层函数暴露为模型工具，同时保留策略校验中间件。",
+        "变体2：将策略校验层替换为 OPA（Open Policy Agent），用 Rego 语言编写细粒度访问控制规则，实现动态策略管理。",
+        "变体3：引入消息队列（如 RabbitMQ）将工具执行异步化，执行层返回任务ID，模型通过轮询或回调获取结果，适合长耗时工具。"
+      ],
+      "summary": "让模型只负责“提议”，执行层负责“把关和执行”，通过契约校验、策略判断、重试恢复和审计日志，把概率性输出变成安全可靠的确定性动作。"
+    },
+    "generated_at": "2026-11-29T16:43:55.144182+00:00",
+    "play_meta": {
+      "title_zh": "用工具接口设计安全可靠的Agent执行层",
+      "title_en": "Agent 的“手和脚”：工具接口如何做到安全、可靠与可治理",
       "source_id": "juejin-play",
       "source_name": "掘金 AI 实战教程",
       "source_label": "技术社区",
       "source_tier": "B",
       "source_color": "yellow",
       "source_emoji": "🟡",
-      "play_type": "tool_chain",
-      "difficulty": 2,
+      "play_type": "tool_workflow",
+      "difficulty": 3,
       "time_estimate": "30min",
       "tools": [
         "未标注"
       ],
-      "link": "https://juejin.cn/post/7713002886971834406",
+      "link": "https://juejin.cn/post/7713156703869321251",
       "is_domestic": true,
       "tags": [],
-      "playability_score": 7.5
+      "playability_score": 6.5
     }
   },
   "github-play-awesome-rag-aecf866a": {
@@ -2625,6 +2832,340 @@
       ],
       "link": "https://github.com/lizhe2004/Awesome-LLM-RAG-Application",
       "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-play-awesome-chatgpt-prompts-4f7ee941": {
+    "_sig": "f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, a|https://github.com/f/prompts.chat",
+    "tutorial": {
+      "intro": "今天带你挖一个17万星的GitHub宝藏——Awesome ChatGPT Prompts，让你直接抄作业，把ChatGPT变成你的私人专家团。",
+      "background": "这个项目原名Awesome ChatGPT Prompts，是GitHub上最火的提示词合集之一，目前已经收获超过17万颗星。它汇集了全球社区贡献的优质提示词模板，覆盖写作、编程、营销、教育、职业发展等几十个领域。你可以直接复制使用，也可以自建私有化部署，完全免费开源。对于不会写提示词、或者想快速提升ChatGPT输出质量的人来说，这就是一个现成的“提示词军火库”。",
+      "prerequisites": [
+        {
+          "name": "ChatGPT 账号",
+          "desc": "用于测试和使用提示词，免费版即可，Plus效果更佳",
+          "url": "https://chat.openai.com"
+        },
+        {
+          "name": "浏览器",
+          "desc": "访问GitHub仓库和在线版提示词库",
+          "url": "https://github.com/f/prompts.chat"
+        },
+        {
+          "name": "Git（可选）",
+          "desc": "如果你想克隆仓库到本地或自部署",
+          "url": "https://git-scm.com"
+        },
+        {
+          "name": "Node.js 或 Docker（可选）",
+          "desc": "用于自托管私有提示词库",
+          "url": "https://nodejs.org 或 https://www.docker.com"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：打开仓库，找到你需要的提示词分类",
+          "content": "访问 https://github.com/f/prompts.chat ，在README中你会看到按角色和场景分类的提示词列表，比如“Act as a Linux Terminal”“Act as a JavaScript Console”“Act as a Financial Analyst”等。点击任意提示词标题，就能看到完整的提示词内容。建议先浏览目录，找到与你当前任务最匹配的3-5个提示词。",
+          "tip": "不要贪多，先选一个最贴近你需求的提示词，直接复制到ChatGPT里试效果。"
+        },
+        {
+          "title": "第2步：复制提示词并粘贴到ChatGPT",
+          "content": "在GitHub页面点击提示词旁边的复制按钮，或者手动选中提示词全文（通常以“I want you to act as...”开头）。打开ChatGPT新对话，把提示词粘贴进去，然后按回车发送。ChatGPT会回复“OK”或类似确认，表示它已经进入角色。",
+          "tip": "如果提示词里有占位符如[主题]、[语言]，先替换成你的具体内容再发送。"
+        },
+        {
+          "title": "第3步：补充你的具体任务，获取专业输出",
+          "content": "在ChatGPT确认角色后，直接输入你的具体问题或任务。例如你用了“Act as a Financial Analyst”，就可以输入“帮我分析一下特斯拉2024年Q1财报的关键风险点”。ChatGPT会按照提示词设定的专业身份和输出格式来回答。如果输出不够满意，可以追加“请更详细”“用表格呈现”等指令。",
+          "tip": "把ChatGPT的第一次回复当作草稿，用“继续”“优化”“换一种风格”来迭代，效果会更好。"
+        },
+        {
+          "title": "第4步：收藏和整理你的常用提示词",
+          "content": "在GitHub仓库里，你可以给喜欢的提示词点Star，或者把内容复制到自己的Notion、飞书、Obsidian等笔记工具中，按“写作”“编程”“营销”等标签分类。建议建立一个“提示词库”文档，每次用完后记录效果和修改版本，形成自己的提示词资产。",
+          "tip": "用浏览器书签直接收藏GitHub上具体提示词的锚点链接，下次一键直达。"
+        },
+        {
+          "title": "第5步（可选）：自托管私有提示词库",
+          "content": "如果你在团队内使用，或者想完全私有化，可以克隆仓库并自部署。仓库提供了Docker和Node.js两种方式。基本命令：git clone https://github.com/f/prompts.chat.git，然后进入目录，运行docker compose up 或 npm install && npm run dev。部署后你就能在内网访问自己的提示词库，数据完全私有。",
+          "tip": "自托管适合企业内部分享，但需要一定的运维基础；个人用户直接用GitHub在线版就够了。"
+        }
+      ],
+      "expected_result": "你能够快速找到并复制高质量的ChatGPT提示词，让ChatGPT以特定专家身份（如财务分析师、Linux终端、面试官）与你对话，输出专业、结构化的内容。同时你拥有一个可随时查阅的提示词库，甚至能自建私有版本供团队使用。",
+      "faq": [
+        {
+          "q": "这些提示词是免费的吗？",
+          "a": "完全免费且开源，你可以随意使用、修改和分享，甚至商用。"
+        },
+        {
+          "q": "我需要会写代码才能用吗？",
+          "a": "不需要。99%的提示词都是纯文本，复制粘贴到ChatGPT即可，只有自托管才需要一点技术基础。"
+        },
+        {
+          "q": "提示词用中文还是英文？",
+          "a": "原版提示词大多是英文，但你可以直接翻译成中文使用，ChatGPT同样能理解。建议保留英文角色设定，任务描述用中文。"
+        },
+        {
+          "q": "为什么我用了提示词效果不好？",
+          "a": "可能是任务描述不够具体，或者模型版本不同。尝试补充背景信息、指定输出格式，或换用GPT-4。"
+        },
+        {
+          "q": "如何贡献自己的提示词？",
+          "a": "在GitHub仓库提交Pull Request，按照贡献指南添加你的提示词即可，被合并后全球用户都能看到。"
+        }
+      ],
+      "variants": [
+        "变体1：把提示词改造成“系统提示词”用于自定义GPT或API调用，让AI长期保持某个角色。",
+        "变体2：组合多个提示词形成工作流，例如先用“Act as a Market Researcher”做调研，再用“Act as a Copywriter”写文案。",
+        "变体3：基于Awesome ChatGPT Prompts的模板，用变量替换生成自己的提示词生成器，批量生产针对不同场景的提示词。"
+      ],
+      "summary": "把17万星的提示词宝库当成你的AI外脑，复制、微调、迭代，让ChatGPT瞬间变成任何领域的专家。"
+    },
+    "generated_at": "2026-09-12T03:38:58.372154+00:00",
+    "play_meta": {
+      "title_zh": "17万星的ChatGPT提示词宝库",
+      "title_en": "f/prompts.chat: f.k.a. Awesome ChatGPT Prompts. Share, discover, a",
+      "source_id": "github-play-awesome-chatgpt-prompts",
+      "source_name": "GitHub Awesome ChatGPT Prompts",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "prompt",
+      "difficulty": 4,
+      "time_estimate": "5min",
+      "tools": [
+        "ChatGPT"
+      ],
+      "link": "https://github.com/f/prompts.chat",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 8.5
+    }
+  },
+  "github-play-awesome-chatgpt-prompts-a76616d3": {
+    "_sig": "jamez-bondos/awesome-gpt4o-images: Awesome curated collection of images and prom|https://github.com/jamez-bondos/awesome-gpt4o-images",
+    "tutorial": {
+      "intro": "想用 GPT-4o 和 Sora 生成惊艳图片却不知道怎么写提示词？这个 8141 星的 GitHub 合集直接给你现成模板，复制粘贴就能出神图。",
+      "background": "GPT-4o 和 gpt-image-1 的图像生成能力很强，但很多人卡在“不知道怎么写提示词”。GitHub 上的 Awesome GPT-4o Images 项目收集了大量由 GPT-4o 和 Sora 生成的图片及其对应提示词，覆盖写实、插画、3D、海报、表情包等风格。你可以把它当作一个“提示词图书馆”，按风格或场景找到喜欢的图，直接复用它的 prompt，再微调成自己的版本。适合设计师、自媒体运营、AI 绘画爱好者和想快速出图但不想从零写提示词的人。",
+      "prerequisites": [
+        {
+          "name": "ChatGPT（含 GPT-4o 图像生成）",
+          "desc": "用于输入提示词并生成图片，需 Plus/Pro 或 Team 订阅",
+          "url": "https://chatgpt.com"
+        },
+        {
+          "name": "Sora（可选）",
+          "desc": "用于生成视频或更高级的图像变体，需相应订阅",
+          "url": "https://sora.com"
+        },
+        {
+          "name": "GitHub 账号（可选）",
+          "desc": "用于收藏、fork 或提交自己的提示词到合集",
+          "url": "https://github.com"
+        },
+        {
+          "name": "Awesome GPT-4o Images 仓库",
+          "desc": "本教程的核心提示词来源，直接浏览或克隆",
+          "url": "https://github.com/jamez-bondos/awesome-gpt4o-images"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：打开合集仓库，按分类浏览",
+          "content": "访问 https://github.com/jamez-bondos/awesome-gpt4o-images ，在 README 中可以看到按风格、主题或模型分类的图片和提示词。建议先看“目录”或“Table of Contents”，找到你感兴趣的方向，比如“写实人像”“3D 卡通”“电影海报”“表情包”。点击图片或标题会展开对应的 prompt 文本。",
+          "tip": "如果仓库内容很多，直接用浏览器搜索（Ctrl+F）关键词，比如“cyberpunk”“watercolor”“logo”，能快速定位。"
+        },
+        {
+          "title": "第2步：复制提示词，在 ChatGPT 中试跑",
+          "content": "选中你喜欢的图片下方的 prompt 文本，完整复制。打开 ChatGPT，新建对话，选择 GPT-4o 模型，直接粘贴提示词并发送。等待几秒到几十秒，ChatGPT 会生成对应图片。如果第一次效果不理想，不要改提示词，先点“重新生成”看随机性。",
+          "tip": "GPT-4o 对英文提示词理解更准，如果原 prompt 是英文，建议保持英文；如果是中文，也可以直接跑，但可尝试翻译成英文对比效果。"
+        },
+        {
+          "title": "第3步：微调提示词，替换主体和风格",
+          "content": "找到原提示词中的主体词、风格词、颜色词、构图词，逐个替换成你想要的。例如把“a cat”换成“a corgi”，把“cyberpunk”换成“steampunk”，把“neon lights”换成“soft pastel colors”。每次只改 1-2 个变量，方便对比效果。改完后重新发送，观察变化。",
+          "tip": "保留原提示词的结构和修饰词顺序，只替换关键词，成功率最高。不要一次性大改，否则容易崩图。"
+        },
+        {
+          "title": "第4步：保存你的最佳提示词和出图",
+          "content": "把效果好的 prompt 和对应图片保存到本地或笔记软件（如 Notion、Obsidian）。建议按“风格_主体_日期”命名，例如“cyberpunk_city_2025-01”。如果愿意，可以 fork 仓库，把你的提示词和图片提交 Pull Request，贡献给社区。",
+          "tip": "在 ChatGPT 中可以直接右键保存图片，提示词建议同时存一份纯文本，方便以后复制。"
+        },
+        {
+          "title": "第5步：用 Sora 生成动态版本（可选）",
+          "content": "如果你有 Sora 权限，可以把 GPT-4o 生成的图片作为参考图上传到 Sora，再输入类似“animate this image with slow camera pan”的提示词，生成短视频。也可以直接把原提示词改写成视频描述，让 Sora 从零生成动态画面。",
+          "tip": "Sora 对运动描述更敏感，建议在提示词中加入“camera movement”“lighting change”“loop”等词，效果更可控。"
+        }
+      ],
+      "expected_result": "你会在 ChatGPT 中看到与合集示例风格接近的图片，并且能通过替换关键词生成自己的版本。最终你手里会有一组可复用的提示词模板，以及若干张由 GPT-4o 或 Sora 生成的原创图片/视频。",
+      "faq": [
+        {
+          "q": "没有 ChatGPT Plus 能用吗？",
+          "a": "免费版 ChatGPT 每天有少量 GPT-4o 图像生成额度，但次数有限。如果频繁使用，建议升级 Plus 或使用 API（gpt-image-1）。"
+        },
+        {
+          "q": "为什么我复制的提示词出图效果和示例不一样？",
+          "a": "图像生成有随机性，且模型版本、系统提示、对话历史都会影响结果。建议多试几次，并保持提示词完整复制。"
+        },
+        {
+          "q": "提示词是中文的，需要翻译成英文吗？",
+          "a": "GPT-4o 支持中文提示词，但英文提示词通常更稳定、细节更准。可以中英各跑一次对比。"
+        },
+        {
+          "q": "可以商用吗？",
+          "a": "需遵守 OpenAI 的使用条款和版权政策。建议不要直接生成受版权保护的角色或品牌，商用前确认授权。"
+        },
+        {
+          "q": "如何找到更多类似提示词？",
+          "a": "除了这个仓库，还可以搜索“awesome ChatGPT prompts”“GPT-4o image prompts”等关键词，或关注相关 GitHub 话题。"
+        }
+      ],
+      "variants": [
+        "变体1：把合集当作“风格迁移器”——选一张示例图，用 GPT-4o 的“以图生图”功能上传你的照片，再粘贴原提示词，让 AI 把你的照片转成该风格。",
+        "变体2：批量生成同一主题的系列图——固定提示词中的风格词，只替换主体词（如不同动物、不同城市），快速做一套统一风格的头像或海报。",
+        "变体3：结合 Sora 做“图生视频”故事板——先用 GPT-4o 生成 3-5 张连贯场景图，再逐张丢给 Sora 生成短片段，最后剪辑成小故事。"
+      ],
+      "summary": "这个玩法的精髓是：把高质量提示词合集当成“配方书”，先复制跑通，再替换变量微调，最后结合 Sora 做动态扩展，快速从 0 到 1 出神图。"
+    },
+    "generated_at": "2026-09-12T03:38:39.880125+00:00",
+    "play_meta": {
+      "title_zh": "GPT-4o 神图提示词合集",
+      "title_en": "jamez-bondos/awesome-gpt4o-images: Awesome curated collection of images and prompts g",
+      "source_id": "github-play-awesome-chatgpt-prompts",
+      "source_name": "GitHub Awesome ChatGPT Prompts",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "prompt",
+      "difficulty": 5,
+      "time_estimate": "5min",
+      "tools": [
+        "ChatGPT",
+        "Sora"
+      ],
+      "link": "https://github.com/jamez-bondos/awesome-gpt4o-images",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 8.5
+    }
+  },
+  "juejin-play-ed195f1a": {
+    "_sig": "700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考）|https://juejin.cn/post/7713002886971834406",
+    "tutorial": {
+      "intro": "双4090 48G显卡实测27B大模型量化选型：FP8与AWQ-INT4在702轮对话中的表现对比，帮你快速决定部署方案。",
+      "background": "随着27B级别大模型本地部署需求增加，如何在有限显存（如双4090 48G）下选择量化格式成为关键。本文基于掘金实战教程，通过100道文本题和17道多模态题的实测数据，对比FP8和AWQ-INT4的精度与速度差异。实测显示两者在文本任务上几乎打平（98.3% vs 97.7%），多模态任务差距仅一步级，而INT4的prefill速度快4.9倍。适合需要本地部署大模型并追求性价比的开发者参考。",
+      "prerequisites": [
+        {
+          "name": "双NVIDIA RTX 4090 48G显卡",
+          "desc": "提供48G显存，支持27B模型量化推理",
+          "url": "https://www.nvidia.com/zh-cn/geforce/graphics-cards/40-series/rtx-4090/"
+        },
+        {
+          "name": "Ubuntu 22.04 或 Windows WSL2",
+          "desc": "操作系统环境，推荐Linux以获得更好兼容性",
+          "url": "https://ubuntu.com/download"
+        },
+        {
+          "name": "CUDA 12.1+ 和 cuDNN",
+          "desc": "GPU加速库，确保驱动版本匹配",
+          "url": "https://developer.nvidia.com/cuda-downloads"
+        },
+        {
+          "name": "vLLM 或 TensorRT-LLM",
+          "desc": "推理框架，支持FP8和AWQ量化模型加载",
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "name": "Hugging Face 账号及模型下载工具",
+          "desc": "获取27B模型权重（如Qwen2.5-27B）",
+          "url": "https://huggingface.co/"
+        },
+        {
+          "name": "Python 3.10+ 和 pip",
+          "desc": "运行推理脚本和依赖管理",
+          "url": "https://www.python.org/downloads/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "第1步：环境准备与模型下载",
+          "content": "在双4090机器上安装Ubuntu 22.04，配置CUDA 12.1和驱动。使用pip安装vLLM（pip install vllm）和huggingface_hub。从Hugging Face下载27B模型的FP8和AWQ-INT4量化版本（例如Qwen2.5-27B-Instruct-FP8和Qwen2.5-27B-Instruct-AWQ）。确保模型存放于SSD路径以加快加载速度。",
+          "tip": "下载前用huggingface-cli login登录，避免限速；模型文件较大，建议用aria2多线程下载。"
+        },
+        {
+          "title": "第2步：部署FP8模型推理服务",
+          "content": "使用vLLM启动FP8模型服务：python -m vllm.entrypoints.openai.api_server --model /path/to/fp8-model --tensor-parallel-size 2 --dtype float8 --gpu-memory-utilization 0.9。等待服务启动后，用curl测试健康检查接口。记录首次加载时间和显存占用（约40G）。",
+          "tip": "若报错不支持float8，升级vLLM到最新版；可加--max-model-len 8192限制上下文长度节省显存。"
+        },
+        {
+          "title": "第3步：部署AWQ-INT4模型推理服务",
+          "content": "同样用vLLM启动AWQ模型：python -m vllm.entrypoints.openai.api_server --model /path/to/awq-model --tensor-parallel-size 2 --quantization awq --gpu-memory-utilization 0.9。注意端口与FP8服务区分（如8001）。测试接口连通性，记录显存占用（约28G）和加载时间。",
+          "tip": "AWQ模型需指定--quantization awq，否则可能加载失败；可同时运行两个服务对比，但需确保显存足够。"
+        },
+        {
+          "title": "第4步：运行文本与多模态测试集",
+          "content": "准备100道文本题（涵盖问答、推理、代码）和17道多模态题（图文问答）。编写Python脚本，分别向两个服务发送相同请求，记录响应内容、延迟和token数。使用OpenAI兼容接口调用，设置temperature=0保证确定性。保存结果到CSV文件。",
+          "tip": "多模态题需模型支持视觉，若27B模型不带视觉，可换用支持多模态的变体；测试时关闭流式输出以便统计。"
+        },
+        {
+          "title": "第5步：统计精度与速度指标",
+          "content": "对文本题，用人工或自动评分（如GPT-4打分）计算准确率；对多模态题，按步骤级匹配评估。从日志中提取prefill时间（首token延迟）和decode时间（每token延迟）。计算FP8与AWQ-INT4的准确率差异和prefill速度比。整理成对比表格。",
+          "tip": "prefill速度受输入长度影响大，建议固定输入长度（如512token）测试；多次取平均减少波动。"
+        },
+        {
+          "title": "第6步：根据场景选择量化方案",
+          "content": "若应用以文本为主且对精度要求极高，选FP8（准确率98.3%）；若追求吞吐和低延迟（如聊天机器人），选AWQ-INT4（prefill快4.9倍，显存占用更低）。多模态任务两者差距仅一步级，可优先INT4节省资源。最终将选型结论写入部署文档。",
+          "tip": "实际业务可做A/B测试，用真实流量对比用户满意度；INT4适合高并发，FP8适合离线批处理。"
+        }
+      ],
+      "expected_result": "成功在双4090上部署FP8和AWQ-INT4两个27B模型服务，完成702轮测试（100文本+17多模态），得到文本准确率FP8 98.3% vs INT4 97.7%，多模态差距一步级，INT4 prefill速度快4.9倍。显存占用FP8约40G，INT4约28G。可根据需求选择量化版本。",
+      "faq": [
+        {
+          "q": "双4090 48G能否同时运行FP8和AWQ-INT4两个服务？",
+          "a": "可以，但FP8占用约40G，INT4约28G，总和超48G，需分时运行或使用不同GPU。建议一次只跑一个，或使用NVLink桥接但显存不叠加。"
+        },
+        {
+          "q": "AWQ-INT4精度损失大吗？",
+          "a": "实测文本任务仅差0.6个百分点，多模态差一步级，日常使用几乎无感。但对数学计算或长推理链可能略有影响，建议关键任务用FP8。"
+        },
+        {
+          "q": "为什么INT4的prefill快4.9倍？",
+          "a": "INT4权重体积小，内存带宽压力低，且AWQ量化对矩阵乘有优化，prefill阶段计算密集，INT4的低精度计算单元利用率更高。"
+        },
+        {
+          "q": "27B模型必须用双4090吗？单卡4090 24G行不行？",
+          "a": "单卡24G无法加载27B FP8（需约27G权重），但AWQ-INT4约14G权重，单卡可跑但上下文长度受限，且速度较慢。推荐双卡并行。"
+        },
+        {
+          "q": "测试脚本在哪里获取？",
+          "a": "可参考掘金原文的测试方法，或使用开源工具如lm-evaluation-harness。多模态测试需自行准备图文对，可用COCO数据集子集。"
+        }
+      ],
+      "variants": [
+        "变体1：将27B模型换成13B或70B，重复本流程测试不同规模下的量化选型，找到性价比拐点。",
+        "变体2：使用TensorRT-LLM替代vLLM，对比FP8和INT4在TensorRT下的性能差异，可能获得更低延迟。",
+        "变体3：结合LoRA微调，在AWQ-INT4模型上做领域适配，观察微调后精度是否追平FP8。"
+      ],
+      "summary": "量化选型没有绝对优劣，文本高精度选FP8，高吞吐低延迟选AWQ-INT4，用实测数据驱动决策。"
+    },
+    "generated_at": "2026-11-28T16:34:26.795076+00:00",
+    "play_meta": {
+      "title_zh": "双4090实测27B量化选型：FP8 vs AWQ-INT4",
+      "title_en": "700 轮 A/B 实测：27B 的 FP8 与 AWQ-INT4 差多少？单卡 48G 上的量化选型（vLLM 0.34 + xhigh 思考）",
+      "source_id": "juejin-play",
+      "source_name": "掘金 AI 实战教程",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "tool_chain",
+      "difficulty": 2,
+      "time_estimate": "30min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://juejin.cn/post/7713002886971834406",
+      "is_domestic": true,
       "tags": [],
       "playability_score": 7.5
     }
@@ -6031,559 +6572,6 @@
       "is_domestic": true,
       "tags": [],
       "playability_score": 6.5
-    }
-  },
-  "cnblogs-play-1945a1c2": {
-    "_sig": "Agent 小知识｜黑板架构：多个 Agent 如何协作解决复杂问题？ - 小七-七牛开发者|https://www.cnblogs.com/Qiniu-developer/p/23719835",
-    "tutorial": {
-      "intro": "本教程教你用「黑板架构」让多个 AI Agent 围绕同一个复杂问题持续协作，以排查报表导出 API 超时为例，实现日志、指标、链路等 Agent 的发现共享与协同推理。",
-      "background": "在真实运维场景中，排查一个 API 超时往往需要同时看日志、指标、链路追踪、数据库慢查询等多个数据源。单个 Agent 很难独立完成，而让多个 Agent 依次传递上下文又容易丢失关键信息。黑板架构借鉴经典 AI 设计模式：所有 Agent 共享一块「黑板」写入和读取发现，围绕同一问题持续协作。本玩法适合复杂故障排查、多源数据分析、跨系统根因定位等场景，难度中等偏上，但一旦跑通可复用到很多协作型任务。",
-      "prerequisites": [
-        {
-          "name": "Dify",
-          "desc": "用于编排多 Agent 工作流，支持工具调用和变量传递",
-          "url": "https://dify.ai"
-        },
-        {
-          "name": "FastGPT",
-          "desc": "可选替代，用于搭建知识库和 Agent 协作流程",
-          "url": "https://fastgpt.in"
-        },
-        {
-          "name": "OpenAI API 或兼容大模型",
-          "desc": "提供 Agent 推理能力，如 GPT-4o、DeepSeek 等",
-          "url": "https://platform.openai.com"
-        },
-        {
-          "name": "Redis",
-          "desc": "作为「黑板」存储，支持多 Agent 读写共享发现",
-          "url": "https://redis.io"
-        },
-        {
-          "name": "Elasticsearch / Loki",
-          "desc": "日志数据源，供日志 Agent 查询",
-          "url": "https://www.elastic.co"
-        },
-        {
-          "name": "Prometheus + Grafana",
-          "desc": "指标数据源，供指标 Agent 查询",
-          "url": "https://prometheus.io"
-        },
-        {
-          "name": "Jaeger / SkyWalking",
-          "desc": "链路追踪数据源，供链路 Agent 查询",
-          "url": "https://www.jaegertracing.io"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：定义黑板数据结构与协作协议",
-          "content": "在 Redis 中设计一个 Hash 结构作为黑板，键为 `blackboard:{incident_id}`，字段包括 `problem`（问题描述）、`findings`（各 Agent 写入的发现列表）、`hypotheses`（待验证假设）、`conclusion`（当前结论）。同时约定每个 Agent 写入格式：`{agent, timestamp, observation, evidence, confidence}`。这样所有 Agent 都能以统一格式读写，避免上下文丢失。",
-          "tip": "用 Redis List 存 findings 可以保留写入顺序，方便回溯推理链；给每个 incident 设置 TTL 防止黑板无限增长。"
-        },
-        {
-          "title": "第2步：搭建三个数据源 Agent",
-          "content": "在 Dify 中分别创建日志 Agent、指标 Agent、链路 Agent。每个 Agent 配置对应的查询工具：日志 Agent 接 Elasticsearch 查询接口，指标 Agent 接 Prometheus HTTP API，链路 Agent 接 Jaeger API。每个 Agent 的提示词模板统一为：「你是{角色}，请针对问题{problem}查询数据，将发现按约定格式写入黑板，并读取黑板中其他 Agent 的发现作为参考。」",
-          "tip": "提示词里明确要求 Agent 先读黑板再查询，能显著减少重复查询和无效发现。"
-        },
-        {
-          "title": "第3步：编排协作循环与仲裁 Agent",
-          "content": "在 Dify 工作流中设置一个循环节点：依次调用三个数据源 Agent，每轮结束后由仲裁 Agent 读取黑板全部内容，判断是否已能定位根因。若不能，仲裁 Agent 生成新的假设写入 `hypotheses`，并指定下一轮各 Agent 的查询重点。循环最多执行 3-5 轮，避免无限循环。",
-          "tip": "仲裁 Agent 的提示词要强调「基于证据判断」，并要求输出结构化的 `{status: continue|done, next_focus: ...}`，便于工作流分支。"
-        },
-        {
-          "title": "第4步：注入初始问题并触发排查",
-          "content": "向黑板写入初始 `problem`：「报表导出 API 在每日 10:00-11:00 出现 P99 超时超过 30s，影响约 5% 请求。」然后触发工作流。各 Agent 第一轮会分别查询该时段日志错误、接口耗时指标、慢链路 span，并将发现写入黑板。",
-          "tip": "初始问题描述越具体（时间窗口、影响面、指标阈值），Agent 查询越聚焦，排查效率越高。"
-        },
-        {
-          "title": "第5步：观察协作过程并人工干预",
-          "content": "在 Dify 运行日志中实时查看每轮黑板内容变化，重点关注 `findings` 是否出现交叉印证（如日志 Agent 发现慢 SQL，链路 Agent 发现 DB span 耗时占比高）。若发现某 Agent 跑偏，可手动向黑板写入提示或调整其查询范围，再继续循环。",
-          "tip": "把黑板内容定期导出为 Markdown 复盘文档，既是故障报告也是 Agent 协作的调试素材。"
-        },
-        {
-          "title": "第6步：输出根因报告与沉淀",
-          "content": "当仲裁 Agent 判定 `status: done` 时，让它基于黑板全部内容生成根因报告，包含：问题现象、各 Agent 关键发现、证据链、根因结论、修复建议。将报告和黑板快照存入知识库，供后续类似问题检索复用。",
-          "tip": "要求仲裁 Agent 在报告中标注每条结论对应的黑板 finding 编号，保证可追溯。"
-        }
-      ],
-      "expected_result": "工作流运行 2-4 轮后，黑板中汇聚日志、指标、链路三方的交叉证据，仲裁 Agent 输出结构化根因报告（例如「慢 SQL 导致 DB 连接池耗尽，进而引发导出 API 超时」），并附带完整证据链和修复建议。整个过程可在 Dify 运行日志中回放，黑板快照可导出复盘。",
-      "faq": [
-        {
-          "q": "黑板用 Redis 还是用文件/数据库？",
-          "a": "小规模实验用 JSON 文件或 SQLite 即可；多 Agent 并发读写建议用 Redis，支持原子操作和 TTL，部署也简单。"
-        },
-        {
-          "q": "Agent 之间会不会互相污染错误发现？",
-          "a": "会。所以每条 finding 必须带 confidence 和 evidence 字段，仲裁 Agent 要基于证据而非投票做判断，必要时人工干预剔除低质量发现。"
-        },
-        {
-          "q": "循环几轮比较合适？",
-          "a": "一般 3-5 轮足够。超过 5 轮仍无结论，说明问题描述或数据源覆盖不足，应人工介入而不是继续烧 token。"
-        },
-        {
-          "q": "没有 Dify 能用别的工具吗？",
-          "a": "可以。FastGPT、Coze、n8n 甚至自己用 Python + LangChain 都能实现，核心是「共享存储 + 循环编排 + 仲裁判断」三要素。"
-        },
-        {
-          "q": "这个玩法只能用于排查 API 超时吗？",
-          "a": "不是。任何需要多源数据交叉验证的复杂问题都适用，如安全事件分析、用户流失归因、供应链异常定位等。"
-        }
-      ],
-      "variants": [
-        "变体1：把黑板换成向量数据库，让每个 Agent 写入发现时自动生成 embedding，仲裁 Agent 用语义检索找相关发现，适合发现数量大、需要模糊关联的场景。",
-        "变体2：引入「红队 Agent」专门挑战其他 Agent 的结论，在黑板中写入反例和质疑，提升根因判断的严谨性，适合高 stakes 的生产故障复盘。",
-        "变体3：将黑板架构用于产品需求评审，让市场、技术、设计三个 Agent 围绕同一需求文档持续写入风险和方案，仲裁 Agent 汇总评审结论。"
-      ],
-      "summary": "黑板架构的精髓是：用一块共享存储让多个 Agent 围绕同一问题持续读写发现，配合仲裁 Agent 控制循环，把「各自为战」变成「交叉印证」的协作排查。"
-    },
-    "generated_at": "2026-11-19T17:07:03.371354+00:00",
-    "play_meta": {
-      "title_zh": "用黑板架构让多Agent协作排查API超时",
-      "title_en": "Agent 小知识｜黑板架构：多个 Agent 如何协作解决复杂问题？ - 小七-七牛开发者",
-      "source_id": "cnblogs-play",
-      "source_name": "博客园 AI 教程",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "tool_chain",
-      "difficulty": 4,
-      "time_estimate": "30min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://www.cnblogs.com/Qiniu-developer/p/23719835",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 6.5
-    }
-  },
-  "juejin-play-1b2eaa80": {
-    "_sig": "AI 读不懂你的代码怎么办：用高价值注释消除曲解、过度优化与上下文膨胀|https://juejin.cn/post/7709386928819241010",
-    "tutorial": {
-      "intro": "AI 读不懂你的代码，往往是因为注释只写了「做什么」，而没写「为什么」。本教程教你用四类高价值注释，让 AI 准确理解代码意图、边界与取舍。",
-      "background": "很多开发者抱怨 AI 生成的代码「跑偏」：要么曲解需求，要么过度优化，要么把无关上下文塞进 prompt。根源在于注释信息量不足——AI 只能看到函数签名和零散描述，无法还原设计决策。四类高价值注释（意图注释、边界注释、取舍注释、示例注释）能补上这些缺失的上下文，让 AI 在补全、重构、审查时更精准。适用于日常编码、代码审查、AI 辅助重构等场景。",
-      "prerequisites": [
-        {
-          "name": "VS Code",
-          "desc": "主流代码编辑器，用于编写和查看注释",
-          "url": "https://code.visualstudio.com/"
-        },
-        {
-          "name": "GitHub Copilot",
-          "desc": "AI 代码补全工具，验证注释对生成效果的影响",
-          "url": "https://github.com/features/copilot"
-        },
-        {
-          "name": "Cursor",
-          "desc": "AI 优先的编辑器，支持对话式代码理解",
-          "url": "https://cursor.sh/"
-        },
-        {
-          "name": "掘金原文",
-          "desc": "参考教程原文，了解四类注释的完整案例",
-          "url": "https://juejin.cn/post/7709386928819241010"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：识别「做什么」注释并标记待改造点",
-          "content": "打开你的项目，搜索所有只描述行为的注释，例如「// 计算总价」「// 过滤空值」。用 TODO 或 FIXME 标记这些位置，作为后续补充高价值注释的清单。重点标记核心业务函数、公共工具类和易被 AI 误改的复杂逻辑。",
-          "tip": "优先处理被 AI 频繁引用或修改的文件，收益最高。"
-        },
-        {
-          "title": "第2步：补充「意图注释」——说明为什么这样做",
-          "content": "在函数上方用块注释写清楚业务目标、设计动机和预期结果。例如：「本函数用于兼容旧版 API 返回格式，新接口上线后可删除」。意图注释要回答「为什么需要这段代码」，而不是「这段代码做了什么」。AI 看到意图后，不会轻易把兼容逻辑当成冗余删掉。",
-          "tip": "用「为了…」「因为…」「避免…」开头，强制自己写出动机。"
-        },
-        {
-          "title": "第3步：补充「边界注释」——明确输入输出与异常条件",
-          "content": "在参数和返回值附近注释合法范围、空值处理、异常抛出条件。例如：「userId 必须为正整数，否则抛出 IllegalArgumentException」「返回空列表而非 null」。边界注释能防止 AI 生成缺少校验的代码，也能减少过度防御式编程。",
-          "tip": "把边界条件写成断言式短句，AI 更容易在生成时复用。"
-        },
-        {
-          "title": "第4步：补充「取舍注释」——记录方案对比与放弃原因",
-          "content": "在关键实现处注释为什么选 A 不选 B，例如：「此处用同步锁而非分布式锁，因为单机 QPS 低于 100，引入 Redis 成本更高」。取舍注释让 AI 理解约束条件，避免它「好心」改成更复杂但不符合场景的方案。",
-          "tip": "记录被否决的方案名称和一句话原因，信息密度最高。"
-        },
-        {
-          "title": "第5步：补充「示例注释」——给出典型输入输出",
-          "content": "在复杂函数上方用注释写 1-2 组典型输入输出示例，格式如「输入: [1,2,3] -> 输出: 6」。示例注释是 AI 最好的 few-shot 素材，能显著降低曲解概率。对于格式化、解析、计算类函数尤其有效。",
-          "tip": "示例要覆盖正常值和至少一个边界值，效果更好。"
-        },
-        {
-          "title": "第6步：用 AI 工具验证注释效果并迭代",
-          "content": "在 Cursor 或 Copilot 中选中带注释的函数，让 AI 解释代码或生成单元测试，对比改造前后的理解准确度。如果 AI 仍误解，说明注释缺少关键约束，回到第 2-4 步补充。重复 2-3 轮，直到 AI 能准确复述意图和边界。",
-          "tip": "让 AI 用自己的话总结函数职责，是检验注释质量的最快方法。"
-        }
-      ],
-      "expected_result": "AI 在补全、重构和审查代码时能准确复述函数意图、遵守边界条件、尊重既有取舍，曲解和过度优化明显减少；同时由于注释信息密度提高，prompt 中无需堆砌大量上下文，token 消耗下降。",
-      "faq": [
-        {
-          "q": "四类注释必须全部写吗？",
-          "a": "不必。核心业务函数建议四类齐全，简单工具函数至少写意图和边界注释即可。"
-        },
-        {
-          "q": "注释写多了会不会让代码臃肿？",
-          "a": "高价值注释信息密度高，通常每函数 3-5 行即可。避免写「做什么」的废话注释，整体可读性反而提升。"
-        },
-        {
-          "q": "对 AI 生成代码也适用吗？",
-          "a": "适用。让 AI 生成代码时要求它同时输出四类注释，后续维护和二次生成都会更准确。"
-        },
-        {
-          "q": "如何衡量效果？",
-          "a": "对比改造前后 AI 解释代码的准确率、生成测试的覆盖率，以及人工修正次数，通常 1-2 周可见明显差异。"
-        }
-      ],
-      "variants": [
-        "变体1：团队注释模板——将四类注释做成代码片段模板（VS Code Snippet），团队统一使用，提升协作效率。",
-        "变体2：AI 自动补注释——用 Cursor 或 Copilot Chat 让 AI 根据代码反向生成四类注释草稿，人工审核后落库。",
-        "变体3：注释驱动测试生成——把四类注释作为 prompt 输入，让 AI 直接生成覆盖边界和取舍的单元测试。"
-      ],
-      "summary": "用意图、边界、取舍、示例四类注释把「为什么」写进代码，AI 才能从「猜」变成「懂」。"
-    },
-    "generated_at": "2026-11-18T17:01:27.908754+00:00",
-    "play_meta": {
-      "title_zh": "用四类高价值注释让AI准确理解代码",
-      "title_en": "AI 读不懂你的代码怎么办：用高价值注释消除曲解、过度优化与上下文膨胀",
-      "source_id": "juejin-play",
-      "source_name": "掘金 AI 实战教程",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "tool_chain",
-      "difficulty": 5,
-      "time_estimate": "30min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://juejin.cn/post/7709386928819241010",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "ifanr-play-6dc801d5": {
-    "_sig": "DeepSeek 不限额的用法，都在这里了 | 附指南|https://www.ifanr.com/1689869",
-    "tutorial": {
-      "intro": "用 DeepSeek API 接入历史对话记录，打造一个不限额、可长期记忆的私人 AI 助手。",
-      "background": "很多用户在使用 DeepSeek 网页版时，会遇到对话长度限制或历史记录无法跨会话继承的问题。通过 API 接入并手动管理历史记录，你可以突破这些限制，实现无限轮次的连续对话，并且完全掌控数据。这个玩法适合需要长期项目讨论、角色扮演、代码调试等场景，也适合想深入理解大模型上下文机制的开发者。",
-      "prerequisites": [
-        {
-          "name": "DeepSeek 开放平台账号",
-          "desc": "用于获取 API Key，调用 DeepSeek 模型",
-          "url": "https://platform.deepseek.com/"
-        },
-        {
-          "name": "Python 3.8+ 环境",
-          "desc": "运行脚本，管理对话历史",
-          "url": "https://www.python.org/downloads/"
-        },
-        {
-          "name": "openai Python 包",
-          "desc": "DeepSeek API 兼容 OpenAI SDK，用 pip install openai 安装",
-          "url": "https://pypi.org/project/openai/"
-        },
-        {
-          "name": "文本编辑器或 IDE",
-          "desc": "编写和运行代码，如 VS Code、PyCharm",
-          "url": "https://code.visualstudio.com/"
-        },
-        {
-          "name": "参考文章",
-          "desc": "爱范儿 AI 应用原文，提供玩法背景",
-          "url": "https://www.ifanr.com/1689869"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：获取 DeepSeek API Key",
-          "content": "登录 DeepSeek 开放平台，进入「API Keys」页面，点击「创建 API Key」，复制生成的密钥并妥善保存。注意：密钥只显示一次，丢失需重新创建。建议将密钥设置为环境变量，避免硬编码在代码中。",
-          "tip": "免费额度有限，可先充值少量金额测试；密钥不要泄露到公开仓库。"
-        },
-        {
-          "title": "第2步：安装依赖并初始化客户端",
-          "content": "在终端执行 pip install openai 安装官方 SDK。然后新建 Python 文件，导入 OpenAI 类，用 api_key 和 base_url='https://api.deepseek.com' 初始化客户端。这样就能像调用 OpenAI 一样调用 DeepSeek 模型。",
-          "tip": "base_url 必须带 https://，且不要加 /v1 后缀（DeepSeek 兼容路径已内置）。"
-        },
-        {
-          "title": "第3步：设计历史记录存储结构",
-          "content": "创建一个列表 messages 来保存对话历史，每条消息为 {'role': 'user'/'assistant', 'content': '文本'} 格式。每次用户输入后，将用户消息追加到列表，再调用 API 时把整个列表作为 messages 参数传入。这样模型就能看到完整上下文。",
-          "tip": "可以定期将 messages 保存到 JSON 文件，实现跨会话持久化。"
-        },
-        {
-          "title": "第4步：编写循环对话脚本",
-          "content": "用 while True 循环接收用户输入，将输入追加到 messages，调用 client.chat.completions.create(model='deepseek-chat', messages=messages)，获取回复后追加到 messages 并打印。设置退出命令（如输入 'exit'）结束循环。",
-          "tip": "每次调用后检查返回的 usage 字段，监控 token 消耗，避免意外超支。"
-        },
-        {
-          "title": "第5步：导入历史记录并测试不限额对话",
-          "content": "准备一个历史对话的 JSON 文件（格式与 messages 一致），在脚本启动时加载到 messages 列表。运行脚本，连续提问多个问题，观察模型是否能引用之前的对话内容。由于 API 按 token 计费，理论上只要余额充足，对话轮次无硬性限制。",
-          "tip": "如果历史记录过长，可手动截断最早的消息，或使用摘要技术压缩上下文。"
-        }
-      ],
-      "expected_result": "脚本运行后，你可以连续输入任意多轮对话，模型能准确记住并引用之前的所有内容，且对话历史保存在本地文件中，随时可恢复。相比网页版，你完全掌控了上下文长度和存储方式。",
-      "faq": [
-        {
-          "q": "DeepSeek API 真的不限额吗？",
-          "a": "API 本身没有硬性轮次限制，但按 token 计费，余额耗尽则无法继续。只要账户有余额，就可以无限轮次对话。"
-        },
-        {
-          "q": "历史记录太长导致 token 超限怎么办？",
-          "a": "DeepSeek 模型有上下文窗口限制（如 64K），超出会报错。可以截断最早的消息，或使用摘要模型压缩历史，只保留关键信息。"
-        },
-        {
-          "q": "可以用其他模型吗？",
-          "a": "可以，DeepSeek API 兼容 OpenAI 格式，只需修改 model 参数为 'deepseek-chat' 或 'deepseek-reasoner'，也可替换 base_url 使用其他兼容服务。"
-        },
-        {
-          "q": "如何保证 API Key 安全？",
-          "a": "将密钥存储在环境变量中，代码里用 os.getenv 读取；不要将密钥提交到 Git 仓库；定期轮换密钥。"
-        },
-        {
-          "q": "对话历史如何跨设备同步？",
-          "a": "将 messages 列表保存到云存储（如数据库、对象存储），或使用网盘同步 JSON 文件，即可在多设备间共享历史。"
-        }
-      ],
-      "variants": [
-        "变体1：将历史记录存入 SQLite 数据库，实现多会话管理和快速检索。",
-        "变体2：结合 Streamlit 或 Gradio 搭建 Web 界面，让不限额对话更易用。",
-        "变体3：使用 LangChain 的 ConversationBufferMemory 自动管理历史，简化代码。"
-      ],
-      "summary": "核心在于用 API 手动维护 messages 列表，突破网页版限制，实现完全可控的无限轮次对话。"
-    },
-    "generated_at": "2026-11-17T17:17:45.276515+00:00",
-    "play_meta": {
-      "title_zh": "用DeepSeek API接入历史记录实现不限额对话",
-      "title_en": "DeepSeek 不限额的用法，都在这里了 | 附指南",
-      "source_id": "ifanr-play",
-      "source_name": "爱范儿 AI 应用",
-      "source_label": "权威媒体",
-      "source_tier": "A",
-      "source_color": "blue",
-      "source_emoji": "🔵",
-      "play_type": "tool_chain",
-      "difficulty": 3,
-      "time_estimate": "30min",
-      "tools": [
-        "DeepSeek"
-      ],
-      "link": "https://www.ifanr.com/1689869",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "cnblogs-play-647309e7": {
-    "_sig": "手把手教你：相似度全是 0.9？向量没归一化的量纲灾难｜AI工程师踩坑实录·第10篇 - 大雾的小屋|https://www.cnblogs.com/dawudexiaowu/p/23703439",
-    "tutorial": {
-      "intro": "向量检索里相似度分数忽大忽小、阈值怎么设都不对？一行归一化就能让分数回到可解释的 0~1 区间。",
-      "background": "很多人在做 RAG 或语义搜索时，直接拿原始向量做点积或余弦相似度，结果发现分数挤成一团或者量纲爆炸，阈值根本没法设，排序也可能失效。根因是向量没有归一化：点积等于语义分乘以两个向量的范数，范数不受控，分数就不可控。本机实测原始向量点积在 11.7~36.2 之间，归一化后回到 0.232~0.734，阈值立刻变得可解释。修法只需一行代码，但入库和查询两侧都要做，否则依然对不齐。",
-      "prerequisites": [
-        {
-          "name": "Python 3.8+",
-          "desc": "运行环境，用于编写归一化与检索脚本",
-          "url": "https://www.python.org/downloads/"
-        },
-        {
-          "name": "NumPy",
-          "desc": "向量计算与 L2 归一化",
-          "url": "https://numpy.org/install/"
-        },
-        {
-          "name": "sentence-transformers",
-          "desc": "生成文本嵌入向量（也可用 OpenAI Embedding API 替代）",
-          "url": "https://www.sbert.net/"
-        },
-        {
-          "name": "FAISS 或 Chroma",
-          "desc": "向量库，用于验证归一化前后的检索效果",
-          "url": "https://github.com/facebookresearch/faiss"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：复现问题，观察原始分数分布",
-          "content": "先用 sentence-transformers 加载一个嵌入模型（如 all-MiniLM-L6-v2），把 10~20 条文本编码成向量。然后两两计算点积，打印最小值和最大值。你会看到分数跨度很大（例如 11.7~36.2），完全无法用 0.8 这种阈值来筛选。",
-          "tip": "用 np.dot 计算点积即可，不要先做余弦相似度，否则会掩盖范数的影响。"
-        },
-        {
-          "title": "第2步：写一行归一化函数",
-          "content": "定义一个 normalize 函数：v / np.linalg.norm(v, axis=-1, keepdims=True)。注意要处理零向量，加一个极小值 eps 防止除零。这一行就是整个修复的核心。",
-          "tip": "keepdims=True 能保持维度，方便批量处理；eps 建议用 1e-12。"
-        },
-        {
-          "title": "第3步：入库侧统一归一化",
-          "content": "在把向量写入 FAISS 或 Chroma 之前，先调用 normalize 函数处理所有文档向量。确保入库的每一个向量都是单位长度。如果你用的是 FAISS 的 IndexFlatIP，归一化后内积就等于余弦相似度。",
-          "tip": "批量归一化后再 add，不要逐条处理，避免遗漏。"
-        },
-        {
-          "title": "第4步：查询侧同样归一化",
-          "content": "用户查询编码成向量后，也必须做同样的归一化，再拿去检索。很多阈值失效的案例就是只归一化了入库侧，查询侧没做，导致两边量纲不一致。",
-          "tip": "把归一化封装成 encode_and_normalize 函数，入库和查询共用，杜绝不一致。"
-        },
-        {
-          "title": "第5步：验证分数区间与阈值",
-          "content": "重新计算归一化后的点积，观察分数是否回到 0~1 附近（实测 0.232~0.734）。此时可以放心设置阈值，例如 0.5 以上为相关。再对比归一化前后的 Top-K 排序，确认排序稳定性提升。",
-          "tip": "用同一批 query 做 A/B 对比，记录阈值命中率和排序变化。"
-        }
-      ],
-      "expected_result": "归一化后，相似度分数从 11.7~36.2 收敛到 0.232~0.734，阈值可以按 0.5 左右稳定设置，Top-K 排序不再受向量范数干扰，检索结果可解释性大幅提升。",
-      "faq": [
-        {
-          "q": "为什么只归一化入库侧不够？",
-          "a": "点积是双向的，查询向量范数不受控时，分数依然会被放大或缩小，必须两侧都归一化才能让内积等价于余弦相似度。"
-        },
-        {
-          "q": "归一化后还能用欧氏距离吗？",
-          "a": "可以，但单位向量下欧氏距离与余弦相似度单调对应，建议直接用内积或余弦，语义更直观。"
-        },
-        {
-          "q": "零向量怎么处理？",
-          "a": "在分母加 eps（如 1e-12），避免除零；同时检查嵌入模型是否真的产出了零向量，那通常是异常输入。"
-        },
-        {
-          "q": "所有嵌入模型都需要归一化吗？",
-          "a": "大多数模型输出未归一化向量，建议统一做；部分模型（如 OpenAI text-embedding-3）已归一化，但显式再做一次也无害。"
-        }
-      ],
-      "variants": [
-        "变体1：在向量库层面开启归一化——FAISS 用 IndexFlatIP 前手动归一化，Chroma 可在写入前统一处理，Milvus 支持 IP 度量并建议归一化。",
-        "变体2：把归一化封装进嵌入管道——用 LangChain 的 Embeddings 包装类，在 embed_documents 和 embed_query 里自动归一化，业务代码零改动。",
-        "变体3：用余弦相似度替代点积——直接调用 sklearn 的 cosine_similarity，内部自动归一化，适合小规模验证，但大规模检索仍建议预归一化加内积。"
-      ],
-      "summary": "向量检索阈值失效的根因是范数不受控，一行 L2 归一化并在入库与查询两侧同时执行，就能让分数回到可解释区间。"
-    },
-    "generated_at": "2026-11-18T17:01:36.434602+00:00",
-    "play_meta": {
-      "title_zh": "用一行归一化修复向量相似度阈值失效",
-      "title_en": "手把手教你：相似度全是 0.9？向量没归一化的量纲灾难｜AI工程师踩坑实录·第10篇 - 大雾的小屋",
-      "source_id": "cnblogs-play",
-      "source_name": "博客园 AI 教程",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "tool_chain",
-      "difficulty": 3,
-      "time_estimate": "30min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://www.cnblogs.com/dawudexiaowu/p/23703439",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "juejin-play-a2b2612e": {
-    "_sig": "AI 总模仿代码库里的过时写法怎么办：先清坏样例，再用类型与测试让 AI 无法犯错|https://juejin.cn/post/7709358271694520329",
-    "tutorial": {
-      "intro": "AI 总爱抄你项目里的旧代码？不是它学坏了，而是坏样例没清理。两步就能治：先删可抄的旧代码，再用类型和测试让错写法编译不过。",
-      "background": "很多团队在用 AI 辅助编码时发现，AI 生成的代码风格越来越像项目里的历史遗留代码——命名随意、类型松散、缺少校验。根本原因是 AI 的上下文里充满了可被模仿的坏样例。这个玩法通过「清理坏样例 + 类型与测试约束」两步，让 AI 只能学到好写法，从源头约束代码风格。适用于任何有历史包袱、正在引入 AI 编码的团队。",
-      "prerequisites": [
-        {
-          "name": "TypeScript",
-          "desc": "利用严格类型检查让错误写法编译失败",
-          "url": "https://www.typescriptlang.org/"
-        },
-        {
-          "name": "ESLint",
-          "desc": "静态检查代码风格，配合 AI 生成后自动修复",
-          "url": "https://eslint.org/"
-        },
-        {
-          "name": "Jest / Vitest",
-          "desc": "单元测试框架，用测试用例锁定正确行为",
-          "url": "https://jestjs.io/ 或 https://vitest.dev/"
-        },
-        {
-          "name": "Git",
-          "desc": "版本控制，用于安全删除旧代码和回滚",
-          "url": "https://git-scm.com/"
-        },
-        {
-          "name": "AI 编码助手（如 GitHub Copilot / Cursor）",
-          "desc": "生成代码的工具，本玩法对其输出进行约束",
-          "url": "https://github.com/features/copilot 或 https://cursor.sh/"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第1步：盘点并标记「坏样例」代码",
-          "content": "在项目里搜索那些你不想让 AI 模仿的旧写法，比如 any 类型、var 声明、回调地狱、重复的工具函数。用 Git 分支或注释标记它们，列出清单。重点找 AI 最容易抄的：公共 utils、旧组件、遗留 API 封装。",
-          "tip": "可以先用 ESLint 的 no-explicit-any、no-var 等规则扫一遍，快速定位坏样例。"
-        },
-        {
-          "title": "第2步：安全删除或隔离坏样例",
-          "content": "对于确认不再使用的旧代码，直接删除；对于仍需保留但不想被 AI 抄的代码，移到单独的 legacy 目录并在 .cursorignore 或 .copilotignore 中排除。确保 AI 的上下文里看不到这些坏样例。删除前务必跑通测试，用 Git 提交以便回滚。",
-          "tip": "删除前先打 tag 或建分支，万一误删可以快速恢复。"
-        },
-        {
-          "title": "第3步：开启严格类型检查，让错写法编译不过",
-          "content": "在 tsconfig.json 中开启 strict: true、noImplicitAny: true、strictNullChecks: true 等选项。配置 ESLint 规则（如 @typescript-eslint/no-explicit-any 设为 error）。这样 AI 生成的 any 类型或松散写法会直接报错，迫使它改用正确类型。",
-          "tip": "可以逐步开启严格选项，先开 noImplicitAny，再开 strictNullChecks，避免一次性改动太大。"
-        },
-        {
-          "title": "第4步：用测试用例锁定正确行为",
-          "content": "为关键函数和组件编写单元测试，覆盖边界条件和错误处理。当 AI 生成不符合预期的代码时，测试会失败，你就能及时发现并纠正。测试本身也是给 AI 的「好样例」，让它学习正确的调用方式。",
-          "tip": "测试文件命名清晰，如 *.test.ts，并放在 AI 容易读取的目录，让 AI 参考测试写法。"
-        },
-        {
-          "title": "第5步：在 AI 提示词中明确约束",
-          "content": "在给 AI 的提示词中加入风格约束，例如「使用 TypeScript 严格模式，禁止 any，遵循项目 ESLint 规则，参考现有测试文件」。配合前几步的工程约束，形成双重保险。每次 AI 生成后，运行类型检查和测试，不通过就让它重写。",
-          "tip": "可以把常用约束保存为提示词模板，每次对话直接粘贴，省时省力。"
-        }
-      ],
-      "expected_result": "AI 生成的代码不再出现 any、var 等坏写法，类型检查通过，测试全部绿色。项目代码风格趋于统一，新代码自动遵循最佳实践，团队 review 成本明显下降。",
-      "faq": [
-        {
-          "q": "删除旧代码风险太大怎么办？",
-          "a": "可以先隔离而不是删除：把旧代码移到 legacy 目录并在 AI 工具中排除，同时用 Git 保留历史。确认无引用后再逐步删除。"
-        },
-        {
-          "q": "严格类型检查导致大量报错，如何推进？",
-          "a": "分阶段开启规则，先开 noImplicitAny，修复完再开 strictNullChecks。也可以对 legacy 目录单独放宽规则，新代码严格执行。"
-        },
-        {
-          "q": "AI 不遵守提示词约束怎么办？",
-          "a": "工程约束比提示词更可靠。确保类型检查和测试在 CI 中强制执行，AI 生成的代码不通过就无法合并，倒逼它学习正确写法。"
-        },
-        {
-          "q": "没有测试覆盖的老项目怎么开始？",
-          "a": "从核心工具函数和公共组件开始补测试，优先覆盖 AI 最常改动的部分。测试不必追求覆盖率，关键是锁定关键行为。"
-        }
-      ],
-      "variants": [
-        "变体1：用 AI 自动重构坏样例——让 AI 批量将 any 替换为具体类型，再人工 review，加速清理过程。",
-        "变体2：建立「好样例」代码库——专门维护一个 examples 目录，存放符合规范的代码片段，并在提示词中引导 AI 参考。",
-        "变体3：CI 门禁自动化——在 CI 中集成类型检查、ESLint 和测试，AI 生成的 PR 不通过则自动拒绝，形成闭环约束。"
-      ],
-      "summary": "清理坏样例让 AI 无坏可抄，类型与测试让错写法无法存活，双管齐下约束 AI 代码风格。"
-    },
-    "generated_at": "2026-11-18T17:01:46.001452+00:00",
-    "play_meta": {
-      "title_zh": "清理坏样例+类型测试约束AI代码风格",
-      "title_en": "AI 总模仿代码库里的过时写法怎么办：先清坏样例，再用类型与测试让 AI 无法犯错",
-      "source_id": "juejin-play",
-      "source_name": "掘金 AI 实战教程",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "tool_chain",
-      "difficulty": 2,
-      "time_estimate": "30min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://juejin.cn/post/7709358271694520329",
-      "is_domestic": true,
-      "tags": [],
-      "playability_score": 7.5
     }
   }
 }

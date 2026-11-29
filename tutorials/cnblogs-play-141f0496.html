@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用四类高价值注释让AI准确理解代码 - AI 玩法教程 · AI Frontier</title>
+<title>用Antigravity工程化工作流管住AI编程 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-11-29
+      2026-11-30
     </div>
   </div>
 </nav>
@@ -37,16 +37,16 @@
   <div class="max-w-4xl mx-auto px-4 py-10">
     <div class="flex items-center gap-2 mb-3 flex-wrap">
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        🔗 工具链
+        🧭 工作流
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★★★ · 5/5
+        ★★☆☆☆ · 2/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 30min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用四类高价值注释让AI准确理解代码</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用Antigravity工程化工作流管住AI编程</h1>
     
   </div>
 </header>
@@ -59,13 +59,13 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    掘金 AI 实战教程 · B级
+    博客园 AI 教程 · B级
   </span>
   <span class="px-1.5 py-0.5 rounded text-xs bg-red-50 text-red-600 border border-red-200">国内</span>
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://juejin.cn/post/7709386928819241010" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://www.cnblogs.com/iwanc/p/23814667" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">AI 读不懂你的代码，往往是因为注释只写了「做什么」，而没写「为什么」。本教程教你用四类高价值注释，让 AI 准确理解代码意图、边界与取舍。</p>
+  <p class="text-base text-slate-800 leading-relaxed">别再跟 AI 在单个对话框里反复拉扯了，用 Antigravity 的工程化工作流把 AI 编程管得服服帖帖。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    很多开发者抱怨 AI 生成的代码「跑偏」：要么曲解需求，要么过度优化，要么把无关上下文塞进 prompt。根源在于注释信息量不足——AI 只能看到函数签名和零散描述，无法还原设计决策。四类高价值注释（意图注释、边界注释、取舍注释、示例注释）能补上这些缺失的上下文，让 AI 在补全、重构、审查时更精准。适用于日常编码、代码审查、AI 辅助重构等场景。
+    很多开发者刚用 AI 编程时，习惯开一个对话框直接丢提示词让模型改代码，项目一复杂就出现改东忘西、反复返工、Token 消耗失控。真正决定开发体验上限的往往不是底层模型，而是外层的 Harness——工程化调度与约束体系。Antigravity 提供了一套结构化的工作流能力，把提示词、上下文、工具调用和验证环节拆开管理，让 AI 编程从「碰运气」变成「可复现的工程」。本文带你从零搭起这套工作流，适合中大型项目维护、多人协作和需要稳定产出的场景。
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -96,20 +96,24 @@
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">VS Code  <a href="https://code.visualstudio.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">主流代码编辑器，用于编写和查看注释</div>
+      <div class="font-semibold text-slate-900">Antigravity  <a href="https://antigravity.dev" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">核心工作流平台，用于编排 AI 编程任务与约束</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">GitHub Copilot  <a href="https://github.com/features/copilot" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">AI 代码补全工具，验证注释对生成效果的影响</div>
+      <div class="font-semibold text-slate-900">Git  <a href="https://git-scm.com" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">版本控制，用于每步变更的可回滚管理</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Cursor  <a href="https://cursor.sh/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">AI 优先的编辑器，支持对话式代码理解</div>
+      <div class="font-semibold text-slate-900">VS Code  <a href="https://code.visualstudio.com" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">代码编辑器，配合 Antigravity 插件或工作区使用</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">掘金原文  <a href="https://juejin.cn/post/7709386928819241010" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">参考教程原文，了解四类注释的完整案例</div>
+      <div class="font-semibold text-slate-900">Node.js 18+  <a href="https://nodejs.org" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">运行本地脚本与工具链依赖</div>
+    </li>
+    <li class="bg-white border border-slate-200 rounded-lg p-4">
+      <div class="font-semibold text-slate-900">一个待改造的中小型项目仓库  <a href="https://github.com" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">用于实战演练工作流，建议 5000 行以内</div>
     </li>
   </ul>
 </section>
@@ -122,66 +126,55 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         1
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：识别「做什么」注释并标记待改造点</h3>
-      <div class="text-base text-slate-700 leading-loose">打开你的项目，搜索所有只描述行为的注释，例如「// 计算总价」「// 过滤空值」。用 TODO 或 FIXME 标记这些位置，作为后续补充高价值注释的清单。重点标记核心业务函数、公共工具类和易被 AI 误改的复杂逻辑。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：拆解任务，建立工作流骨架</h3>
+      <div class="text-base text-slate-700 leading-loose">在 Antigravity 中新建一个 Workflow，按「需求分析 → 代码修改 → 验证测试 → 提交」四个阶段建立节点。每个节点只负责一件事，避免把全部提示词塞进一个对话框。把项目 README 和目录结构作为全局上下文挂载到工作流入口，让后续每个节点都能复用。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>优先处理被 AI 频繁引用或修改的文件，收益最高。
+          💡 <span class="font-semibold">小贴士：</span>节点粒度控制在「一次只改一个文件或一个函数」，返工率会明显下降。
         </div>
     </div>
     <div id="step-2" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         2
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：补充「意图注释」——说明为什么这样做</h3>
-      <div class="text-base text-slate-700 leading-loose">在函数上方用块注释写清楚业务目标、设计动机和预期结果。例如：「本函数用于兼容旧版 API 返回格式，新接口上线后可删除」。意图注释要回答「为什么需要这段代码」，而不是「这段代码做了什么」。AI 看到意图后，不会轻易把兼容逻辑当成冗余删掉。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：为每个节点编写约束型提示词模板</h3>
+      <div class="text-base text-slate-700 leading-loose">在「代码修改」节点里使用结构化提示词模板：先声明角色（资深工程师）、再给出输入（当前文件内容 + 修改目标）、最后限定输出格式（只输出 diff 或完整文件）。把「不要改动无关代码」「不要引入新依赖」等硬约束写进模板固定位置，而不是每次临时补充。模板保存在 Antigravity 的 Prompt Library 中复用。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>用「为了…」「因为…」「避免…」开头，强制自己写出动机。
+          💡 <span class="font-semibold">小贴士：</span>把「禁止事项」放在提示词末尾，模型遵循率通常更高。
         </div>
     </div>
     <div id="step-3" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         3
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：补充「边界注释」——明确输入输出与异常条件</h3>
-      <div class="text-base text-slate-700 leading-loose">在参数和返回值附近注释合法范围、空值处理、异常抛出条件。例如：「userId 必须为正整数，否则抛出 IllegalArgumentException」「返回空列表而非 null」。边界注释能防止 AI 生成缺少校验的代码，也能减少过度防御式编程。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：接入工具链，让 AI 能读能写能验</h3>
+      <div class="text-base text-slate-700 leading-loose">在 Antigravity 中为工作流配置工具调用：文件读写工具指向项目目录，终端工具用于运行测试命令，Git 工具用于每步自动暂存。配置完成后，AI 在「验证测试」节点可以自动执行 npm test 或 pytest，并把失败日志回传给「代码修改」节点形成闭环。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>把边界条件写成断言式短句，AI 更容易在生成时复用。
+          💡 <span class="font-semibold">小贴士：</span>先只开放读权限跑通流程，确认稳定后再开放写权限和终端执行权限。
         </div>
     </div>
     <div id="step-4" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         4
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：补充「取舍注释」——记录方案对比与放弃原因</h3>
-      <div class="text-base text-slate-700 leading-loose">在关键实现处注释为什么选 A 不选 B，例如：「此处用同步锁而非分布式锁，因为单机 QPS 低于 100，引入 Redis 成本更高」。取舍注释让 AI 理解约束条件，避免它「好心」改成更复杂但不符合场景的方案。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：设置人工确认卡点与 Token 预算</h3>
+      <div class="text-base text-slate-700 leading-loose">在「代码修改」到「验证测试」之间插入人工确认节点，AI 产出 diff 后暂停，由你快速 review 再放行。同时在 Antigravity 的工作流设置里为每个节点设置 Token 上限和最大重试次数，防止模型陷入无限返工循环。超过预算自动中止并保留现场。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>记录被否决的方案名称和一句话原因，信息密度最高。
+          💡 <span class="font-semibold">小贴士：</span>人工卡点不必每步都设，建议只在「写文件」和「执行终端命令」前设置。
         </div>
     </div>
     <div id="step-5" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         5
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：补充「示例注释」——给出典型输入输出</h3>
-      <div class="text-base text-slate-700 leading-loose">在复杂函数上方用注释写 1-2 组典型输入输出示例，格式如「输入: [1,2,3] -&gt; 输出: 6」。示例注释是 AI 最好的 few-shot 素材，能显著降低曲解概率。对于格式化、解析、计算类函数尤其有效。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：跑通一个真实小任务并沉淀模板</h3>
+      <div class="text-base text-slate-700 leading-loose">选一个真实小需求（例如给某个函数加参数校验），完整跑一遍工作流：需求分析节点产出修改计划，代码修改节点产出 diff，你确认后验证节点跑测试，最后 Git 节点自动提交。跑通后把本次的提示词模板、工具配置和卡点设置保存为可复用模板，下次同类任务一键套用。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>示例要覆盖正常值和至少一个边界值，效果更好。
-        </div>
-    </div>
-    <div id="step-6" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
-      <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
-        6
-      </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第6步：用 AI 工具验证注释效果并迭代</h3>
-      <div class="text-base text-slate-700 leading-loose">在 Cursor 或 Copilot 中选中带注释的函数，让 AI 解释代码或生成单元测试，对比改造前后的理解准确度。如果 AI 仍误解，说明注释缺少关键约束，回到第 2-4 步补充。重复 2-3 轮，直到 AI 能准确复述意图和边界。</div>
-      
-        <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>让 AI 用自己的话总结函数职责，是检验注释质量的最快方法。
+          💡 <span class="font-semibold">小贴士：</span>第一次跑通后立刻复盘：哪个节点返工最多，就优先优化那个节点的提示词。
         </div>
     </div>
   </div>
@@ -191,7 +184,7 @@
     <span class="text-3xl">✨</span> 完成后你会得到
   </h2>
   <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-base text-slate-800 leading-loose">
-    AI 在补全、重构和审查代码时能准确复述函数意图、遵守边界条件、尊重既有取舍，曲解和过度优化明显减少；同时由于注释信息密度提高，prompt 中无需堆砌大量上下文，token 消耗下降。
+    你拥有一个可复用的 Antigravity 工作流：输入需求后，AI 按阶段产出修改计划、代码 diff 和测试结果，关键节点有人工确认，Token 消耗有上限，每次变更都有 Git 记录可回滚。复杂项目的 AI 编程从「反复拉扯」变成「流水线作业」。
   </div>
 </section>
 <section id="faq" class="mb-10">
@@ -201,31 +194,38 @@
   <div class="space-y-2">
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>四类注释必须全部写吗？</span>
+        <span>Antigravity 和直接用 ChatGPT/Claude 对话框有什么区别？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">不必。核心业务函数建议四类齐全，简单工具函数至少写意图和边界注释即可。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">对话框是单轮无状态交互，Antigravity 把上下文、工具调用、验证和人工卡点编排成有状态的工作流，适合多步骤、可复现的工程任务。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>注释写多了会不会让代码臃肿？</span>
+        <span>工作流节点是不是越多越好？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">高价值注释信息密度高，通常每函数 3-5 行即可。避免写「做什么」的废话注释，整体可读性反而提升。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">不是。节点过多会增加调度开销和 Token 消耗，建议 4-6 个核心节点，每个节点职责单一即可。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>对 AI 生成代码也适用吗？</span>
+        <span>Token 预算设多少合适？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">适用。让 AI 生成代码时要求它同时输出四类注释，后续维护和二次生成都会更准确。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">先用小任务跑一轮看实际消耗，再按 1.5 倍设置上限。代码修改节点通常占大头，可单独放宽。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>如何衡量效果？</span>
+        <span>人工确认卡点会不会拖慢效率？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">对比改造前后 AI 解释代码的准确率、生成测试的覆盖率，以及人工修正次数，通常 1-2 周可见明显差异。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">短期看会多几次点击，但能避免 AI 改错文件后连锁返工，整体效率反而更高。熟练后可只保留写文件和执行命令前的卡点。</div>
+    </details>
+    <details class="bg-white border border-slate-200 rounded-lg group">
+      <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
+        <span>这套工作流适合多大的项目？</span>
+        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+      </summary>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">最适合 5000 行以上、多人协作或需要稳定产出的项目。个人小脚本用单对话框更快，不必上工作流。</div>
     </details>
   </div>
 </section>
@@ -233,14 +233,14 @@
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">🚀</span> 进阶玩法
   </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：团队注释模板——将四类注释做成代码片段模板（VS Code Snippet），团队统一使用，提升协作效率。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：AI 自动补注释——用 Cursor 或 Copilot Chat 让 AI 根据代码反向生成四类注释草稿，人工审核后落库。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：注释驱动测试生成——把四类注释作为 prompt 输入，让 AI 直接生成覆盖边界和取舍的单元测试。</li></ul>
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：CI 集成版——把 Antigravity 工作流的验证节点接到 GitHub Actions，AI 提交 PR 后自动跑测试并回传结果，实现半自动代码审查。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：多模型路由版——在「代码修改」节点按任务类型路由到不同模型（如重构用 Claude、补测试用 GPT），在 Antigravity 中配置模型选择规则。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：文档同步版——增加一个「文档更新」节点，代码修改通过后自动更新 README 或 API 文档，保持代码与文档一致。</li></ul>
 </section>
 <section class="mb-12">
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    用意图、边界、取舍、示例四类注释把「为什么」写进代码，AI 才能从「猜」变成「懂」。
+    用 Antigravity 把 AI 编程拆成有约束、有验证、有卡点的流水线，让模型在工程化框架里干活，而不是在对话框里碰运气。
   </blockquote>
 </section>
 <section class="mb-12">
@@ -248,19 +248,19 @@
     <span class="text-3xl">📚</span> 相关教程
   </h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 MarkItDown 把办公文档转成 Markdown</div>
+    <a href="../playground.html#play-github-play-awesome-comfyui" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub Awesome ComfyUI · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Yolain工作流在ComfyUI里快速搭图像生成流程</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
-    <a href="../playground.html#play-github-play-autogen" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub AutoGen · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">微软18课从零构建AI智能体</div>
+    <a href="../playground.html#play-github-play-awesome-comfyui" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub Awesome ComfyUI · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">ComfyUI 自定义节点合集，一站找齐扩展</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用LangChain搭建AI Agent工作流</div>
+    <a href="../playground.html#play-juejin-play" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">掘金 AI 实战教程 · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用工具接口设计安全可靠的Agent执行层</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a></div>
 </section>

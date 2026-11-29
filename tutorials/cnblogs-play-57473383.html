@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>清理坏样例+类型测试约束AI代码风格 - AI 玩法教程 · AI Frontier</title>
+<title>用ComfyUI图片工具调试人像提示词 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-11-29
+      2026-11-30
     </div>
   </div>
 </nav>
@@ -37,16 +37,16 @@
   <div class="max-w-4xl mx-auto px-4 py-10">
     <div class="flex items-center gap-2 mb-3 flex-wrap">
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        🔗 工具链
+        💬 Prompt 模板
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★☆☆☆ · 2/5
+        ★★★☆☆ · 3/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ⏱ 约 30min
+        ⏱ 约 5min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">清理坏样例+类型测试约束AI代码风格</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用ComfyUI图片工具调试人像提示词</h1>
     
   </div>
 </header>
@@ -59,23 +59,27 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    掘金 AI 实战教程 · B级
+    博客园 AI 教程 · B级
   </span>
   <span class="px-1.5 py-0.5 rounded text-xs bg-red-50 text-red-600 border border-red-200">国内</span>
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://juejin.cn/post/7709358271694520329" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://www.cnblogs.com/zhenl/p/23817460" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
     
+<div class="mb-4">
+  <div class="text-xs text-slate-500 mb-2 font-semibold">🛠 涉及工具</div>
+  <div class="flex items-center gap-1.5 flex-wrap"><span class="inline-flex items-center px-2 py-1 rounded text-xs bg-cyan-50 text-cyan-700 border border-cyan-200">Stable Diffusion</span></div>
+</div>
   </div>
 
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">AI 总爱抄你项目里的旧代码？不是它学坏了，而是坏样例没清理。两步就能治：先删可抄的旧代码，再用类型和测试让错写法编译不过。</p>
+  <p class="text-base text-slate-800 leading-relaxed">用 ComfyUI 搭配本地 Qwen Image 模型，把「人像提示词调试」变成一件可量化、可复现的事——这就是 zhenl/image-studio 的核心玩法。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +90,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    很多团队在用 AI 辅助编码时发现，AI 生成的代码风格越来越像项目里的历史遗留代码——命名随意、类型松散、缺少校验。根本原因是 AI 的上下文里充满了可被模仿的坏样例。这个玩法通过「清理坏样例 + 类型与测试约束」两步，让 AI 只能学到好写法，从源头约束代码风格。适用于任何有历史包袱、正在引入 AI 编码的团队。
+    很多人在写 Stable Diffusion 人像提示词时，全靠盲猜和反复抽卡，效率极低。zhenl/image-studio 是一个基于 ComfyUI 的图片生成工具，支持文生图与图生图，同时内置了提示词调试能力：你可以固定种子、对比不同提示词变体、观察同一人物在不同描述下的变化。它适合需要批量产出人像素材的创作者、想系统学习提示词工程的新手，以及希望把调试过程沉淀为模板的进阶玩家。
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -96,24 +100,24 @@
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">TypeScript  <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">利用严格类型检查让错误写法编译失败</div>
+      <div class="font-semibold text-slate-900">ComfyUI  <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">节点式 Stable Diffusion 工作流引擎，本玩法的基础运行环境</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">ESLint  <a href="https://eslint.org/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">静态检查代码风格，配合 AI 生成后自动修复</div>
+      <div class="font-semibold text-slate-900">zhenl/image-studio  <a href="https://github.com/zhenl/image-studio" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">基于 ComfyUI 的图片生成与提示词调试工具，提供文生图/图生图界面</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Jest / Vitest </div>
-      <div class="text-sm text-slate-600 mt-1">单元测试框架，用测试用例锁定正确行为</div>
+      <div class="font-semibold text-slate-900">Qwen Image 模型  <a href="https://huggingface.co/Qwen" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">本地人像生成模型，需按项目文档下载并放入 ComfyUI 模型目录</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Git  <a href="https://git-scm.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">版本控制，用于安全删除旧代码和回滚</div>
+      <div class="font-semibold text-slate-900">Python 3.10+ 与 Git  <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">用于克隆项目、安装依赖和启动服务</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">AI 编码助手（如 GitHub Copilot / Cursor） </div>
-      <div class="text-sm text-slate-600 mt-1">生成代码的工具，本玩法对其输出进行约束</div>
+      <div class="font-semibold text-slate-900">参考教程  <a href="https://www.cnblogs.com/zhenl/p/23817460" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">博客园原文，含完整开发与调试步骤</div>
     </li>
   </ul>
 </section>
@@ -126,55 +130,55 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         1
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：盘点并标记「坏样例」代码</h3>
-      <div class="text-base text-slate-700 leading-loose">在项目里搜索那些你不想让 AI 模仿的旧写法，比如 any 类型、var 声明、回调地狱、重复的工具函数。用 Git 分支或注释标记它们，列出清单。重点找 AI 最容易抄的：公共 utils、旧组件、遗留 API 封装。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：搭好 ComfyUI 与 image-studio 运行环境</h3>
+      <div class="text-base text-slate-700 leading-loose">先按 ComfyUI 官方文档完成安装并确认能正常启动。然后 git clone zhenl/image-studio 到本地，进入目录安装 requirements.txt 依赖。把 Qwen Image 模型文件放入 ComfyUI 的 models/checkpoints 目录，并在 image-studio 配置中指向正确的 ComfyUI 服务地址。启动 image-studio 后，浏览器打开本地端口，确认界面能正常加载。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>可以先用 ESLint 的 no-explicit-any、no-var 等规则扫一遍，快速定位坏样例。
+          💡 <span class="font-semibold">小贴士：</span>建议先用官方示例工作流跑通一次文生图，排除模型路径和环境问题后再进入提示词调试。
         </div>
     </div>
     <div id="step-2" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         2
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：安全删除或隔离坏样例</h3>
-      <div class="text-base text-slate-700 leading-loose">对于确认不再使用的旧代码，直接删除；对于仍需保留但不想被 AI 抄的代码，移到单独的 legacy 目录并在 .cursorignore 或 .copilotignore 中排除。确保 AI 的上下文里看不到这些坏样例。删除前务必跑通测试，用 Git 提交以便回滚。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：建立人像基线提示词与固定种子</h3>
+      <div class="text-base text-slate-700 leading-loose">在 image-studio 的文生图界面输入一条基础人像提示词，例如「portrait of a young woman, natural light, 50mm lens, detailed skin」。将随机种子固定为一个具体数值，并记录当前采样步数、CFG 和分辨率。先生成一张基线图，作为后续所有对比的参照。这样每次只改提示词，其他变量保持不变。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>删除前先打 tag 或建分支，万一误删可以快速恢复。
+          💡 <span class="font-semibold">小贴士：</span>把基线提示词和参数截图保存，后续调试时直接复制，避免手误引入额外变量。
         </div>
     </div>
     <div id="step-3" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         3
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：开启严格类型检查，让错写法编译不过</h3>
-      <div class="text-base text-slate-700 leading-loose">在 tsconfig.json 中开启 strict: true、noImplicitAny: true、strictNullChecks: true 等选项。配置 ESLint 规则（如 @typescript-eslint/no-explicit-any 设为 error）。这样 AI 生成的 any 类型或松散写法会直接报错，迫使它改用正确类型。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：用提示词变体做单变量对比</h3>
+      <div class="text-base text-slate-700 leading-loose">在基线提示词基础上，每次只改一个描述维度：先只改光线（natural light → studio light），再只改镜头（50mm → 85mm），再只改表情或服装。每改一次生成一张图，并与基线图并排查看。把效果明显更好的变体记录下来，形成你自己的「人像提示词词库」。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>可以逐步开启严格选项，先开 noImplicitAny，再开 strictNullChecks，避免一次性改动太大。
+          💡 <span class="font-semibold">小贴士：</span>一次只改一个词，才能判断到底是哪个词在起作用；同时改多个词会让你无法归因。
         </div>
     </div>
     <div id="step-4" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         4
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：用测试用例锁定正确行为</h3>
-      <div class="text-base text-slate-700 leading-loose">为关键函数和组件编写单元测试，覆盖边界条件和错误处理。当 AI 生成不符合预期的代码时，测试会失败，你就能及时发现并纠正。测试本身也是给 AI 的「好样例」，让它学习正确的调用方式。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：用图生图验证提示词稳定性</h3>
+      <div class="text-base text-slate-700 leading-loose">把基线图或满意的人像图导入图生图模式，设置较低的重绘幅度（如 0.3-0.5），再叠加你调试出的提示词变体。观察同一张人脸在不同提示词下的保持程度和细节变化。如果人物结构崩坏，说明重绘幅度过高或提示词冲突，需要回调参数。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>测试文件命名清晰，如 *.test.ts，并放在 AI 容易读取的目录，让 AI 参考测试写法。
+          💡 <span class="font-semibold">小贴士：</span>图生图是检验提示词是否「过度约束」的好方法：好提示词应该增强细节，而不是改变人物身份。
         </div>
     </div>
     <div id="step-5" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         5
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：在 AI 提示词中明确约束</h3>
-      <div class="text-base text-slate-700 leading-loose">在给 AI 的提示词中加入风格约束，例如「使用 TypeScript 严格模式，禁止 any，遵循项目 ESLint 规则，参考现有测试文件」。配合前几步的工程约束，形成双重保险。每次 AI 生成后，运行类型检查和测试，不通过就让它重写。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：沉淀模板并批量复现</h3>
+      <div class="text-base text-slate-700 leading-loose">把验证有效的提示词结构整理成模板，例如「主体描述 + 光线 + 镜头 + 质感 + 负面提示词」。在 image-studio 中保存这组参数，换主体时只替换主体描述部分。批量生成 4-8 张不同种子的人像，检查模板的泛化能力。最终把模板和对应参数记录到文档中，方便团队复用。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>可以把常用约束保存为提示词模板，每次对话直接粘贴，省时省力。
+          💡 <span class="font-semibold">小贴士：</span>负面提示词也要一起固定，否则不同批次的画质差异会让你误判正面提示词的效果。
         </div>
     </div>
   </div>
@@ -184,7 +188,7 @@
     <span class="text-3xl">✨</span> 完成后你会得到
   </h2>
   <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-base text-slate-800 leading-loose">
-    AI 生成的代码不再出现 any、var 等坏写法，类型检查通过，测试全部绿色。项目代码风格趋于统一，新代码自动遵循最佳实践，团队 review 成本明显下降。
+    你能稳定复现同一风格的人像，并清楚知道每个提示词片段对光线、镜头感、皮肤质感的具体影响；手里有一套经过验证的人像提示词模板，换主体后仍能批量产出质量一致的人像图。
   </div>
 </section>
 <section id="faq" class="mb-10">
@@ -194,31 +198,38 @@
   <div class="space-y-2">
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>删除旧代码风险太大怎么办？</span>
+        <span>必须用 Qwen Image 模型吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以先隔离而不是删除：把旧代码移到 legacy 目录并在 AI 工具中排除，同时用 Git 保留历史。确认无引用后再逐步删除。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">不是。image-studio 基于 ComfyUI，理论上可换用其他兼容的 Stable Diffusion 人像模型，但教程中的参数和效果以 Qwen Image 为准，换模型后需重新校准。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>严格类型检查导致大量报错，如何推进？</span>
+        <span>固定种子后画面还是变化很大怎么办？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">分阶段开启规则，先开 noImplicitAny，修复完再开 strictNullChecks。也可以对 legacy 目录单独放宽规则，新代码严格执行。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">检查是否同时改了采样器、步数或分辨率；另外图生图模式下重绘幅度也会引入变化，确保对比时只改提示词。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>AI 不遵守提示词约束怎么办？</span>
+        <span>提示词越长越好吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">工程约束比提示词更可靠。确保类型检查和测试在 CI 中强制执行，AI 生成的代码不通过就无法合并，倒逼它学习正确写法。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">不是。过长且互相冲突的提示词会稀释重点，建议按「主体 + 光线 + 镜头 + 质感」分层，每层 1-2 个关键词，逐步叠加验证。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>没有测试覆盖的老项目怎么开始？</span>
+        <span>本地显存不够能跑吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">从核心工具函数和公共组件开始补测试，优先覆盖 AI 最常改动的部分。测试不必追求覆盖率，关键是锁定关键行为。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以尝试降低分辨率或使用 ComfyUI 的低显存模式；如果仍然吃力，可先用较小尺寸调试提示词，定稿后再放大出图。</div>
+    </details>
+    <details class="bg-white border border-slate-200 rounded-lg group">
+      <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
+        <span>调试好的模板换人物就失效？</span>
+        <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+      </summary>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">说明模板里混入了过强的主体绑定词。把主体描述抽离成可替换变量，保留光线、镜头、质感等风格层，泛化能力会明显提升。</div>
     </details>
   </div>
 </section>
@@ -226,14 +237,14 @@
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">🚀</span> 进阶玩法
   </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：用 AI 自动重构坏样例——让 AI 批量将 any 替换为具体类型，再人工 review，加速清理过程。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：建立「好样例」代码库——专门维护一个 examples 目录，存放符合规范的代码片段，并在提示词中引导 AI 参考。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：CI 门禁自动化——在 CI 中集成类型检查、ESLint 和测试，AI 生成的 PR 不通过则自动拒绝，形成闭环约束。</li></ul>
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：把「单变量对比」扩展成 A/B 测试表，每次同时跑两组提示词并记录评分，一周内就能建出个人人像词库。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：用图生图 + 低重绘幅度做「人像风格迁移」，固定人物结构，只替换光线和质感提示词，适合做同人多风格套图。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：把调试好的模板接入 image-studio 的批量接口，用脚本替换主体描述，自动生成整套人像素材，用于头像、角色设定或电商模特图。</li></ul>
 </section>
 <section class="mb-12">
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    清理坏样例让 AI 无坏可抄，类型与测试让错写法无法存活，双管齐下约束 AI 代码风格。
+    固定种子、单变量对比、图生图验证、模板沉淀——用 ComfyUI 把提示词调试从玄学变成可复现的工程流程。
   </blockquote>
 </section>
 <section class="mb-12">
@@ -241,19 +252,19 @@
     <span class="text-3xl">📚</span> 相关教程
   </h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+    <a href="../playground.html" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 MarkItDown 把办公文档转成 Markdown</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用MarkItDown把Office文档转成Markdown</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
-    <a href="../playground.html#play-github-play-autogen" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub AutoGen · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">微软18课从零构建AI智能体</div>
+    <a href="../playground.html" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 LangChain 搭建可编排的 AI Agent 工作流</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+    <a href="../playground.html" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
       <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用LangChain搭建AI Agent工作流</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Deer-Flow搭建长任务超级智能体</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a></div>
 </section>

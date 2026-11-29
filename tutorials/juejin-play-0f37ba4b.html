@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用黑板架构让多Agent协作排查API超时 - AI 玩法教程 · AI Frontier</title>
+<title>用工具接口设计安全可靠的Agent执行层 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-11-29
+      2026-11-30
     </div>
   </div>
 </nav>
@@ -37,16 +37,16 @@
   <div class="max-w-4xl mx-auto px-4 py-10">
     <div class="flex items-center gap-2 mb-3 flex-wrap">
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        🔗 工具链
+        🧭 工作流
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★★☆ · 4/5
+        ★★★☆☆ · 3/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 30min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用黑板架构让多Agent协作排查API超时</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用工具接口设计安全可靠的Agent执行层</h1>
     
   </div>
 </header>
@@ -59,13 +59,13 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    博客园 AI 教程 · B级
+    掘金 AI 实战教程 · B级
   </span>
   <span class="px-1.5 py-0.5 rounded text-xs bg-red-50 text-red-600 border border-red-200">国内</span>
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://www.cnblogs.com/Qiniu-developer/p/23719835" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://juejin.cn/post/7713156703869321251" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">本教程教你用「黑板架构」让多个 AI Agent 围绕同一个复杂问题持续协作，以排查报表导出 API 超时为例，实现日志、指标、链路等 Agent 的发现共享与协同推理。</p>
+  <p class="text-base text-slate-800 leading-relaxed">本教程教你用工具接口为 AI Agent 搭建一个安全可靠的执行层，让概率性模型提出的动作经过确定性平台的校验与执行，避免“模型乱来”的风险。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    在真实运维场景中，排查一个 API 超时往往需要同时看日志、指标、链路追踪、数据库慢查询等多个数据源。单个 Agent 很难独立完成，而让多个 Agent 依次传递上下文又容易丢失关键信息。黑板架构借鉴经典 AI 设计模式：所有 Agent 共享一块「黑板」写入和读取发现，围绕同一问题持续协作。本玩法适合复杂故障排查、多源数据分析、跨系统根因定位等场景，难度中等偏上，但一旦跑通可复用到很多协作型任务。
+    Agent 工具层连接着概率性模型和确定性业务系统：模型负责提出动作，执行平台负责判断该动作是否允许、怎样执行以及失败后如何恢复。很多团队直接让模型调用业务 API，结果出现越权操作、参数错误、失败无重试等问题。本玩法通过设计一个“工具接口 + 执行工作流”的中间层，把模型输出转化为受控的、可审计的、可恢复的确定性执行流程。适用于需要让 Agent 安全操作数据库、调用内部服务或执行自动化任务的场景。
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -96,32 +96,24 @@
   <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Dify  <a href="https://dify.ai" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">用于编排多 Agent 工作流，支持工具调用和变量传递</div>
+      <div class="font-semibold text-slate-900">FastAPI  <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">用于快速搭建执行层 HTTP 接口，定义工具路由和请求校验</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">FastGPT  <a href="https://fastgpt.in" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">可选替代，用于搭建知识库和 Agent 协作流程</div>
+      <div class="font-semibold text-slate-900">Pydantic  <a href="https://docs.pydantic.dev/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">定义工具入参和出参的强类型 Schema，实现模型输出到执行参数的转换与校验</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">OpenAI API 或兼容大模型  <a href="https://platform.openai.com" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">提供 Agent 推理能力，如 GPT-4o、DeepSeek 等</div>
+      <div class="font-semibold text-slate-900">OpenAI API 或兼容接口  <a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">提供模型能力，用于生成工具调用请求（function calling）</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Redis  <a href="https://redis.io" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">作为「黑板」存储，支持多 Agent 读写共享发现</div>
+      <div class="font-semibold text-slate-900">SQLite / PostgreSQL  <a href="https://www.sqlite.org/index.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">作为示例业务系统，演示执行层如何安全地读写数据</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Elasticsearch / Loki  <a href="https://www.elastic.co" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">日志数据源，供日志 Agent 查询</div>
-    </li>
-    <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Prometheus + Grafana  <a href="https://prometheus.io" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">指标数据源，供指标 Agent 查询</div>
-    </li>
-    <li class="bg-white border border-slate-200 rounded-lg p-4">
-      <div class="font-semibold text-slate-900">Jaeger / SkyWalking  <a href="https://www.jaegertracing.io" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
-      <div class="text-sm text-slate-600 mt-1">链路追踪数据源，供链路 Agent 查询</div>
+      <div class="font-semibold text-slate-900">Postman 或 curl  <a href="https://www.postman.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline text-sm">→ 访问</a></div>
+      <div class="text-sm text-slate-600 mt-1">用于调试和测试执行层接口</div>
     </li>
   </ul>
 </section>
@@ -134,66 +126,66 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         1
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：定义黑板数据结构与协作协议</h3>
-      <div class="text-base text-slate-700 leading-loose">在 Redis 中设计一个 Hash 结构作为黑板，键为 `blackboard:{incident_id}`，字段包括 `problem`（问题描述）、`findings`（各 Agent 写入的发现列表）、`hypotheses`（待验证假设）、`conclusion`（当前结论）。同时约定每个 Agent 写入格式：`{agent, timestamp, observation, evidence, confidence}`。这样所有 Agent 都能以统一格式读写，避免上下文丢失。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第1步：定义工具接口契约（Tool Schema）</h3>
+      <div class="text-base text-slate-700 leading-loose">在 FastAPI 中为每个工具定义 Pydantic 模型，明确入参字段、类型、必填项和取值范围。例如定义一个“查询订单”工具，入参包含 order_id（字符串，必填）和 fields（字符串列表，可选）。同时定义出参模型，包含状态码、数据和错误信息。这样模型输出的 JSON 会先经过 Pydantic 校验，不合法的参数直接拒绝，不会进入业务逻辑。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>用 Redis List 存 findings 可以保留写入顺序，方便回溯推理链；给每个 incident 设置 TTL 防止黑板无限增长。
+          💡 <span class="font-semibold">小贴士：</span>给每个字段加上 description，模型在 function calling 时会参考这些描述生成更准确的参数。
         </div>
     </div>
     <div id="step-2" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         2
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：搭建三个数据源 Agent</h3>
-      <div class="text-base text-slate-700 leading-loose">在 Dify 中分别创建日志 Agent、指标 Agent、链路 Agent。每个 Agent 配置对应的查询工具：日志 Agent 接 Elasticsearch 查询接口，指标 Agent 接 Prometheus HTTP API，链路 Agent 接 Jaeger API。每个 Agent 的提示词模板统一为：「你是{角色}，请针对问题{problem}查询数据，将发现按约定格式写入黑板，并读取黑板中其他 Agent 的发现作为参考。」</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第2步：实现执行层的“允许/拒绝”判断逻辑</h3>
+      <div class="text-base text-slate-700 leading-loose">在执行层入口处增加策略校验：根据当前用户身份、工具名称和参数，判断是否允许执行。例如只允许查询当前用户自己的订单，禁止删除操作，限制单次返回条数。可以用一个简单的策略函数或配置文件实现，返回 allow 或 deny 及原因。拒绝时返回结构化错误，模型可以据此调整动作。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>提示词里明确要求 Agent 先读黑板再查询，能显著减少重复查询和无效发现。
+          💡 <span class="font-semibold">小贴士：</span>把策略写成独立模块，方便后续替换为 OPA 或 Casbin 等策略引擎。
         </div>
     </div>
     <div id="step-3" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         3
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：编排协作循环与仲裁 Agent</h3>
-      <div class="text-base text-slate-700 leading-loose">在 Dify 工作流中设置一个循环节点：依次调用三个数据源 Agent，每轮结束后由仲裁 Agent 读取黑板全部内容，判断是否已能定位根因。若不能，仲裁 Agent 生成新的假设写入 `hypotheses`，并指定下一轮各 Agent 的查询重点。循环最多执行 3-5 轮，避免无限循环。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第3步：封装工具执行与失败恢复工作流</h3>
+      <div class="text-base text-slate-700 leading-loose">为每个工具实现一个执行函数，内部包含：参数二次校验、业务调用、异常捕获、重试逻辑（如网络超时重试 2 次）、幂等键生成（防止重复执行）。执行结果统一包装为 {success, data, error, retryable} 结构。对于可重试错误，返回 retryable=true 并附带建议等待时间；对于不可重试错误，返回明确错误码。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>仲裁 Agent 的提示词要强调「基于证据判断」，并要求输出结构化的 `{status: continue|done, next_focus: ...}`，便于工作流分支。
+          💡 <span class="font-semibold">小贴士：</span>用装饰器或中间件统一处理重试和日志，避免每个工具重复写。
         </div>
     </div>
     <div id="step-4" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         4
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：注入初始问题并触发排查</h3>
-      <div class="text-base text-slate-700 leading-loose">向黑板写入初始 `problem`：「报表导出 API 在每日 10:00-11:00 出现 P99 超时超过 30s，影响约 5% 请求。」然后触发工作流。各 Agent 第一轮会分别查询该时段日志错误、接口耗时指标、慢链路 span，并将发现写入黑板。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第4步：将工具接口注册为模型可调用的 function</h3>
+      <div class="text-base text-slate-700 leading-loose">把第1步的 Pydantic 模型转换为 OpenAI function calling 的 JSON Schema，在调用模型时通过 tools 参数传入。模型返回 tool_calls 后，解析出工具名和参数，先经过执行层的策略校验，再调用对应的执行函数。将执行结果作为 tool 消息回传给模型，让模型继续推理或生成最终回答。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>初始问题描述越具体（时间窗口、影响面、指标阈值），Agent 查询越聚焦，排查效率越高。
+          💡 <span class="font-semibold">小贴士：</span>在 system prompt 中明确告诉模型：如果工具返回 denied 或 error，不要重复相同调用，应换一种方式或向用户说明。
         </div>
     </div>
     <div id="step-5" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         5
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：观察协作过程并人工干预</h3>
-      <div class="text-base text-slate-700 leading-loose">在 Dify 运行日志中实时查看每轮黑板内容变化，重点关注 `findings` 是否出现交叉印证（如日志 Agent 发现慢 SQL，链路 Agent 发现 DB span 耗时占比高）。若发现某 Agent 跑偏，可手动向黑板写入提示或调整其查询范围，再继续循环。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第5步：加入审计日志与可观测性</h3>
+      <div class="text-base text-slate-700 leading-loose">在执行层记录每次工具调用的完整信息：时间、用户、工具名、原始参数、校验结果、执行耗时、返回结果、是否重试。将日志写入数据库或日志系统（如 ELK）。这样出现问题时可以回溯模型提出了什么动作、执行层如何判断、最终结果如何。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>把黑板内容定期导出为 Markdown 复盘文档，既是故障报告也是 Agent 协作的调试素材。
+          💡 <span class="font-semibold">小贴士：</span>为每次调用生成唯一 trace_id，方便串联模型请求和执行日志。
         </div>
     </div>
     <div id="step-6" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         6
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">第6步：输出根因报告与沉淀</h3>
-      <div class="text-base text-slate-700 leading-loose">当仲裁 Agent 判定 `status: done` 时，让它基于黑板全部内容生成根因报告，包含：问题现象、各 Agent 关键发现、证据链、根因结论、修复建议。将报告和黑板快照存入知识库，供后续类似问题检索复用。</div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">第6步：端到端测试与调优</h3>
+      <div class="text-base text-slate-700 leading-loose">用 Postman 或 curl 直接测试执行层接口，覆盖正常、参数非法、策略拒绝、业务异常、重试成功等场景。然后通过模型发起完整对话，观察模型是否正确使用工具、执行层是否正确拦截。根据日志调整 Schema 描述、策略规则和重试参数。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>要求仲裁 Agent 在报告中标注每条结论对应的黑板 finding 编号，保证可追溯。
+          💡 <span class="font-semibold">小贴士：</span>准备一组“对抗性”测试用例，比如让模型尝试越权查询，验证执行层能否稳定拒绝。
         </div>
     </div>
   </div>
@@ -203,7 +195,7 @@
     <span class="text-3xl">✨</span> 完成后你会得到
   </h2>
   <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-base text-slate-800 leading-loose">
-    工作流运行 2-4 轮后，黑板中汇聚日志、指标、链路三方的交叉证据，仲裁 Agent 输出结构化根因报告（例如「慢 SQL 导致 DB 连接池耗尽，进而引发导出 API 超时」），并附带完整证据链和修复建议。整个过程可在 Dify 运行日志中回放，黑板快照可导出复盘。
+    完成以上步骤后，你将得到一个可运行的 Agent 执行层：模型通过 function calling 提出工具调用，执行层自动完成参数校验、策略判断、执行与重试，并返回结构化结果。你可以看到非法参数被拒绝、越权操作被拦截、临时故障自动重试，所有调用都有审计日志。整个流程安全、可控、可恢复。
   </div>
 </section>
 <section id="faq" class="mb-10">
@@ -213,38 +205,38 @@
   <div class="space-y-2">
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>黑板用 Redis 还是用文件/数据库？</span>
+        <span>模型生成的参数格式不对怎么办？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">小规模实验用 JSON 文件或 SQLite 即可；多 Agent 并发读写建议用 Redis，支持原子操作和 TTL，部署也简单。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">在执行层用 Pydantic 严格校验，校验失败时返回详细错误信息给模型，模型通常会在下一轮修正。也可以在 system prompt 中强调参数格式要求。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>Agent 之间会不会互相污染错误发现？</span>
+        <span>如何防止模型重复调用同一个工具造成副作用？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">会。所以每条 finding 必须带 confidence 和 evidence 字段，仲裁 Agent 要基于证据而非投票做判断，必要时人工干预剔除低质量发现。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">为每个工具调用生成幂等键（如用户ID+工具名+关键参数哈希），执行层检查幂等键是否已处理，已处理则直接返回缓存结果。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>循环几轮比较合适？</span>
+        <span>策略校验应该放在模型调用前还是后？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">一般 3-5 轮足够。超过 5 轮仍无结论，说明问题描述或数据源覆盖不足，应人工介入而不是继续烧 token。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">放在模型返回 tool_calls 之后、实际执行之前。模型负责提出动作，执行层负责判断是否允许，这样职责清晰。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>没有 Dify 能用别的工具吗？</span>
+        <span>重试会不会导致重复扣款等业务问题？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">可以。FastGPT、Coze、n8n 甚至自己用 Python + LangChain 都能实现，核心是「共享存储 + 循环编排 + 仲裁判断」三要素。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">只对幂等操作或带有幂等键的操作自动重试。非幂等操作（如支付）应返回 retryable=false，由上层决定是否人工介入。</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
-        <span>这个玩法只能用于排查 API 超时吗？</span>
+        <span>这个方案适合多工具复杂工作流吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">不是。任何需要多源数据交叉验证的复杂问题都适用，如安全事件分析、用户流失归因、供应链异常定位等。</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">适合。你可以把每个工具独立注册，执行层统一管理策略和重试。复杂工作流可以进一步引入工作流引擎（如 Temporal）来编排多步工具调用。</div>
     </details>
   </div>
 </section>
@@ -252,14 +244,14 @@
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">🚀</span> 进阶玩法
   </h2>
-  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：把黑板换成向量数据库，让每个 Agent 写入发现时自动生成 embedding，仲裁 Agent 用语义检索找相关发现，适合发现数量大、需要模糊关联的场景。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：引入「红队 Agent」专门挑战其他 Agent 的结论，在黑板中写入反例和质疑，提升根因判断的严谨性，适合高 stakes 的生产故障复盘。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：将黑板架构用于产品需求评审，让市场、技术、设计三个 Agent 围绕同一需求文档持续写入风险和方案，仲裁 Agent 汇总评审结论。</li></ul>
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-3"><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体1：用 LangChain 的 StructuredTool 替代手写 Pydantic 模型，快速将执行层函数暴露为模型工具，同时保留策略校验中间件。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体2：将策略校验层替换为 OPA（Open Policy Agent），用 Rego 语言编写细粒度访问控制规则，实现动态策略管理。</li><li class="bg-white border border-purple-200 rounded-lg p-4 text-slate-800">🔹 变体3：引入消息队列（如 RabbitMQ）将工具执行异步化，执行层返回任务ID，模型通过轮询或回调获取结果，适合长耗时工具。</li></ul>
 </section>
 <section class="mb-12">
   <h2 class="text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2">
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    黑板架构的精髓是：用一块共享存储让多个 Agent 围绕同一问题持续读写发现，配合仲裁 Agent 控制循环，把「各自为战」变成「交叉印证」的协作排查。
+    让模型只负责“提议”，执行层负责“把关和执行”，通过契约校验、策略判断、重试恢复和审计日志，把概率性输出变成安全可靠的确定性动作。
   </blockquote>
 </section>
 <section class="mb-12">
@@ -267,19 +259,19 @@
     <span class="text-3xl">📚</span> 相关教程
   </h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用 MarkItDown 把办公文档转成 Markdown</div>
+    <a href="../playground.html#play-cnblogs-play" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">博客园 AI 教程 · 难度 2/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Antigravity工程化工作流管住AI编程</div>
+      <div class="text-xs text-amber-500">★★☆☆☆</div>
+    </a>
+    <a href="../playground.html#play-github-play-awesome-comfyui" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub Awesome ComfyUI · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用Yolain工作流在ComfyUI里快速搭图像生成流程</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a>
-    <a href="../playground.html#play-github-play-autogen" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub AutoGen · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">微软18课从零构建AI智能体</div>
-      <div class="text-xs text-amber-500">★★★☆☆</div>
-    </a>
-    <a href="../playground.html#play-github-play-langchain" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
-      <div class="text-xs text-slate-500 mb-1">GitHub LangChain · 难度 3/5</div>
-      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">用LangChain搭建AI Agent工作流</div>
+    <a href="../playground.html#play-github-play-awesome-comfyui" class="block bg-white border border-slate-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-md transition">
+      <div class="text-xs text-slate-500 mb-1">GitHub Awesome ComfyUI · 难度 3/5</div>
+      <div class="font-semibold text-slate-900 mb-2 line-clamp-2">ComfyUI 自定义节点合集，一站找齐扩展</div>
       <div class="text-xs text-amber-500">★★★☆☆</div>
     </a></div>
 </section>

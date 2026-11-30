@@ -150,6 +150,9 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
     lic = raw.get("license") or ""
     pushed = raw.get("pushed_at") or ""
     quick_start = (raw.get("quick_start") or "").strip()
+    needs_setup = bool(raw.get("needs_setup"))
+    setup_hint = (raw.get("setup_hint") or "").strip()
+    hardware_required = bool(item.get("hardware_required"))
     domestic = item.get("domestic_level") or "B"
     if domestic not in DOMESTIC_BADGE:
         domestic = "B"
@@ -171,15 +174,31 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
         f'<div class="mb-3 px-3 py-2 rounded-lg bg-blue-50 border border-blue-100 text-xs text-blue-800 leading-relaxed">'
         f'<span class="font-semibold">国内上手提示：</span>{_esc(domestic_note[:110])}</div>'
     ) if domestic_note else ''
+    # v5.1：启动型命令不能冒充「Quick Start」，必须显式告知前置步骤
+    qs_label = ("启动命令 · 需先完成部署" if needs_setup
+                else "Quick Start · 来自 README")
+    qs_warn = (
+        '<div class="mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 '
+        'text-xs text-amber-900 leading-relaxed">'
+        f'<span class="font-semibold">\u26a0 前置步骤：</span>{_esc(setup_hint[:150])}</div>'
+    ) if (needs_setup and setup_hint) else ''
     qs_html = (
+        qs_warn +
         '<div class="mb-4 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 text-slate-100">'
         '<div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-700 text-xs">'
-        '<span class="font-semibold text-slate-300">Quick Start · 来自 README</span>'
+        f'<span class="font-semibold text-slate-300">{_esc(qs_label)}</span>'
         '<button type="button" class="copy-cmd px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-xs text-white">复制命令</button>'
         '</div>'
         f'<pre class="px-3 py-2 text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed"><code>{_esc(quick_start[:600])}</code></pre>'
         '</div>'
     ) if quick_start else ''
+    # 硬件项目默认已由闸门拒收；开关 ALLOW_HARDWARE_PLAYS 打开时给醒目警示
+    hw_badge = (
+        '<span class="inline-flex items-center px-2 py-0.5 rounded-full '
+        'bg-red-50 text-red-700 text-xs font-semibold border border-red-200" '
+        'title="需自行采购与组装实体硬件">\u26a0 需实体硬件</span>'
+    ) if hardware_required else ''
+    time_text = "视部署而定" if needs_setup else f"约 {time_min}"
 
     # 教程徽章（教程可用时显示）
     tut_badge = ''
@@ -244,6 +263,7 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
   <div class="flex items-center gap-2 mb-3 flex-wrap">
     {play_type_badge(play_type)}
     {dom_badge}
+    {hw_badge}
     {tier_badge(item)}
     <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200" title="可玩性评分">
       \U0001f3ae {score:.1f}
@@ -271,7 +291,7 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
   <div class="flex items-center gap-2 mb-3 flex-wrap">
     {difficulty_badge(diff)}
     <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-blue-50 text-blue-700 border border-blue-200">
-      \u23f1 约 {time_min}
+      \u23f1 {time_text}
     </span>
     <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-pink-50 text-pink-700 border border-pink-200" title="可复制度">
       \U0001f4cb 复制度 {copy}/5

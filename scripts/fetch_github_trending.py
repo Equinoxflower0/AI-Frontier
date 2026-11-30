@@ -62,10 +62,17 @@ LIST_REPO_RE = re.compile(
 )
 
 # Quick Start 标题
+# v5.1（2026-11-30）：旧版只认「标题开头就是关键词」，导致「## 软件部署」
+# 因前面多了「软件」二字不匹配、「### 4. 从电脑同步代码」因编号前缀不匹配，
+# 反而命中「## 使用教学」并抓到最后一步的 `make run`。现在允许编号前缀，
+# 并补齐中文部署/环境/同步/编译类章节。
 QS_HEADING_RE = re.compile(
-    r"^#{1,4}\s*(quick\s*start|getting\s+started|installation|install|usage|"
-    r"how\s+to\s+run|run|setup|deploy|快速开始|快速上手|安装|使用|运行|部署|上手)"
-    r"[^\n]*$",
+    r"^#{1,4}\s*(?:\d+[\.、)]\s*)?(?:"
+    r"quick\s*start|getting\s+started|installation|install|setup|deploy(?:ment)?|"
+    r"usage|how\s+to\s+run|run|prerequisites|build|"
+    r"快速开始|快速上手|安装|软件部署|部署|环境准备|环境配置|配置环境|"
+    r"从电脑同步代码|同步代码|本地运行|运行|使用|上手|编译|构建|启动"
+    r")[^\n]*$",
     re.I | re.M,
 )
 CODE_BLOCK_RE = re.compile(
@@ -79,6 +86,35 @@ RUN_CMD_RE = re.compile(
     r"ollama\s+(?:run|pull)|cargo\s+(?:run|install)|go\s+run|bash\s+\S+\.sh)\b.*$",
     re.I | re.M,
 )
+
+# 「安装型」命令：能作为上手第一步，单独复制即可开始
+_SETUP_CMD_RE = re.compile(
+    r"^\s*(?:git\s+clone|pip3?\s+install|uv\s+(?:sync|pip|run|tool)|"
+    r"npm\s+(?:install|ci)|pnpm\s+install|yarn\s+install|"
+    r"docker\s+(?:run|compose|build)|make\s+(?:setup|install)|conda\s+create|"
+    r"curl\s+.{0,200}\|\s*(?:sh|bash)|wget\s+.{0,200}\|\s*(?:sh|bash)|"
+    r"cargo\s+install|go\s+install|brew\s+install|apt\s+install|sudo\s+apt|"
+    r"poetry\s+install|bun\s+install|npx\s+|pipx\s+install|winget\s+install|"
+    r"\.?/\S*install\S*)",
+    re.I | re.M,
+)
+# 「启动型」命令：必须已经 clone + 装好依赖，单独复制必然报错
+_START_CMD_RE = re.compile(
+    r"^\s*(?:make\s+(?:run|start|dev|serve|up)|npm\s+(?:run|start|dev)|"
+    r"pnpm\s+(?:dev|start)|yarn\s+(?:dev|start)|"
+    r"python3?\s+(?:main|app|server|run|demo)\S*\.py|python3?\s+-m\s+|"
+    r"node\s+\S+\.js|docker\s+compose\s+up|\./\S+)",
+    re.I | re.M,
+)
+# README 里真实出现过的配置线索（用于 prompt 与文案校验，杜绝 LLM 编造变量名）
+_CONFIG_LINE_RE = re.compile(
+    r"api[_-]?key|base[_-]?url|endpoint|voice-key|make\s+\w+-key|"
+    r"export\s+[A-Z_]|\.env\b|OPENAI_|HF_|dashscope|compatible-mode",
+    re.I,
+)
+# 占位符命令不能复制执行：README 里的 `git clone <本仓库地址>` / `YOUR_XXX` /
+# `curl -fsSL ... | bash` 属于示例，抓进来只会制造第二个「看起来不能执行」的卡片
+_PLACEHOLDER_RE = re.compile(r"<[^>]{1,40}>|YOUR_[A-Z_]+|\bTODO\b|\.\.\.|\bxxx\b", re.I)
 
 _TOKEN = None
 
@@ -236,40 +272,128 @@ def _clean_command_block(block: str) -> str:
         if not ln:
             continue
         ln = re.sub(r"^[>$]\s*", "", ln).strip()   # 去掉 shell 提示符 / markdown 引用
+        ln = re.sub(r"\s+#\s.*$", "", ln).strip()  # 去掉行内注释（不影响 URL 里的 #）
         if not ln or ln.startswith("#") or _DOC_LINE_RE.match(ln):
             continue
         if "[![" in ln or "](" in ln:
+            continue
+        # v5.1：含占位符的行整行丢弃，绝不让示例文本冒充可复制命令
+        if _PLACEHOLDER_RE.search(ln):
             continue
         lines.append(ln)
     return "\n".join(lines[:8]).strip()
 
 
-def extract_quick_start(readme: str) -> str:
-    """从 README 提取一段可直接复制的运行命令；宁可少收，也不能收进说明文字。"""
-    if not readme:
-        return ""
+def _quick_start_candidates(readme: str) -> list:
+    """收集候选代码块。
+
+    v5.1：旧版对每个标题只取「后 1600 字内的第一个代码块」，恰好抓到
+    「使用教学 → 启动」下的 `make run`。现在每个标题取前 2 个代码块，
+    再全文扫一遍含安装命令的块，最后统一定分选最优。
+    """
+    # 返回 (代码块, 是否位于某个 Quick Start 类标题下的第一个代码块)
+    # 标题相关性很重要：否则 README 靠后的「从源码构建」段落会挤掉真正的 Quick Start
     candidates = []
     for m in QS_HEADING_RE.finditer(readme):
-        chunk = readme[m.end(): m.end() + 1600]
-        cm = CODE_BLOCK_RE.search(chunk)
-        if cm:
-            candidates.append(cm.group(1))
-        if len(candidates) >= 3:
+        chunk = readme[m.end(): m.end() + 2000]
+        for j, cm in enumerate(list(CODE_BLOCK_RE.finditer(chunk))[:2]):
+            candidates.append((cm.group(1), j == 0))
+        if len(candidates) >= 16:
+            break
+    # 标准标题缺失 / 部署步骤藏在小标题下时，直接找含安装命令的块
+    for cm in CODE_BLOCK_RE.finditer(readme[:25000]):
+        if _SETUP_CMD_RE.search(cm.group(1)):
+            candidates.append((cm.group(1), False))
+        if len(candidates) >= 22:
             break
     if not candidates:
-        # 没有代码块时，抓全文里显式命令行（用 finditer 取整行，findall 只给动词）
         found = [mm.group(0).strip() for mm in RUN_CMD_RE.finditer(readme[:8000])]
         if found:
-            candidates.append("\n".join(found[:6]))
+            candidates.append(("\n".join(found[:6]), False))
+    return candidates
 
-    for block in candidates:
+
+def _score_command_block(cmd: str, heading_first: bool = False) -> tuple:
+    """返回 (得分, 安装命令数, 是否纯启动命令)。优先「简洁、可直接执行」。"""
+    if len(cmd) < 8 or len(cmd) > 600:
+        return -999, 0, False
+    lines = [ln for ln in cmd.splitlines() if ln.strip()]
+    # 至少一行必须以命令动词开头，杜绝把 markdown 说明当成运行命令
+    if not any(_CMD_START_RE.match(ln) for ln in lines):
+        return -999, 0, False
+    setup_hits = len(_SETUP_CMD_RE.findall(cmd))
+    start_hits = len(_START_CMD_RE.findall(cmd))
+    score = min(setup_hits, 3) * 6
+    if re.search(r"^\s*git\s+clone", cmd, re.I | re.M):
+        score += 3
+    if re.search(r"^\s*cd\s+", cmd, re.I | re.M):
+        score += 1
+    # 单行安装命令最可靠（pip install X / curl…|sh / npx X），优先保留
+    if len(lines) == 1 and setup_hits >= 1:
+        score += 8
+    if len(lines) > 1:
+        score += 1
+    if heading_first:
+        score += 6
+    start_only = setup_hits == 0 and start_hits > 0
+    if start_only:
+        score -= 5
+    return score, setup_hits, start_only
+
+
+def extract_config_hint(readme: str, limit: int = 6) -> str:
+    """抽 README 里真实出现过的配置行，供评分 prompt 引用、并校验文案。
+
+    只收 <200 字的短行，避免把 markdown 表格/长段落塞进数据文件。
+    """
+    lines = []
+    for ln in readme[:25000].splitlines():
+        s = ln.strip()
+        if s and len(s) < 200 and _CONFIG_LINE_RE.search(s):
+            lines.append(s)
+        if len(lines) >= limit:
+            break
+    return " | ".join(lines)[:300]
+
+
+def analyze_quick_start(readme: str) -> dict:
+    """提取 Quick Start，并判定它是不是「需要前置步骤的启动命令」。"""
+    empty = {"quick_start": "", "quick_start_kind": "", "needs_setup": False,
+             "setup_hint": "", "command_score": -999}
+    if not readme:
+        return empty
+    best, best_score, start_only = "", -999, False
+    for block, heading_first in _quick_start_candidates(readme):
         cmd = _clean_command_block(block)
-        if len(cmd) < 8 or len(cmd) > 600:
-            continue
-        # 至少一行必须以命令动词开头，杜绝把 markdown 说明当成运行命令
-        if any(_CMD_START_RE.match(ln) for ln in cmd.splitlines()):
-            return cmd
-    return ""
+        sc, _setup_hits, so = _score_command_block(cmd, heading_first)
+        if sc > best_score:
+            best, best_score, start_only = cmd, sc, so
+    if not best:
+        return empty
+    hint = ""
+    if start_only:
+        if re.search(r"^\s*make\s+", best, re.I | re.M):
+            hint = ("需先 git clone 仓库并 cd 进项目目录，按 README 的部署章节执行 "
+                    "make setup 装好依赖；下方只是最后的启动命令。")
+        elif re.search(r"^\s*(?:npm|pnpm|yarn)\s+", best, re.I | re.M):
+            hint = "需先 git clone 仓库并执行 npm install 安装依赖；下方只是启动命令。"
+        elif re.search(r"^\s*python", best, re.I | re.M):
+            hint = ("需先 git clone 仓库，按 README 安装 requirements / pyproject 依赖；"
+                    "下方只是启动入口。")
+        else:
+            hint = "需先 git clone 仓库并按 README 完成部署与依赖安装；下方只是启动命令。"
+    return {
+        "quick_start": best,
+        "quick_start_kind": "start" if start_only else "install",
+        "needs_setup": start_only,
+        "setup_hint": hint,
+        "command_score": best_score,
+    }
+
+
+def extract_quick_start(readme: str) -> str:
+    """向后兼容：只需命令文本时调用本函数。"""
+    return analyze_quick_start(readme)["quick_start"]
 
 
 def looks_like_list_repo(name: str, desc: str, readme: str) -> bool:
@@ -438,7 +562,8 @@ def collect() -> list:
         readme = fetch_readme(full)
         if looks_like_list_repo(full, r.get("description") or "", readme):
             continue
-        qs = extract_quick_start(readme)
+        qs_meta = analyze_quick_start(readme)
+        qs = qs_meta["quick_start"]
         if not qs:
             continue
         stars = int(r.get("stargazers_count") or 0)
@@ -477,6 +602,10 @@ def collect() -> list:
                 "open_issues": int(r.get("open_issues_count") or 0),
                 "pool": r.get("_pool", ""),
                 "quick_start": qs,
+                "quick_start_kind": qs_meta["quick_start_kind"],
+                "needs_setup": qs_meta["needs_setup"],
+                "setup_hint": qs_meta["setup_hint"],
+                "config_hint": extract_config_hint(readme),
                 "readme_text": readme[:8000],
             },
         })

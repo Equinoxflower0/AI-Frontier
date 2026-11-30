@@ -57,15 +57,29 @@ def build_repo_tutorial(item: dict) -> dict:
     note = item.get("domestic_note") or ""
     level = item.get("domestic_label") or "国内可实践"
     link = item.get("link", "")
+    needs_setup = bool(raw.get("needs_setup"))
+    setup_hint = (raw.get("setup_hint") or "").strip()
+    hardware_required = bool(item.get("hardware_required"))
 
     cmds = [ln.strip() for ln in qs.splitlines()
             if ln.strip() and not ln.strip().startswith("#")][:6]
-    steps = [{
-        "title": "准备环境",
-        "content": f"打开仓库 {link} 阅读 README，准备 {lang} 运行环境。"
-                   f"本项目目前 {stars} stars，{lic}，国内可达性判定为「{level}」。",
-        "tip": "建议先 git clone 到本地，别直接在网页上照抄命令",
-    }]
+    # v5.1：启动型命令必须把「先部署」写成第一步骤，不能让读者直接照抄
+    if needs_setup:
+        steps = [{
+            "title": "先完成部署（必做）",
+            "content": (f"下方的运行命令是项目启动入口，单独复制会报错。先执行 "
+                        f"git clone {link} 把仓库拉到本地、cd 进项目目录，"
+                        f"再按 README 的部署章节安装 {lang} 依赖"
+                        f"（本项目 {stars} stars，{lic}，国内可达性「{level}」）。"),
+            "tip": setup_hint[:120] or "跳过这一步通常会报 No rule to make target / module not found",
+        }]
+    else:
+        steps = [{
+            "title": "准备环境",
+            "content": f"打开仓库 {link} 阅读 README，准备 {lang} 运行环境。"
+                       f"本项目目前 {stars} stars，{lic}，国内可达性判定为「{level}」。",
+            "tip": "建议先 git clone 到本地，别直接在网页上照抄命令",
+        }]
     for i, c in enumerate(cmds, 1):
         steps.append({"title": f"按 Quick Start 执行 · 第 {i} 步",
                       "content": c, "tip": "逐行执行；报依赖错误先看 requirements / pyproject"})
@@ -79,9 +93,17 @@ def build_repo_tutorial(item: dict) -> dict:
         "tip": "",
     })
 
+    intro = (f"{title} 是 GitHub 近 7 天热门的 AI 开源项目。"
+             f"这篇速通教程依据仓库 README 的运行命令整理。")
+    if needs_setup:
+        intro += "注意：下方的命令只是启动入口，需先按第 1 步完成部署与依赖安装。"
+    elif hardware_required:
+        intro += "注意：本项目需要自行采购与组装实体硬件，无法只在电脑上完成。"
+    else:
+        intro += "照着做即可在本地跑起来。"
+
     return {
-        "intro": f"{title} 是 GitHub 近 7 天热门的 AI 开源项目。"
-                 f"这篇速通教程直接依据仓库 README 的运行命令整理，照着做即可在本地跑起来。",
+        "intro": intro,
         "background": (item.get("summary_zh") or item.get("description") or "")[:300],
         "prerequisites": [
             {"name": "Git + 对应语言运行时", "desc": f"{lang} 环境，具体版本以 README 为准", "url": ""},
@@ -366,9 +388,10 @@ def main():
     real_cnt = sum(1 for v in cache.values() if not v.get("tutorial", {}).get("_fallback"))
     print(f"\n========================================")
     print(f"📚 教程生成完成")
-    print(f"   本次新生成：{generated} 篇（LLM 成功）")
+    mode_txt = "LLM 生成" if USE_LLM_TUTORIALS else "依据 README 规则拼装（零 token）"
+    print(f"   本次新生成：{generated} 篇（{mode_txt}）")
     print(f"   本次 fallback：{fallback_cnt} 篇")
-    print(f"   缓存总数：{total} 篇（其中 {real_cnt} 篇高质量）")
+    print(f"   缓存总数：{total} 篇（其中 {real_cnt} 篇完整版）")
     print(f"   输出文件：{CACHE_FILE}")
     print(f"========================================")
 

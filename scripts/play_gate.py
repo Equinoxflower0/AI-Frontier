@@ -26,6 +26,51 @@ DOMESTIC_META = {
     "D": {"label": "不可行",   "emoji": "\U0001f534", "color": "red",     "rank": 3},
 }
 
+# ---------------------------------------------------------------------------
+# v5.1（2026-11-30）：实体硬件项目闸门
+# 起因：桌面人形机器人项目（需 BOM 采购 / 焊接 20 个舵机 / 3D 打印 25 件 /
+# 刷树莓派镜像 / 烧录固件）被当成「约 10min、复制命令即可跑」的软件玩法收录。
+# 玩法实验室的定位是「照着 README 就能在电脑上跑」，硬件项目不满足该前提。
+# 想重新放开时把下面开关改成 True 即可（渲染层会加红色「需实体硬件」徽章）。
+# ---------------------------------------------------------------------------
+ALLOW_HARDWARE_PLAYS = False
+
+# 核心词：几乎只在硬件项目里出现
+_HARDWARE_CORE = [
+    r"\bBOM\b|物料清单",
+    r"舵机|总线舵机|servo\s*motor|\bXL330\b",
+    r"3D\s*打印|3d\s*print|结构件|打印件",
+    r"焊接|电烙铁|热缩管|压线钳|焊点",
+    r"树莓派|raspberry\s*pi|\bOpenRB\b|\bBMI088\b|\bESP32\b|\bArduino\b|主控板|舵机控制板",
+    r"18650|电池组|锂电池",
+    r"人形机器人|机械臂|robot\s*arm|\bPCB\b|打板|步进电机|直流电机",
+]
+# 辅助词：单独出现不足以判定（软件项目也可能提到「串口」「标定」）
+_HARDWARE_ACTION = [
+    r"烧录|固件|刷镜像|\.img\.xz|接线|装配|螺丝|轴承|上电检查|杜邦线|分线|外壳",
+]
+
+
+def judge_hardware(item: dict) -> tuple:
+    """返回 (是否需要实体硬件, 命中的核心词类别列表)。"""
+    raw = item.get("_raw") or {}
+    readme = raw.get("readme_text") or raw.get("readme_head") or ""
+    local_text = " ".join(str(item.get(k) or "") for k in
+                          ("title", "title_zh", "description", "summary_zh", "why_try"))
+    text = " ".join([local_text, readme[:12000],
+                     " ".join(raw.get("topics") or [])])
+    core = [p for p in _HARDWARE_CORE if re.search(p, text, re.I)]
+    action = [p for p in _HARDWARE_ACTION if re.search(p, text, re.I)]
+    # 命中 ≥2 类核心词，或 1 类核心词 + ≥2 类硬件动作 → 判定为硬件项目
+    needed = len(core) >= 2 or (len(core) == 1 and len(action) >= 2)
+    # 存量数据已被 pop 掉 README 全文、且网络抓取失败时，用卡片文案里的
+    # 强信号兜底，避免硬件项目重新漏网
+    if not needed and not readme and re.search(
+            r"机器人硬件|实体机器人|人形机器人|桌面机器人|需自购|需自备.{0,12}硬件|"
+            r"物料清单|焊接|舵机|3D\s*打印|烧录固件", local_text, re.I):
+        needed, core = True, ["卡片文案:硬件强信号"]
+    return needed, core[:4]
+
 # 强绑境外付费 / 账号，且没有可替换接口
 _HARD_BLOCK = [
     r"chatgpt\s*plus", r"chatgpt\.com", r"chat\.openai\.com",
@@ -120,26 +165,30 @@ def judge_domestic(item: dict) -> tuple:
         return "D", "强依赖 ChatGPT / Claude 等境外账号或付费 API，且未提供可替换接口，本站不收录。", evidence
 
     # B：有可替换接口，或 HF 资源有国内镜像
+    # v5.1：不再写死 OPENAI_API_KEY / OPENAI_BASE_URL / 具体域名。
+    # 旧版规则层自己就在编造变量名，LLM 有样学样编出 dashscope / compatible-mode。
     if repl or mirror:
         notes = []
         if repl:
-            notes.append("把 OPENAI_API_KEY 换成 DeepSeek 等国产模型的 key，"
-                         "并把 OPENAI_BASE_URL 指向对应兼容端点（如 https://api.deepseek.com）即可。")
+            notes.append("如需填写模型 API Key，优先选 DeepSeek / 通义等国产兼容端点；"
+                         "具体变量名和配置命令以 README 为准。")
         if mirror or _hits(text, [r"huggingface\.co", r"from_pretrained"]):
-            notes.append("下载模型可设 HF_ENDPOINT=https://hf-mirror.com 走国内镜像，或改从 ModelScope 拉取。")
+            notes.append("模型权重可走国内镜像或 ModelScope，具体地址以 README 为准。")
         return "B", " ".join(notes), evidence
 
     # C：依赖境外资源 / 境外模型客户端，且没有镜像或平替
     if overseas or api_dep:
         return "C", ("项目涉及境外模型 API 或客户端登录，需自备账号与网络；"
-                     "若 README 提供兼容端点，可换成国产模型后按下方命令运行。"), evidence
+                     "若 README 提供兼容端点，可换成国产模型。"), evidence
 
     # A：有明确的本地运行命令且无境外依赖
     if local:
-        return "A", "无需境外账号，按下方命令 clone 后在本地跑即可。", evidence
+        if raw.get("needs_setup"):
+            return "A", "无需境外账号；请先按 README 完成部署与依赖安装，再执行下方启动命令。", evidence
+        return "A", "无需境外账号，按下方命令在本地安装运行即可。", evidence
 
     # 无明确信号：保守归 B，并在页面上提示以 README 为准
-    return "B", "未在 README 中发现境外强依赖；如实际需要 API key，优先填国产模型兼容端点。", evidence
+    return "B", "未在 README 中发现境外强依赖；具体配置方式以 README 为准。", evidence
 
 
 def is_practicable(item: dict) -> tuple:
@@ -155,6 +204,13 @@ def is_practicable(item: dict) -> tuple:
         return False, "README 过短"
     if _DEPRECATED.search(readme[:4000]):
         return False, "项目已声明停止维护"
+    # v5.1：需自购/组装实体硬件的项目不属于「照着 README 就能跑」的软件玩法
+    if not ALLOW_HARDWARE_PLAYS:
+        hw = item.get("hardware_required")
+        if hw is None:
+            hw, _ = judge_hardware(item)
+        if hw:
+            return False, "需自购实体硬件（非软件玩法）"
     if not raw.get("license") and stars < 200:
         return False, "无开源协议且 star 偏低"
     if raw.get("pool") == "本周活跃" and (raw.get("pushed_at") or "") < "2026-01-01":
@@ -168,6 +224,10 @@ def apply_gate(items: list) -> tuple:
                        "domestic": {"A": 0, "B": 0, "C": 0, "D": 0}}
 
     for it in items:
+        # 硬件判定必须在 pop readme_text 之前完成，结果留给渲染层（开关打开时）
+        hw, hw_evidence = judge_hardware(it)
+        it["hardware_required"] = hw
+        it["hardware_evidence"] = hw_evidence
         ok, reason = is_practicable(it)
         if not ok:
             stats["practicable_reject"][reason] = stats["practicable_reject"].get(reason, 0) + 1

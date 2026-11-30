@@ -46,6 +46,9 @@ PLAY_PROMPT = """你是 AI 玩法推荐编辑。给你一个 GitHub 开源项目
 【玩法类型】{play_type}
 【GitHub 数据】{gh_meta}
 【运行命令（来自 README，必须以此为准）】{quick_start}
+【运行命令性质】{qs_kind}
+【前置步骤说明】{setup_hint}
+【README 里真实出现过的配置原文】{config_hint}
 【规则预判的国内可达性】{domestic_hint}
 【判定证据】{evidence}
 
@@ -68,10 +71,17 @@ PLAY_PROMPT = """你是 AI 玩法推荐编辑。给你一个 GitHub 开源项目
 
 【硬性要求】
 - 不要编造运行步骤；涉及安装/运行的内容只能依据上面给出的【运行命令】
+- 【运行命令性质】为「启动命令（需先部署）」时，why_try 绝对不能写
+  "clone 后执行 X 即可启动" / "直接运行" / "10 分钟跑起来"，
+  必须明确写出需先 clone 仓库并装好依赖（可引用【前置步骤说明】）
 - 链接不是 GitHub 时不要提 GitHub
 - why_try 里不要写"可直接按 GitHub 链接运行"，除非链接确实以 github.com 开头
 - 不要写"值得一试""非常实用"这类空话，要给具体信息
 - domestic_note 必须是可操作的动作，不要写"注意网络问题"这种废话
+- **严禁编造技术细节**：domestic_note 中出现的变量名、环境变量、URL 域名、
+  端点路径，必须能在【运行命令】【README 配置原文】【判定证据】里找到原文依据。
+  README 没给具体配置方式时，只能写"按 README 里的配置命令操作，以原文为准"，
+  不得凭常识补写 base_url / API_KEY / dashscope / compatible-mode 之类标识符
 """
 
 
@@ -94,6 +104,11 @@ def call_llm(item: dict, api_key: str, base_url: str = "https://api.deepseek.com
         play_type=item.get("play_type", "tool_chain"),
         gh_meta=gh_meta,
         quick_start=(raw.get("quick_start") or "README 未提供明确命令")[:400],
+        qs_kind=("启动命令（需先 clone 仓库并装好依赖）" if raw.get("needs_setup")
+                 else "安装/上手命令（可作为第一步）"),
+        setup_hint=(raw.get("setup_hint") or "无，命令本身即为上手第一步")[:200],
+        config_hint=(raw.get("config_hint") or
+                     "README 未提供具体配置写法，不要补写变量名或域名")[:300],
         domestic_hint=f"{hint} {item.get('domestic_label', '')}",
         evidence="; ".join(item.get("domestic_evidence") or [])[:300],
     )
@@ -169,6 +184,34 @@ def fallback(item: dict) -> dict:
     }
 
 
+# 这些标识符最容易凭常识补写。若 note 里出现、但 README 原文/证据里没有，
+# 说明是编造的，直接丢弃 LLM 文案、回退到规则层 note。
+# 只拦「具体、可核验」的标识符；「换成国产兼容端点」这类通用建议不算编造，
+# 避免把 30 多条卡片的提示全部误杀成同一句模板文案。
+_UNGROUNDED_HINTS = (
+    "dashscope", "compatible-mode", "api.deepseek.com", "hf-mirror.com",
+    "hf_endpoint", "modelscope", "siliconflow", "api.moonshot",
+    "openai_api_key", "openai_base_url", "anthropic_base_url",
+)
+
+
+def _note_is_grounded(note: str, item: dict) -> bool:
+    """校验 domestic_note 里的技术标识符能否在 README 原文/证据中找到依据。"""
+    raw = item.get("_raw") or {}
+    evidence = " ".join([
+        raw.get("quick_start") or "",
+        raw.get("config_hint") or "",
+        raw.get("setup_hint") or "",
+        item.get("description") or "",
+        " ".join(item.get("domestic_evidence") or []),
+    ]).lower()
+    low = note.lower()
+    for hint in _UNGROUNDED_HINTS:
+        if hint.lower() in low and hint.lower() not in evidence:
+            return False
+    return True
+
+
 def _sanitize_llm_result(r: dict, item: dict) -> dict:
     """清洗 LLM 输出：去 HTML 标签、修正与链接不符的表述。"""
     out = {
@@ -193,11 +236,23 @@ def _sanitize_llm_result(r: dict, item: dict) -> dict:
         out["domestic_emoji"] = meta["emoji"]
         out["domestic_rank"] = meta["rank"]
     note = strip_html(r.get("domestic_note", "") or "", max_len=120)
-    if note:
+    # v5.1：编造的 base_url / API_KEY / dashscope 一律不采用，保留规则层 note
+    if note and _note_is_grounded(note, item):
         out["domestic_note"] = note
+
+    raw = item.get("_raw") or {}
     # 链接不在 GitHub 时，禁止出现「按 GitHub 链接运行」这类事实错误
     if "github" in out["why_try"].lower() and "github.com" not in (item.get("link") or "").lower():
         out["why_try"] = fallback(item)["why_try"]
+    # v5.1：启动型命令不能写成「clone 后即可启动 / 10 分钟跑起来」
+    if raw.get("needs_setup"):
+        if re.search(r"clone.{0,14}(?:即可|就能)|即可启动|即可运行|直接运行|分钟跑起来|一键启动",
+                     out["why_try"]):
+            out["why_try"] = ("需先 git clone 仓库并按 README 完成部署与依赖安装；"
+                              + (raw.get("setup_hint") or "下方命令只是最后一步启动。")[:90])
+        # 需要完整部署的项目，难度/可玩性不得标成「打开就能用」
+        out["difficulty"] = min(out["difficulty"], 2)
+        out["playability_score"] = min(out["playability_score"], 6.0)
     if not out["summary_zh"]:
         out["summary_zh"] = fallback(item)["summary_zh"]
     if not out["why_try"]:

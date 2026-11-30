@@ -73,6 +73,10 @@ jobs:
           PYTHONUTF8: "1"
           PYTHONIOENCODING: utf-8
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          # GitHub Actions 内置 token，无需在仓库 Secrets 里手动添加。
+          # 用于玩法实验室的 GitHub Search/Stargazers 接口（认证后 30 次/分钟搜索、
+          # 5000 次/小时核心请求），匿名时会被限流且 star 增量接口返回 401。
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$DEEPSEEK_API_KEY" ]; then
             echo "[WARN] DEEPSEEK_API_KEY not set, falling back to rule mode"

@@ -191,7 +191,7 @@ def render_play_section(plays):
       <div>
         <div class="text-sm text-indigo-600 font-semibold mb-1">PLAYGROUND</div>
         <h2 class="text-2xl sm:text-3xl font-bold mb-2">🎮 AI 玩法实验室</h2>
-        <p class="text-slate-600 max-w-2xl text-sm">只收录能上手的：可复制的 Prompt、能跑起来的工作流、打开即用的 Demo。新闻通稿与付费墙文章不进这里。</p>
+        <p class="text-slate-600 max-w-2xl text-sm">每周从 GitHub 挑出热度高、star 多、国内能跑起来的 AI 开源项目，每条都附可复制的运行命令与国内平替指引。</p>
       </div>
       <a href="playground.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow transition">
         进入玩法实验室 →

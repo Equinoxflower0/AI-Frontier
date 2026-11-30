@@ -40,6 +40,65 @@ CACHE_FILE = _Path(__file__).parent / "data" / "tutorials_cache.json"
 MAX_NEW_TUTORIALS_PER_DAY = 20   # 每天最多生成 20 篇新教程（防 token 浪费）
 MAX_TUTORIALS_TOTAL = 60         # 缓存上限（最热 60 篇）
 
+# v5（2026-11-30 定稿）：GitHub 项目自带 README + Quick Start，长篇 LLM 教程
+# 不再是刚需。改成规则拼装「部署速通」页 —— 零 LLM token，且避免整体替换后
+# 每天 25 个全新仓库导致缓存天天 miss、跑满 20 篇长输出的 token 暴涨。
+USE_LLM_TUTORIALS = False
+
+
+def build_repo_tutorial(item: dict) -> dict:
+    """规则版教程：直接从 README 的 Quick Start 拼装，零 LLM token。"""
+    title = item.get("title_zh") or item.get("title", "未命名项目")
+    raw = item.get("_raw") or {}
+    qs = (raw.get("quick_start") or "").strip()
+    stars = raw.get("stars", 0)
+    lang = raw.get("language") or "以仓库 README 为准"
+    lic = raw.get("license") or "未标注开源协议"
+    note = item.get("domestic_note") or ""
+    level = item.get("domestic_label") or "国内可实践"
+    link = item.get("link", "")
+
+    cmds = [ln.strip() for ln in qs.splitlines()
+            if ln.strip() and not ln.strip().startswith("#")][:6]
+    steps = [{
+        "title": "准备环境",
+        "content": f"打开仓库 {link} 阅读 README，准备 {lang} 运行环境。"
+                   f"本项目目前 {stars} stars，{lic}，国内可达性判定为「{level}」。",
+        "tip": "建议先 git clone 到本地，别直接在网页上照抄命令",
+    }]
+    for i, c in enumerate(cmds, 1):
+        steps.append({"title": f"按 Quick Start 执行 · 第 {i} 步",
+                      "content": c, "tip": "逐行执行；报依赖错误先看 requirements / pyproject"})
+    if note:
+        steps.append({"title": "国内环境适配", "content": note,
+                      "tip": "换用国产模型端点或镜像后，其余命令不变"})
+    steps.append({
+        "title": "验证跑通",
+        "content": "命令执行完成后，用 README 里的示例输入跑一遍；"
+                   "若报错，优先查仓库 issues 里的同类问题。",
+        "tip": "",
+    })
+
+    return {
+        "intro": f"{title} 是 GitHub 近 7 天热门的 AI 开源项目。"
+                 f"这篇速通教程直接依据仓库 README 的运行命令整理，照着做即可在本地跑起来。",
+        "background": (item.get("summary_zh") or item.get("description") or "")[:300],
+        "prerequisites": [
+            {"name": "Git + 对应语言运行时", "desc": f"{lang} 环境，具体版本以 README 为准", "url": ""},
+            {"name": "网络与依赖源", "desc": "建议配置国内 pip / npm 镜像，避免下载超时", "url": ""},
+        ],
+        "steps": steps,
+        "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+        "faq": [
+            {"q": "需要境外账号或付费 API 吗？",
+             "a": note or "本项目判定为国内可实践，按上方命令即可运行；如 README 另有要求请以原文为准。"},
+            {"q": "依赖下载太慢怎么办？",
+             "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"},
+        ],
+        "variants": [],
+        "summary": (item.get("summary_zh") or title)[:120],
+    }
+
 # 教程排序权重：playability_score * 1.5 + (可复制度 * 0.5)
 SORT_WEIGHT_PLAYS = 1.5
 SORT_WEIGHT_COPY = 0.5
@@ -96,7 +155,13 @@ def build_prompt(item: dict) -> str:
 
 
 def generate_one(item: dict, api_key: str) -> dict:
-    """对一条玩法生成教程，LLM 失败抛异常"""
+    """对一条玩法生成教程。
+
+    v5 默认走规则版（零 LLM token）；把 USE_LLM_TUTORIALS 改回 True 可恢复
+    旧的长文 LLM 教程。两条路径产出的字段结构完全一致，渲染层无需改动。
+    """
+    if not USE_LLM_TUTORIALS:
+        return build_repo_tutorial(item)
     prompt = build_prompt(item)
     text = call_llm(prompt, api_key)
     tutorial = parse_llm_json(text)
@@ -203,6 +268,13 @@ def main():
 
     # 加载缓存
     cache = load_cache()
+    # v5 整体替换：旧版教程来自 HF / 媒体文章 / awesome 清单，与新玩法无关，
+    # 一次性清空，避免旧条目占满 60 篇上限、也避免与新 key 混在缓存里。
+    legacy = [k for k, v in cache.items()
+              if (v.get("play_meta") or {}).get("source_id") != "github-trending"]
+    if legacy:
+        print(f"   v5 整体替换：清理 {len(legacy)} 篇旧版教程缓存")
+        cache = {}
     print(f"   缓存命中：{len(cache)} 篇已生成教程")
 
     # 按优先级排序
@@ -232,7 +304,7 @@ def main():
         print(f"  [{i}/{len(to_generate)}] {title} ...", end="")
 
         tutorial = None
-        if api_key:
+        if USE_LLM_TUTORIALS and api_key:
             try:
                 tutorial = generate_one(it, api_key)
                 generated += 1
@@ -242,9 +314,14 @@ def main():
                 tutorial = fallback_tutorial(it)
                 fallback_cnt += 1
         else:
-            tutorial = fallback_tutorial(it)
-            fallback_cnt += 1
-            print(" ⏭ fallback")
+            try:
+                tutorial = generate_one(it, api_key)
+                generated += 1
+                print(" ✓ 规则（零 token）")
+            except Exception as e:
+                print(f" ⚠ {type(e).__name__}: {str(e)[:50]}")
+                tutorial = fallback_tutorial(it)
+                fallback_cnt += 1
 
         cache[ckey] = {
             "_sig": cache_signature(it),
@@ -269,7 +346,7 @@ def main():
                 "playability_score": it.get("playability_score", 5.0),
             },
         }
-        time.sleep(0.6)  # API 限流保护
+        time.sleep(0.6 if USE_LLM_TUTORIALS else 0.02)
 
     # 缓存上限：保留优先级最高的 MAX_TUTORIALS_TOTAL 条
     if len(cache) > MAX_TUTORIALS_TOTAL:

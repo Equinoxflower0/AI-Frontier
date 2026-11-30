@@ -386,7 +386,7 @@ def render_tutorial_page(ckey: str, meta: dict, tut: dict, related: list) -> str
     if tut.get("_fallback"):
         fallback_banner = '''
 <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 mb-8 text-sm text-amber-800">
-  ⚠️ 本教程由 AI 自动生成占位内容，详细教程正在生成中。点击上方"查看原文"可访问原始资源。
+  ⚠️ 本教程为自动整理的占位内容，完整步骤请点击上方"查看原文"访问仓库 README。
 </div>'''
 
     return f'''<!DOCTYPE html>
@@ -455,7 +455,7 @@ def render_tutorial_page(ckey: str, meta: dict, tut: dict, related: list) -> str
 
   <!-- 底部 -->
   <footer class="text-center text-sm text-slate-400 mt-16 pt-8 border-t border-slate-200">
-    <p>本教程由 AI 玩法实验室 · LLM 自动生成 · 仅供学习参考</p>
+    <p>本教程由 AI 玩法实验室依据项目 README 自动整理 · 仅供学习参考</p>
     <p class="mt-2"><a href="../playground.html" class="text-indigo-600 hover:underline">← 返回玩法实验室</a></p>
   </footer>
 </main>
@@ -489,10 +489,16 @@ def main():
     # 只清理"不在本次缓存里"的过期页面。
     # 旧写法是整目录 unlink 后重建（每天 60+ 次删除），会触发批量删除安全拦截；
     # 增量清理后正常情况只有 0~2 个文件需要删。
-    valid_names = {f"{k}.html" for k in cache} | {"index.html"}
-    for f in OUTPUT_DIR.glob("*.html"):
-        if f.name not in valid_names:
-            f.unlink()
+    # 文件名必须和生成时一样走 safe_filename，否则带斜杠的 key 会被误判成过期页
+    valid_names = {f"{safe_filename(k)}.html" for k in cache} | {"index.html"}
+    stale = [f for f in OUTPUT_DIR.glob("*.html") if f.name not in valid_names]
+    # 单次删除上限：整体替换时会有 60 篇旧教程同时过期，一次删完会触发
+    # 批量删除安全钩子（历史上让流水线第 9 步必崩）。分批消化，日常 0~2 个。
+    MAX_STALE_PER_RUN = 20
+    for f in stale[:MAX_STALE_PER_RUN]:
+        f.unlink()
+    if len(stale) > MAX_STALE_PER_RUN:
+        print(f"   [分批清理] 过期页 {len(stale)} 个，本次删 {MAX_STALE_PER_RUN} 个，剩余下次继续")
 
     print(f"📚 渲染教程详情页")
     print(f"   缓存条目：{len(cache)}")

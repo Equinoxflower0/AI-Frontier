@@ -101,9 +101,9 @@ def main():
     run_step("步骤 6/13 · 渲染首页", ["scripts/render_index.py"])
     run_step("步骤 7/13 · 渲染玩法实验室", ["scripts/render_playground.py"])
 
-    # v5 新增：教程社区（LLM 生成 + 渲染详情页）
+    # v5：教程改规则拼装「部署速通」页，零 LLM token
     if not args.skip_tutorials:
-        run_step("步骤 8/13 · LLM 生成教程（每日最多 20 篇）",
+        run_step("步骤 8/13 · 规则拼装教程（零 token）",
                  ["scripts/generate_tutorials.py"])
         run_step("步骤 9/13 · 渲染教程详情页 + 索引页",
                  ["scripts/render_tutorials.py"])

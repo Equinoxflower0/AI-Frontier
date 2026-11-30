@@ -13,7 +13,7 @@ AI玩法实验室 - 渲染脚本
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from collections import Counter
 from pathlib import Path as _Path
 
@@ -31,9 +31,17 @@ PLAY_TYPE_META = {
     "prompt":         {"color": "indigo",  "emoji": "\U0001f4ac", "label": "Prompt 模板",     "desc": "复制即可用"},
     "tool_workflow":  {"color": "purple",  "emoji": "\U0001f9ed", "label": "工作流",          "desc": "组合多个工具"},
     "tool_chain":     {"color": "cyan",    "emoji": "\U0001f517", "label": "工具链",          "desc": "多个工具组合"},
-    "runnable_demo":  {"color": "emerald", "emoji": "\U0001f680", "label": "可立即试用",      "desc": "一键跑起来"},
+    "runnable_demo":  {"color": "emerald", "emoji": "\U0001f680", "label": "可运行项目",      "desc": "clone 后即跑"},
     "tutorial":       {"color": "amber",   "emoji": "\U0001f4d6", "label": "教程指引",        "desc": "步骤化教学"},
 }
+
+# 国内可达性徽章：class 全部写成字面量，确保 Tailwind 静态扫描能收进 CSS
+DOMESTIC_BADGE = {
+    "A": '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">🟢 本地直跑</span>',
+    "B": '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200">🟡 国内平替</span>',
+    "C": '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 text-xs font-semibold border border-orange-200">🟠 需绕行</span>',
+}
+DOMESTIC_LABEL = {"A": "本地直跑", "B": "国内平替", "C": "需绕行"}
 
 
 # ============================================================
@@ -134,6 +142,45 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
     pt_meta = PLAY_TYPE_META.get(play_type, PLAY_TYPE_META["tool_chain"])
     score = item.get("playability_score", 6.0)
 
+    # v5：GitHub 元数据 / 国内可达性 / 可复制运行命令
+    raw = item.get("_raw") or {}
+    stars = int(raw.get("stars") or 0)
+    stars_7d = raw.get("stars_7d")
+    language = raw.get("language") or ""
+    lic = raw.get("license") or ""
+    pushed = raw.get("pushed_at") or ""
+    quick_start = (raw.get("quick_start") or "").strip()
+    domestic = item.get("domestic_level") or "B"
+    if domestic not in DOMESTIC_BADGE:
+        domestic = "B"
+    domestic_note = item.get("domestic_note") or ""
+    dom_badge = DOMESTIC_BADGE[domestic]
+
+    star_text = f"{stars:,}"
+    if stars_7d is not None:
+        star_text += f" · 近7日 +{int(stars_7d)}"
+    gh_meta_html = (
+        '<div class="flex items-center gap-1.5 mb-3 flex-wrap text-xs">'
+        f'<span class="inline-flex items-center px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-semibold">⭐ {_esc(star_text)}</span>'
+        + (f'<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">{_esc(language)}</span>' if language else '')
+        + (f'<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">{_esc(lic)}</span>' if lic else '')
+        + (f'<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">更新 {_esc(pushed)}</span>' if pushed else '')
+        + '</div>'
+    )
+    note_html = (
+        f'<div class="mb-3 px-3 py-2 rounded-lg bg-blue-50 border border-blue-100 text-xs text-blue-800 leading-relaxed">'
+        f'<span class="font-semibold">国内上手提示：</span>{_esc(domestic_note[:110])}</div>'
+    ) if domestic_note else ''
+    qs_html = (
+        '<div class="mb-4 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 text-slate-100">'
+        '<div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-700 text-xs">'
+        '<span class="font-semibold text-slate-300">Quick Start · 来自 README</span>'
+        '<button type="button" class="copy-cmd px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-xs text-white">复制命令</button>'
+        '</div>'
+        f'<pre class="px-3 py-2 text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed"><code>{_esc(quick_start[:600])}</code></pre>'
+        '</div>'
+    ) if quick_start else ''
+
     # 教程徽章（教程可用时显示）
     tut_badge = ''
     if tutorial_url:
@@ -188,10 +235,15 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
          data-source-tier="{item.get("source_tier", "B")}"
          data-copyable="{copy}"
          data-score="{score}"
+         data-domestic="{domestic}"
+         data-stars="{stars}"
+         data-stars7d="{int(stars_7d) if stars_7d is not None else 0}"
+         data-pushed="{pushed}"
          data-tutorials-available="{tut_avail}">
   <!-- 顶部标签 -->
   <div class="flex items-center gap-2 mb-3 flex-wrap">
     {play_type_badge(play_type)}
+    {dom_badge}
     {tier_badge(item)}
     <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200" title="可玩性评分">
       \U0001f3ae {score:.1f}
@@ -225,6 +277,11 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
       \U0001f4cb 复制度 {copy}/5
     </span>
   </div>
+
+  <!-- GitHub 元数据 / 国内提示 / 运行命令 -->
+  {gh_meta_html}
+  {note_html}
+  {qs_html}
 
   <!-- 工具标签 -->
   {tools_block}
@@ -281,8 +338,34 @@ def render_filters(items: list) -> str:
       {tier_label} <span class="text-slate-400">({n})</span>
     </button>'''
 
+    dom_cnt = Counter(it.get("domestic_level", "B") for it in items)
+    n_ab = dom_cnt.get("A", 0) + dom_cnt.get("B", 0)
+    n_c = dom_cnt.get("C", 0)
+    dom_html = (
+        f'<button data-filter-group="dom" data-filter-value="AB" '
+        f'class="filter-btn filter-dom-btn px-3 py-1.5 rounded-full bg-indigo-200 font-bold text-indigo-800 text-xs">'
+        f'🟢🟡 国内可实践 <span class="text-slate-500">({n_ab})</span></button>'
+    )
+    if n_c:
+        dom_html += (
+            f'<button data-filter-group="dom" data-filter-value="C" '
+            f'class="filter-btn filter-dom-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-orange-100 hover:text-orange-700 text-xs">'
+            f'🟠 需绕行 <span class="text-slate-400">({n_c})</span></button>'
+        )
+    dom_html += (
+        '<button data-filter-group="dom" data-filter-value="all" '
+        'class="filter-btn filter-dom-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs">'
+        '全部显示</button>'
+    )
+
     return f'''
 <div class="bg-white border border-slate-200 rounded-2xl p-5 mb-8 space-y-4">
+  <div>
+    <div class="text-xs text-slate-500 mb-2 font-semibold">🇨🇳 国内可实践性（默认只显示能直接上手的项目）</div>
+    <div class="flex items-center gap-2 flex-wrap">
+      {dom_html}
+    </div>
+  </div>
   <div>
     <div class="text-xs text-slate-500 mb-2 font-semibold">\U0001f3ae 按玩法类型</div>
     <div class="flex items-center gap-2 flex-wrap">
@@ -301,12 +384,20 @@ def render_filters(items: list) -> str:
       {tier_html}
     </div>
   </div>
+  <div>
+    <div class="text-xs text-slate-500 mb-2 font-semibold">⇅ 排序</div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button data-sort="hot" class="sort-btn px-3 py-1.5 rounded-full bg-indigo-200 font-bold text-indigo-800 text-xs">🔥 本周最热</button>
+      <button data-sort="new" class="sort-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs">🕒 最近更新</button>
+      <button data-sort="easy" class="sort-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs">🌱 最易上手</button>
+    </div>
+  </div>
   <div class="flex items-center gap-3 pt-2 border-t border-slate-100">
     <button id="resetFilter" class="text-xs text-slate-500 hover:text-slate-900 underline">
       \u21ba 重置所有筛选
     </button>
     <span class="text-xs text-slate-400">
-      当前显示 <span id="showCount" class="font-bold text-slate-900">{len(items)}</span> 条 / 共 {len(items)} 条
+      当前显示 <span id="showCount" class="font-bold text-slate-900">{n_ab}</span> 条 / 共 {len(items)} 条
     </span>
   </div>
 </div>'''
@@ -319,8 +410,9 @@ def render_filters(items: list) -> str:
 JS_FILTER = """
 <script>
 (function() {
-  var activeType = 'all', activeDiff = 'all', activeTier = 'all';
-  var cards = document.querySelectorAll('.play-card');
+  var activeType = 'all', activeDiff = 'all', activeTier = 'all', activeDom = 'AB', activeSort = 'hot';
+  var grid = document.getElementById('playGrid');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.play-card'));
 
   function applyFilter() {
     var n = 0;
@@ -328,46 +420,110 @@ JS_FILTER = """
       var t = c.getAttribute('data-play-type');
       var d = c.getAttribute('data-difficulty');
       var tier = c.getAttribute('data-source-tier');
+      var dom = c.getAttribute('data-domestic') || 'B';
+      var domMatch = activeDom === 'all' ||
+                     (activeDom === 'AB' && (dom === 'A' || dom === 'B')) ||
+                     activeDom === dom;
       var match = (activeType === 'all' || t === activeType) &&
                   (activeDiff === 'all' || d === activeDiff) &&
-                  (activeTier === 'all' || tier === activeTier);
+                  (activeTier === 'all' || tier === activeTier) && domMatch;
       c.style.display = match ? '' : 'none';
       if (match) n++;
     });
-    document.getElementById('showCount').textContent = n;
-
-    // 空状态
+    var sc = document.getElementById('showCount');
+    if (sc) sc.textContent = n;
     var empty = document.getElementById('playEmpty');
     if (empty) empty.style.display = n === 0 ? '' : 'none';
+  }
+
+  function applySort(mode) {
+    var arr = cards.slice();
+    arr.sort(function(a, b) {
+      if (mode === 'new') {
+        return (b.getAttribute('data-pushed') || '').localeCompare(a.getAttribute('data-pushed') || '');
+      }
+      if (mode === 'easy') {
+        var dd = (parseInt(b.getAttribute('data-difficulty')) || 0) -
+                 (parseInt(a.getAttribute('data-difficulty')) || 0);
+        if (dd) return dd;
+        return (parseFloat(b.getAttribute('data-score')) || 0) -
+               (parseFloat(a.getAttribute('data-score')) || 0);
+      }
+      var sd = (parseInt(b.getAttribute('data-stars7d')) || 0) -
+               (parseInt(a.getAttribute('data-stars7d')) || 0);
+      if (sd) return sd;
+      return (parseInt(b.getAttribute('data-stars')) || 0) -
+             (parseInt(a.getAttribute('data-stars')) || 0);
+    });
+    if (grid) arr.forEach(function(c) { grid.appendChild(c); });
+  }
+
+  function deactivate(sel) {
+    document.querySelectorAll(sel).forEach(function(b) {
+      b.classList.remove('bg-indigo-200', 'font-bold', 'text-indigo-800');
+    });
+  }
+  function activate(b) {
+    b.classList.add('bg-indigo-200', 'font-bold', 'text-indigo-800');
   }
 
   document.querySelectorAll('.filter-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var g = btn.getAttribute('data-filter-group');
       var v = btn.getAttribute('data-filter-value');
-
-      // 切换激活态
-      var group = btn.parentElement;
-      group.querySelectorAll('.filter-btn').forEach(function(b) {
-        b.className = b.className.replace(/bg-\\S+-200 text-\\S+-700 font-bold/g, '').trim();
-      });
-      btn.classList.add('bg-' + (g === 'type' ? 'indigo' : g === 'diff' ? 'emerald' : 'amber') + '-200', 'font-bold');
-
+      deactivate('.filter-btn[data-filter-group="' + g + '"]');
+      activate(btn);
       if (g === 'type') activeType = v;
       if (g === 'diff') activeDiff = v;
       if (g === 'tier') activeTier = v;
+      if (g === 'dom') activeDom = v;
       applyFilter();
+    });
+  });
+
+  document.querySelectorAll('.sort-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      deactivate('.sort-btn');
+      activate(btn);
+      activeSort = btn.getAttribute('data-sort');
+      applySort(activeSort);
     });
   });
 
   document.getElementById('resetFilter').addEventListener('click', function(e) {
     e.preventDefault();
     activeType = activeDiff = activeTier = 'all';
-    document.querySelectorAll('.filter-btn').forEach(function(b) {
-      b.className = b.className.replace(/bg-\\S+-200 font-bold/g, '').trim();
-    });
+    activeDom = 'AB'; activeSort = 'hot';
+    deactivate('.filter-btn, .sort-btn');
+    document.querySelectorAll('.filter-dom-btn[data-filter-value="AB"], .sort-btn[data-sort="hot"]').forEach(activate);
+    applySort('hot');
     applyFilter();
   });
+
+  document.querySelectorAll('.copy-cmd').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var head = btn.closest('div');
+      var shell = head ? head.parentElement : null;
+      var code = shell ? shell.querySelector('code') : null;
+      var text = code ? code.textContent : '';
+      var done = function() {
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function() { btn.textContent = old; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  applySort('hot');
+  applyFilter();
 })();
 </script>
 """
@@ -384,15 +540,15 @@ def render_html(items: list) -> str:
     n_official = sum(1 for it in items if it.get("source_tier") == "S")
     avg_diff = sum(it.get("difficulty", 3) for it in items) / total if total > 0 else 3
 
-    # Hero 副标题按真实数据拼，不写死；为 0 的项直接不出现
-    _hero_parts = []
-    if by_type.get("runnable_demo"):
-        _hero_parts.append(f"{by_type['runnable_demo']} 个打开即试")
-    if by_type.get("prompt"):
-        _hero_parts.append(f"{by_type['prompt']} 份可复制 Prompt")
-    if by_type.get("tutorial"):
-        _hero_parts.append(f"{by_type['tutorial']} 篇跟着做的教程")
-    hero_sub = " \u00b7 ".join(_hero_parts) or "只收录能上手的内容"
+    dom_cnt = Counter(it.get("domestic_level", "B") for it in items)
+    n_ab = dom_cnt.get("A", 0) + dom_cnt.get("B", 0)
+    week_ago = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
+    n_new = sum(1 for it in items
+                if (it.get("_raw") or {}).get("created_at", "") >= week_ago)
+
+    # Hero 副标题按真实数据拼，不写死
+    hero_sub = (f"本周从 GitHub 挑出 {total} 个能跑起来的 AI 项目 · "
+                f"{n_ab} 个国内可直接上手 · 每条都附可复制的运行命令")
 
     # 加载教程缓存（v5 教程社区）
     cache = {}
@@ -425,8 +581,8 @@ def render_html(items: list) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI玩法实验室 · 全球 AI 前沿资讯</title>
-<meta name="description" content="全球AI可复制的玩法项目 · prompt模板 · 工具工作流 · 立即试用">
+<title>GitHub 本周热榜 · AI玩法实验室</title>
+<meta name="description" content="每周从 GitHub 挑出热度高、star 多、国内能跑起来的 AI 开源项目，附可复制的运行命令与国内平替指引">
 <link rel="stylesheet" href="assets/tailwind.css">
 <style>
   body {{ font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }}
@@ -474,12 +630,12 @@ def render_html(items: list) -> str:
         <div class="text-sm opacity-80 mt-1">玩法项目</div>
       </div>
       <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4">
-        <div class="text-2xl sm:text-3xl font-bold">{by_type.get('runnable_demo', 0)}</div>
-        <div class="text-sm opacity-80 mt-1">可立即试用</div>
+        <div class="text-2xl sm:text-3xl font-bold">{n_ab}</div>
+        <div class="text-sm opacity-80 mt-1">国内可实践</div>
       </div>
       <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4">
-        <div class="text-2xl sm:text-3xl font-bold">{by_type.get('prompt', 0)}</div>
-        <div class="text-sm opacity-80 mt-1">Prompt 模板</div>
+        <div class="text-2xl sm:text-3xl font-bold">{n_new}</div>
+        <div class="text-sm opacity-80 mt-1">本周新建</div>
       </div>
       <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4">
         <div class="text-2xl sm:text-3xl font-bold">{avg_diff:.1f}</div>
@@ -496,7 +652,7 @@ def render_html(items: list) -> str:
   {render_filters(items)}
 
   <!-- 卡片网格 -->
-  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+  <div id="playGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
     {cards}
   </div>
 
@@ -515,7 +671,7 @@ def render_html(items: list) -> str:
 <footer class="bg-slate-900 text-slate-400 mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center text-sm">
     <p>\U0001f30d AI Frontier \u00b7 全球 AI 前沿资讯 \u00b7 玩法实验室</p>
-    <p class="mt-2 text-xs opacity-60">玩法均经人工规则筛选：新闻通稿、付费墙、无可操作内容不计入 \u00b7 点\u300c立即打开\u300d前往原文</p>
+    <p class="mt-2 text-xs opacity-60">来源：GitHub 近 7 天热门 AI 开源项目 · 已剔除资源清单、停维护项目与国内不可行项目 · 等级判定依据 README，如有误判欢迎反馈 \u00b7 点\u300c立即打开\u300d前往仓库</p>
   </div>
 </footer>
 

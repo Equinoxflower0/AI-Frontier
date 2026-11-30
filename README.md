@@ -24,7 +24,7 @@ AI Frontier 把 **29 个信息源**的更新自动汇总、去重、评分、翻
 - **来源可信度分级** — 每条资讯标注 S/A/B/C 四级并参与评分加权，一眼区分官方一手与自媒体观点
 - **国内网络友好** — 25 个 RSS 源中含 12 个中文源（量子位、AI 科技评论、极客公园、钛媒体、智东西、爱范儿、InfoQ 中国、少数派、掘金、博客园、SegmentFault、速途网），海外源失败自动降级不阻塞
 - **LLM 中文摘要** — DeepSeek 驱动，英文资讯自动翻译摘要，附带推荐理由
-- **AI 玩法实验室** — 只收「能上手」的玩法（可运行 Demo / 可复制 Prompt / 可跟做教程），新闻通稿与付费墙不进；按玩法类型 / 难度 / 可信度筛选
+- **AI 玩法实验室** — 每周从 GitHub 挑出热度高、star 多、**国内能跑起来**的 AI 开源项目，每条附可复制的运行命令与国内平替指引；按国内可达性 / 难度 / 可信度筛选
 - **教程社区** — 每日 LLM 生成结构化教程（背景 → 工具准备 → 分步操作 → 效果 → FAQ → 进阶变体），支持站内搜索，增量缓存不重复烧 token
 - **四套页面自动产出** — 首页 + 每日日报 + 玩法实验室 + 教程站，全部静态 HTML
 - **往期资讯归档** — `archive.html` 按月归档所有历史日报，支持月份筛选与关键词搜索，每日自动重建
@@ -40,7 +40,7 @@ AI Frontier 把 **29 个信息源**的更新自动汇总、去重、评分、翻
 |---|---|---|
 | 首页 | `index.html` | 今日必看 TOP 3 + 7 大板块统计卡 + 完整资讯流 + 玩法入口 |
 | 每日日报 | `daily-brief-YYYY-MM-DD.html` | 当日全量资讯，可按板块、可信度双维度筛选 |
-| 玩法实验室 | `playground.html` | 当日准入的可复制玩法，按类型 / 难度 / 可信度筛选 |
+| 玩法实验室 | `playground.html` | 本周 GitHub 热榜项目，附 Quick Start 命令与国内可达性分级 |
 | 往期归档 | `archive.html` | 全部历史日报按月归档，支持月份筛选与关键词搜索 |
 | 教程站 | `tutorials/index.html` + `tutorials/<id>.html` | 20 篇结构化教程，含站内搜索与相关推荐 |
 
@@ -52,7 +52,7 @@ AI Frontier 把 **29 个信息源**的更新自动汇总、去重、评分、翻
 
 - **Python 3.10+**（实测 3.13.12）
 - 抓取与渲染无需任何第三方 Python 库
-- **Node.js 18+**（仅用于编译 Tailwind CSS；缺失时流水线会跳过第 12 步并告警）
+- **Node.js 18+**（仅用于编译 Tailwind CSS；缺失时流水线会跳过第 13 步并告警）
 - 自动更新功能需要 Windows（任务计划程序）
 
 ### 1. 获取项目
@@ -134,7 +134,7 @@ GitHub awesome / HF Spaces / Product Hunt / Reddit / 国内 5 源
                             ↓
         ┌───────────────────┴───────────────────┐
    playground.html                     generate_tutorials.py
-        （玩法实验室）                          ↓ LLM 生成结构化教程
+        （玩法实验室）                          ↓ 依据 README 规则拼装（零 token）
                                    tutorials_cache.json（20 篇，增量缓存）
                                                 ↓
                                    tutorials/index.html + <id>.html
@@ -142,7 +142,7 @@ GitHub awesome / HF Spaces / Product Hunt / Reddit / 国内 5 源
 
 ---
 
-## 流水线 12 步
+## 流水线 13 步
 
 `run_pipeline.py` 按顺序调度以下步骤，任一步失败即中止：
 
@@ -176,7 +176,7 @@ GitHub awesome / HF Spaces / Product Hunt / Reddit / 国内 5 源
 | 板块配比 | 产业 ≤30%、综合 ≤15%，超出部分排到列表末尾，不让单一板块占据半屏 |
 | 玩法准入 | 新闻通稿、付费墙、无 AI 信号、标题无可操作内容 → 不进玩法实验室 |
 
-玩法实验室的判定是硬门槛：**链接本身可运行（GitHub / HF Spaces / Colab）**，或**标题出现可操作词**（教程 / 部署 / 提示词 / 一键 / 实测…）。达不到就不收，宁缺毋滥。
+玩法实验室的判定是硬门槛：**必须来自 GitHub、能提取出 Quick Start、近 7 天有更新或新建**，且通过国内可达性分级。强依赖 ChatGPT / Claude 等境外账号且无平替的项目直接拒收；需 HF 原站或 Colab 的项目折叠到「需绕行」。达不到就不收，宁缺毋滥。
 
 ### 常用参数
 
@@ -322,7 +322,7 @@ ai-frontier/
 ├── logs/                               # 运行日志（已被 .gitignore 排除）
 │   └── pipeline.log
 └── scripts/
-    ├── run_pipeline.py                 # 一键流水线（12 步）
+    ├── run_pipeline.py                 # 一键流水线（13 步）
     ├── _utf8.py                        # UTF-8 输出保险（防 GBK 崩溃）
     ├── floating_home.py                # 悬浮返回按钮组件
     ├── sources_config.py               # 资讯源 + 可信度分级

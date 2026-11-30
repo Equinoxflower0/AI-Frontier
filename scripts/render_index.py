@@ -8,7 +8,7 @@ AI Frontier · 首页渲染（v2 · 含 AI玩法实验室）
 import json
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -150,12 +150,20 @@ def render_play_card(it):
         '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-600">' + esc(t) + '</span>'
         for t in tools[:3]
     )
+    raw = it.get("_raw") or {}
+    stars = int(raw.get("stars") or 0)
+    dom = it.get("domestic_level", "B")
+    dom_badge = {
+        "A": '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">🟢 本地直跑</span>',
+        "B": '<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">🟡 国内平替</span>',
+        "C": '<span class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 font-semibold">🟠 需绕行</span>',
+    }.get(dom, "")
     body = (
         '<a href="' + esc(link) + '" target="_blank" rel="noopener nofollow" '
         'class="group bg-white rounded-xl border border-slate-200 p-4 hover:border-indigo-300 hover:shadow-lg transition-all block">'
         '<div class="flex items-center gap-2 mb-2 text-[10px]">'
-        '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 font-semibold">' + type_label + '</span>'
-        '<span class="px-1.5 py-0.5 rounded bg-' + tier_color + '-50 text-' + tier_color + '-700 font-semibold">' + src_tier + '级</span>'
+        + dom_badge +
+        '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">⭐ ' + f"{stars:,}" + '</span>'
         '<span class="ml-auto text-amber-600">🎯 ' + f"{score:.1f}" + '</span>'
         '</div>'
         '<h4 class="font-bold text-sm leading-snug mb-2 text-slate-900 group-hover:text-indigo-700 transition line-clamp-2">' + esc(title) + '</h4>'
@@ -177,8 +185,10 @@ def render_play_section(plays):
         return ""
     plays_top = plays[:6]
     n_play = len(plays)
-    n_demo = sum(1 for it in plays if it.get("play_type") == "runnable_demo")
-    n_prompt = sum(1 for it in plays if it.get("play_type") == "prompt")
+    n_ab = sum(1 for it in plays if it.get("domestic_level", "B") in ("A", "B"))
+    week_ago = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
+    n_new = sum(1 for it in plays
+                if (it.get("_raw") or {}).get("created_at", "") >= week_ago)
     avg_diff = sum(int(it.get("difficulty", 3) or 3) for it in plays) / len(plays) if plays else 3
 
     cards = "\n".join(render_play_card(it) for it in plays_top)
@@ -203,12 +213,12 @@ def render_play_section(plays):
         <div class="text-xs text-slate-500 mt-1">玩法项目</div>
       </div>
       <div class="bg-white/80 backdrop-blur border border-indigo-100 rounded-xl p-4">
-        <div class="text-2xl font-bold text-indigo-700">{n_demo}</div>
-        <div class="text-xs text-slate-500 mt-1">可立即试用</div>
+        <div class="text-2xl font-bold text-indigo-700">{n_ab}</div>
+        <div class="text-xs text-slate-500 mt-1">国内可实践</div>
       </div>
       <div class="bg-white/80 backdrop-blur border border-indigo-100 rounded-xl p-4">
-        <div class="text-2xl font-bold text-indigo-700">{n_prompt}</div>
-        <div class="text-xs text-slate-500 mt-1">Prompt 模板</div>
+        <div class="text-2xl font-bold text-indigo-700">{n_new}</div>
+        <div class="text-xs text-slate-500 mt-1">本周新建</div>
       </div>
       <div class="bg-white/80 backdrop-blur border border-indigo-100 rounded-xl p-4">
         <div class="text-2xl font-bold text-indigo-700">{avg_diff:.1f}</div>

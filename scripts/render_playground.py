@@ -7,7 +7,7 @@ AI玩法实验室 - 渲染脚本
   - Hero 区（标题 + 实时统计）
   - 筛选区（玩法类型 / 难度 / 可信度 / 复制度）
   - 玩法卡片网格（按"可玩性 + 可信度"排序）
-  - 每张卡片突出：难度★、时间⏱、工具、复制度、立即打开按钮
+  - 每张卡片突出：难度★、时间⏱、工具、复制度；标题与「项目详情」按钮进入站内详情页
 """
 
 import json
@@ -22,6 +22,7 @@ import _utf8  # noqa: F401
 
 from floating_home import render_floating_home
 from content_quality import safe_filename
+from render_project_pages import project_slug
 
 INPUT_FILE = _Path(__file__).parent / "data" / "scored_play.json"
 OUTPUT_FILE = _Path(__file__).parent.parent / "playground.html"
@@ -209,31 +210,31 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
             'border-indigo-200" title="本站教程可用">\U0001f4d6 教程</span>'
         )
 
-    # CTA 双按钮（不使用 f-string 嵌套）
+    # v5.2：卡片标题与主按钮都指向站内项目详情页（概述 / 效果 / 装完怎么用），
+    # GitHub 原文保留为次要出口，教程页作为可选补充。
+    detail_url = f"projects/{project_slug(item)}.html"
+    cta_parts = [
+        '<div class="flex items-center gap-2">',
+        f'<a href="{_esc(detail_url)}" '
+        'class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 '
+        'bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold '
+        'rounded-lg hover:shadow-lg transition text-sm">'
+        '\U0001f50d 项目详情</a>',
+    ]
     if tutorial_url:
-        cta_html = (
-            '<div class="flex items-center gap-2">'
+        cta_parts.append(
             f'<a href="{_esc(tutorial_url)}" '
-            'class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 '
-            'bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold '
-            'rounded-lg hover:shadow-lg transition text-sm">'
-            '\U0001f4d6 查看教程'
-            '</a>'
-            f'<a href="{_esc(link)}" target="_blank" rel="noopener nofollow" '
-            f'class="inline-flex items-center justify-center gap-1 px-3 py-2.5 '
-            f'bg-white border border-slate-300 text-slate-700 font-medium rounded-lg '
-            f'hover:border-{pt_meta["color"]}-400 hover:text-{pt_meta["color"]}-700 '
-            f'transition text-xs">原文 \u2197</a>'
-            '</div>'
-        )
-    else:
-        cta_html = (
-            f'<a href="{_esc(link)}" target="_blank" rel="noopener nofollow" '
-            f'class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 '
-            f'bg-gradient-to-r from-{pt_meta["color"]}-500 to-{pt_meta["color"]}-600 '
-            f'text-white font-semibold rounded-lg hover:shadow-lg hover:scale-[1.02] '
-            f'transition-all text-sm">立即打开 \u2192</a>'
-        )
+            'class="inline-flex items-center justify-center gap-1 px-3 py-2.5 '
+            'bg-white border border-slate-300 text-slate-700 font-medium rounded-lg '
+            'hover:bg-slate-50 transition text-xs">\U0001f4d6 教程</a>')
+    cta_parts.append(
+        f'<a href="{_esc(link)}" target="_blank" rel="noopener nofollow" '
+        'class="inline-flex items-center justify-center gap-1 px-3 py-2.5 '
+        'bg-white border border-slate-300 text-slate-700 font-medium rounded-lg '
+        f'hover:border-{pt_meta["color"]}-400 hover:text-{pt_meta["color"]}-700 '
+        'transition text-xs">原文 \u2197</a>')
+    cta_parts.append('</div>')
+    cta_html = "".join(cta_parts)
 
     # 工具标签
     tools_block = ''
@@ -271,9 +272,12 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
     {tut_badge}
   </div>
 
-  <!-- 标题 -->
-  <h3 class="text-lg font-bold mb-2 leading-tight text-slate-900 group-hover:text-{pt_meta["color"]}-700 transition">
-    {_esc(title)}
+  <!-- 标题：点击进入站内项目详情页 -->
+  <h3 class="text-lg font-bold mb-2 leading-tight">
+    <a href="{_esc(detail_url)}" class="text-slate-900 hover:text-{pt_meta["color"]}-700 hover:underline transition"
+       title="查看项目概述、效果展示与装完之后怎么用">
+      {_esc(title)}
+    </a>
   </h3>
 
   <!-- 摘要 -->
@@ -306,7 +310,7 @@ def render_card(item: dict, idx: int, tutorial_url: str = "") -> str:
   <!-- 工具标签 -->
   {tools_block}
 
-  <!-- CTA 按钮（双按钮：有教程显示「教程+原文」，无教程显示「立即打开」） -->
+  <!-- CTA 按钮：项目详情为主，教程与 GitHub 原文为次要出口 -->
   {cta_html}
 
   <!-- 来源 -->
@@ -691,7 +695,7 @@ def render_html(items: list) -> str:
 <footer class="bg-slate-900 text-slate-400 mt-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center text-sm">
     <p>\U0001f30d AI Frontier \u00b7 全球 AI 前沿资讯 \u00b7 玩法实验室</p>
-    <p class="mt-2 text-xs opacity-60">来源：GitHub 近 7 天热门 AI 开源项目 · 已剔除资源清单、停维护项目与国内不可行项目 · 等级判定依据 README，如有误判欢迎反馈 \u00b7 点\u300c立即打开\u300d前往仓库</p>
+    <p class="mt-2 text-xs opacity-60">来源：GitHub 近 7 天热门 AI 开源项目 · 已剔除资源清单、停维护项目与国内不可行项目 · 等级判定依据 README，如有误判欢迎反馈 \u00b7 点项目标题看概述、效果展示与「装完之后怎么用」</p>
   </div>
 </footer>
 

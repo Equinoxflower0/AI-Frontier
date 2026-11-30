@@ -43,7 +43,7 @@ def build_css():
     """
     print()
     print("=" * 70)
-    print("▶ 步骤 13/13 · 编译 Tailwind CSS")
+    print("▶ 步骤 14/14 · 编译 Tailwind CSS")
     print("=" * 70)
 
     root = SCRIPT_DIR.parent
@@ -87,25 +87,25 @@ def main():
         run_step("步骤 1/13 · 抓取资讯", ["scripts/fetch_ai_news.py"])
 
     if not args.skip_score:
-        run_step(f"步骤 2/13 · 资讯评分+摘要（{args.mode} 模式）",
+        run_step(f"步骤 2/14 · 资讯评分+摘要（{args.mode} 模式）",
                  ["scripts/score_and_summarize.py", "--mode", args.mode])
 
     if not args.skip_fetch:
-        run_step("步骤 3/13 · 抓取 AI玩法", ["scripts/fetch_ai_play.py"])
+        run_step("步骤 3/14 · 抓取 AI玩法", ["scripts/fetch_ai_play.py"])
 
     if not args.skip_score:
-        run_step(f"步骤 4/13 · 玩法 LLM 翻译+评分（{args.mode} 模式）",
+        run_step(f"步骤 4/14 · 玩法 LLM 翻译+评分（{args.mode} 模式）",
                  ["scripts/score_play.py"])
 
-    run_step("步骤 5/13 · 渲染日报", ["scripts/render_brief.py"])
-    run_step("步骤 6/13 · 渲染首页", ["scripts/render_index.py"])
-    run_step("步骤 7/13 · 渲染玩法实验室", ["scripts/render_playground.py"])
+    run_step("步骤 5/14 · 渲染日报", ["scripts/render_brief.py"])
+    run_step("步骤 6/14 · 渲染首页", ["scripts/render_index.py"])
+    run_step("步骤 7/14 · 渲染玩法实验室", ["scripts/render_playground.py"])
 
     # v5：教程改规则拼装「部署速通」页，零 LLM token
     if not args.skip_tutorials:
-        run_step("步骤 8/13 · 规则拼装教程（零 token）",
+        run_step("步骤 8/14 · 规则拼装教程（零 token）",
                  ["scripts/generate_tutorials.py"])
-        run_step("步骤 9/13 · 渲染教程详情页 + 索引页",
+        run_step("步骤 9/14 · 渲染教程详情页 + 索引页",
                  ["scripts/render_tutorials.py"])
     else:
         print()
@@ -113,20 +113,25 @@ def main():
         print("⏭ 跳过教程生成（--skip-tutorials）")
         print("=" * 70)
 
+    # v5.2：项目详情页必须在 build_search_index / generate_seo / build_css 之前
+    run_step("步骤 10/14 · 生成项目详情页（概述/效果/装完怎么用）",
+             ["scripts/render_project_pages.py"])
+
     # 往期归档：扫描根目录所有 daily-brief-*.html，重建 archive.html
-    run_step("步骤 10/13 · 渲染往期资讯归档", ["scripts/render_archive.py"])
+    run_step("步骤 11/14 · 渲染往期资讯归档", ["scripts/render_archive.py"])
 
     # 站内搜索：解析全部历史日报 → search-index.json
-    run_step("步骤 11/13 · 构建站内搜索索引", ["scripts/build_search_index.py"])
+    run_step("步骤 12/14 · 构建站内搜索索引", ["scripts/build_search_index.py"])
 
     # SEO：sitemap / rss / robots（从本地实际页面与最新一期日报生成）
-    run_step("步骤 12/13 · 生成 sitemap / RSS / robots", ["scripts/generate_seo.py"])
+    run_step("步骤 13/14 · 生成 sitemap / RSS / robots", ["scripts/generate_seo.py"])
 
     # 必须在全部渲染之后：按最终页面的 class 生成样式
     build_css()
 
     print("\n" + "=" * 70)
-    print("✅ 流水线完成！首页 + 日报 + 玩法实验室 + 教程 + 往期归档 + SEO 均已更新")
+    print("✅ 流水线完成！首页 + 日报 + 玩法实验室 + 项目详情 + 教程 + 归档 + SEO 均已更新")
+    print("   🔎 项目详情：projects/index.html + 每个项目的详情页")
     if not args.skip_tutorials:
         print("   📚 教程页：tutorials/index.html + 详情页")
     print("   📅 往期归档：archive.html")

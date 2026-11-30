@@ -4,6 +4,7 @@ module.exports = {
   content: [
     "./*.html",
     "./tutorials/*.html",
+    "./projects/*.html",
     "./scripts/render_*.py",
   ],
   theme: {

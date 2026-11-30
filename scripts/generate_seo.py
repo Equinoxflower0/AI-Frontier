@@ -63,6 +63,15 @@ def collect_pages():
             continue
         pages.append((f"tutorials/{p.name}", "0.6", "monthly"))
 
+    # v5.2：项目详情页（概述 / 效果展示 / 装完之后怎么用）
+    proj = ROOT / "projects"
+    if (proj / "index.html").exists():
+        pages.append(("projects/index.html", "0.8", "weekly"))
+    for p in sorted(proj.glob("*.html")):
+        if p.name == "index.html":
+            continue
+        pages.append((f"projects/{p.name}", "0.6", "monthly"))
+
     return pages
 
 

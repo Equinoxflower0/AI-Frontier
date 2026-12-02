@@ -2038,5 +2038,545 @@
   ],
   "images": [],
   "ts": "2026-12-02"
+ },
+ "liustack-modlens-242dfa05": {
+  "ok": true,
+  "full_name": "liustack/modlens",
+  "overview": "DeepSeek's flagship chat models, and GLM-5.3 itself, are text-only and cannot read images. GLM-5.3-Flash is native multimodal. ModLens is a plug-in vision engine that gives a text-only model sight. ModLens reads images pasted straight into the chat, no saving to a file and passing a path first.",
+  "usage": [
+   "modlens config set openai.baseUrl https://dashscope.aliyuncs.com/compatible-mode/v1\nmodlens config set openai.model   qwen3-vl-plus"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/liustack/modlens/main/assets/demo-codex-app.jpg",
+    "alt": "Text-only DeepSeek reading a tweet screenshot in full detail via ModLens",
+    "local": "assets/projects/liustack-modlens-242dfa05-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/liustack/modlens/main/assets/demo-dsh-paste.jpg",
+    "alt": "Pasting an image straight into DeepSeek Harness, read through the modlens vision plugin",
+    "local": "assets/projects/liustack-modlens-242dfa05-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "op7418-guizang-magi2-skill-30c0819c": {
+  "ok": true,
+  "full_name": "op7418/guizang-magi2-skill",
+  "overview": "现在 LibTV 上的 MAGI-2 把 1080P 视频压到了 5 分钱一秒（一条 5 秒视频两毛多），提示词理解和多模态参考又很稳。把它和编程能力强的 AI 助手（Antigravity、Claude Code、Codex）连起来，两边刚好能互相补短板：",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/op7418/guizang-magi2-skill/HEAD/media/demo_c2v.gif",
+    "alt": "",
+    "local": "assets/projects/op7418-guizang-magi2-skill-30c0819c-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/op7418/guizang-magi2-skill/HEAD/media/v2c_web_flow.jpg",
+    "alt": "",
+    "local": "assets/projects/op7418-guizang-magi2-skill-30c0819c-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "wrong-nebula-forma-6a13b637": {
+  "ok": true,
+  "full_name": "wrong-nebula/forma",
+  "overview": "Forma rewrites headless Blender's 3D modeling, boolean, and studio-preview workflow from scratch in pure Rust—replacing the 953 MB desktop stack and brittle bpy scripting with a compact declarative pipe language (Forma-Pipe), semantic edge/face selectors, guaranteed-manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.",
+  "usage": [
+   "npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg <<'EOF'\nflange = box(4, 2, 0.4)\nsection(flange, 0.0)\nEOF",
+   "git clone https://github.com/wrong-nebula/forma.git\ncd forma\ncargo build --release\n./target/release/forma eval --strict --out flange.glb --render flange.png --draw flange.svg script.forma",
+   "Or invoke directly from any shell-capable agent:"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/wrong-nebula/forma/HEAD/assets/readme_hero.png",
+    "alt": "",
+    "local": "assets/projects/wrong-nebula-forma-6a13b637-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/wrong-nebula/forma/HEAD/assets/readme_quad_views.png",
+    "alt": "",
+    "local": "assets/projects/wrong-nebula-forma-6a13b637-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "michael-denyer-pstack-claude-6b792ad9": {
+  "ok": true,
+  "full_name": "michael-denyer/pstack-claude",
+  "overview": "Lauren Tan's pstack is an opinionated Cursor skill stack that improves agent outcomes. This is a port for Claude Code, Codex, Pi, GitHub Copilot, Muse, and other agent harnesses. It tracks upstream and also carries named policy forks, each declared in tools/forks.json.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/assets/pstack-overview.png",
+    "alt": "poteto-mode on Claude Code, Codex, and Pi turns a request into verified work. Choose a pla",
+    "local": "assets/projects/michael-denyer-pstack-claude-6b792ad9-1.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "darkzOGx-youtube-automation-agent-59e9d137": {
+  "ok": true,
+  "full_name": "darkzOGx/youtube-automation-agent",
+  "overview": "It spots outlier topics, ingests URLs or GitHub repos, writes scripts, generates narration and visuals, assembles real MP4s with kinetic captions and motion, dubs into 10 languages, exports multi-platform distribution packs, schedules approved videos, and learns from analytics and comments. It runs on your own machine with your own API keys—or 100% locally with Ollama and local TTS.",
+  "usage": [
+   "git clone https://github.com/darkzOGx/youtube-automation-agent.git\ncd youtube-automation-agent\nnpm install\nnpm run demo",
+   "git clone https://github.com/darkzOGx/youtube-automation-agent.git\ncd youtube-automation-agent\nnpm install\nnpx playwright install chromium\nnpm run walkthrough\nnpm start",
+   "npx youtube-automation-agent create \"Why the Concorde failed\" --short --recipe faceless-history\nnpx youtube-automation-agent create --from-url https://github.com/darkzOGx/youtube-automation-agent --short\ndocker compose up -d"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/HEAD/assets/screenshots/overview.png",
+    "alt": "The operator console: videos waiting for your decision, a generation job in progress, and ",
+    "local": "assets/projects/darkzOGx-youtube-automation-agent-59e9d137-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/darkzOGx/youtube-automation-agent/HEAD/assets/screenshots/review.png",
+    "alt": "Content review: quality checks, metadata, and the approve, save, reject, and regenerate ac",
+    "local": "assets/projects/darkzOGx-youtube-automation-agent-59e9d137-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "capture0x-redwitness-8409d582": {
+  "ok": true,
+  "full_name": "capture0x/redwitness",
+  "overview": "You get findings with the full conversation as evidence, an OWASP LLM Top 10 matrix and a client-ready PDF or Word report. No API key? Try the demo in two minutes.",
+  "usage": [
+   "git clone https://github.com/capture0x/redwitness.git && cd redwitness\n./install.sh",
+   "sudo apt install ./redwitness_*_all.deb\nredwitness",
+   "sha256sum -c SHA256SUMS --ignore-missing\ngh attestation verify redwitness_*_all.deb -R capture0x/redwitness"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/capture0x/redwitness/HEAD/docs/demo.gif",
+    "alt": "",
+    "local": "assets/projects/capture0x-redwitness-8409d582-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/capture0x/redwitness/HEAD/docs/screenshots/readme-1-sign-scope.png",
+    "alt": "",
+    "local": "assets/projects/capture0x-redwitness-8409d582-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "matheusmongarde-zapflow-dc6e2f70": {
+  "ok": true,
+  "full_name": "matheusmongarde/zapflow",
+  "overview": "Atendimento, funil, Pix, agenda e agentes de IA no mesmo lugar, sem mensalidade.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/matheusmongarde/zapflow/HEAD/docs/assets/zapflow-icon.svg",
+    "alt": "",
+    "local": "assets/projects/matheusmongarde-zapflow-dc6e2f70-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/matheusmongarde/zapflow/HEAD/docs/post-x/zapflow-x.png",
+    "alt": "",
+    "local": "assets/projects/matheusmongarde-zapflow-dc6e2f70-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "minhdevtry-agy-byom-7eec98db": {
+  "ok": true,
+  "full_name": "minhdevtry/agy-byom",
+  "overview": "A local gateway and Antigravity sidecar plugin by minhdevtry that lets you run your own API keys, local LLMs (Ollama, LM Studio, vLLM, llama.cpp), and ChatGPT Subscription accounts (Free, Plus, or Pro) directly inside the official Google Antigravity App 2.0, IDE, and CLI.",
+  "usage": [
+   "curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | bash",
+   "irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex",
+   "git clone https://github.com/minhdevtry/agy-byom.git && cd agy-byom\n./install.sh"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/minhdevtry/agy-byom/HEAD/docs/images/byom-studio-usage.jpg",
+    "alt": "",
+    "local": "assets/projects/minhdevtry-agy-byom-7eec98db-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/minhdevtry/agy-byom/HEAD/docs/images/byom-studio-usage-gpt.png",
+    "alt": "",
+    "local": "assets/projects/minhdevtry-agy-byom-7eec98db-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "Belluxx-sharp-search-8430bdc1": {
+  "ok": true,
+  "full_name": "Belluxx/sharp-search",
+  "overview": "Search hits: queries, out of 30, with the expected page in the top 5 results.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Belluxx/sharp-search/HEAD/docs/banner.svg",
+    "alt": "",
+    "local": "assets/projects/Belluxx-sharp-search-8430bdc1-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Belluxx/sharp-search/HEAD/docs/bench.svg",
+    "alt": "",
+    "local": "assets/projects/Belluxx-sharp-search-8430bdc1-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "xuliang2024-wechat-notify-agent-594fee09": {
+  "ok": true,
+  "full_name": "xuliang2024/wechat-notify-agent",
+  "overview": "在线体验 · 适用场景 · 界面预览 · Docker 一键自托管 · AI Agent 接入 · API 速查 · 常见问题",
+  "usage": [
+   "TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/postgres python3 -m pytest backend\ncd backend && python3 -m tests.support.demo_server 8765\npython3 scripts/acceptance.py"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/xuliang2024/wechat-notify-agent/HEAD/docs/screenshots/landing.png",
+    "alt": "WeCom Notify 项目首页预览",
+    "local": "assets/projects/xuliang2024-wechat-notify-agent-594fee09-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/xuliang2024/wechat-notify-agent/HEAD/docs/screenshots/console-overview.png",
+    "alt": "控制台首页",
+    "local": "assets/projects/xuliang2024-wechat-notify-agent-594fee09-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "antirez-ds4-db8394a9": {
+  "ok": true,
+  "full_name": "antirez/ds4",
+  "overview": "We test things in integration: model loading, prompt rendering, tool calls, KV state, the HTTP server, and the coding agent are built and tested together. The repository also includes tools and data for GGUF, imatrix, quality, and speed.",
+  "usage": [
+   "git clone https://github.com/antirez/ds4.git\ncd ds4",
+   "./download_model.sh ds4f-q2",
+   "./ds4\n./ds4 -p \"Explain Redis streams in one paragraph.\"\n./ds4-agent\n./ds4-server --ctx 32768"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/antirez/ds4/HEAD/speed-bench/m5_max_ts.svg",
+    "alt": "M5 Max Flash Q2 throughput",
+    "local": "assets/projects/antirez-ds4-db8394a9-1.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "tonhowtf-omniget-be0257db": {
+  "ok": true,
+  "full_name": "tonhowtf/omniget",
+  "overview": "A local MCP server for your coding agent. A downloader for any link. One free app.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/tonhowtf/omniget/HEAD/assets/readme/loop-mcp-hero.gif",
+    "alt": "",
+    "local": "assets/projects/tonhowtf-omniget-be0257db-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://api.scorecard.dev/projects/github.com/tonhowtf/omniget/badge?style=flat-square",
+    "alt": "",
+    "local": "assets/projects/tonhowtf-omniget-be0257db-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "netease-youdao-LobsterAI-96db5b35": {
+  "ok": true,
+  "full_name": "netease-youdao/LobsterAI",
+  "overview": "Describe a task in plain language. LobsterAI reads your files, runs tools, drives a browser, edits Office documents, and hands back finished work — at your desk or from your phone.",
+  "usage": [
+   "git clone https://github.com/netease-youdao/LobsterAI.git\ncd LobsterAI\nnpm install\nnpm run electron:dev:dsh\nnpm run electron:dev",
+   "npm ci\nnpx rimraf dist dist-electron\nnpm run dist:mac:arm64\nnpm run dist:mac:x64\nnpm run dist:win"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/netease-youdao/LobsterAI/HEAD/docs/res/screenshots/hero-en.png",
+    "alt": "",
+    "local": "assets/projects/netease-youdao-LobsterAI-96db5b35-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/netease-youdao/LobsterAI/HEAD/docs/res/screenshots/office-en.png",
+    "alt": "",
+    "local": "assets/projects/netease-youdao-LobsterAI-96db5b35-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "OpenBMB-UltraRAG-fc68eb26": {
+  "ok": true,
+  "full_name": "OpenBMB/UltraRAG",
+  "overview": "UltraRAG is the first lightweight RAG development framework based on the Model Context Protocol (MCP) architecture design, jointly launched by THUNLP at Tsinghua University, NEUIR at Northeastern University, OpenBMB, and AI9stars.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/docs/ultrarag.svg",
+    "alt": "",
+    "local": "assets/projects/OpenBMB-UltraRAG-fc68eb26-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/OpenBMB/UltraRAG/HEAD/docs/architecture.png",
+    "alt": "",
+    "local": "assets/projects/OpenBMB-UltraRAG-fc68eb26-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "vitali87-code-graph-rag-409dd35d": {
+  "ok": true,
+  "full_name": "vitali87/code-graph-rag",
+  "overview": "Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by compiler-grade frontends and runtime traces where available, builds a knowledge graph of its structure in an embedded graph database that needs no server, and lets you query, edit, and optimise that code in plain English. It works across a monorepo of mixed languages under one unified graph schema.",
+  "usage": [
+   "cgr start --repo-path /path/to/repo --update-graph\ncgr start --repo-path /path/to/repo"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/vitali87/code-graph-rag/HEAD/assets/logo-light-any.png",
+    "alt": "",
+    "local": "assets/projects/vitali87-code-graph-rag-409dd35d-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://sonarcloud.io/api/project_badges/measure?project=vitali87_code-graph-rag&metric=alert_status",
+    "alt": "",
+    "local": "assets/projects/vitali87-code-graph-rag-409dd35d-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "dataease-SQLBot-547d137c": {
+  "ok": true,
+  "full_name": "dataease/SQLBot",
+  "overview": "SQLBot 是一款基于大语言模型和 RAG 的智能问数系统，由 DataEase 开源项目组匠心出品。借助 SQLBot，用户可以实现对话式数据分析（ChatBI），快速提炼获取所需的数据信息及可视化图表，并且支持进一步开展智能分析。",
+  "usage": [
+   "docker run -d \\\n--name sqlbot \\\n--restart unless-stopped \\\n-p 8000:8000 \\\n-p 8001:8001 \\\n-v ./data/sqlbot/excel:/opt/sqlbot/data/excel \\\n-v ./data/sqlbot/file:/opt/sqlbot/data/file \\\n-v ./data/sqlbot/images:/opt/sqlbot/images \\"
+  ],
+  "images": [
+   {
+    "url": "https://resource-fit2cloud-com.oss-cn-hangzhou.aliyuncs.com/sqlbot/sqlbot.png",
+    "alt": "",
+    "local": "assets/projects/dataease-SQLBot-547d137c-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://github.com/user-attachments/assets/8bc40db1-2602-4b68-9802-b9be36281967",
+    "alt": "",
+    "local": "assets/projects/dataease-SQLBot-547d137c-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "nguyenphutrong-quotio-f4f54b34": {
+  "ok": true,
+  "full_name": "nguyenphutrong/quotio",
+  "overview": "Quotio puts provider usage and local tooling in one place, so you can spend less time checking dashboards and editing configuration files.",
+  "usage": [
+   "./scripts/dev cli -- usage\n./scripts/dev macos --verify\n./scripts/dev ios-sim [SIMULATOR_UDID]\n./scripts/dev ios-device [DEVICE_ID]\n./scripts/dev test cli\n./scripts/dev test macos\n./scripts/dev test ios [SIMULATOR_UDID]\n./scripts/dev test all [SIMULATOR_UDID]"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/nguyenphutrong/quotio/HEAD/apps/macos/screenshots/menu_bar.png",
+    "alt": "",
+    "local": "assets/projects/nguyenphutrong-quotio-f4f54b34-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/nguyenphutrong/quotio/HEAD/apps/macos/screenshots/dashboard.png",
+    "alt": "",
+    "local": "assets/projects/nguyenphutrong-quotio-f4f54b34-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "Devin-AXIS-iPolloWork-1467ac6c": {
+  "ok": true,
+  "full_name": "Devin-AXIS/iPolloWork",
+  "overview": "https://github.com/user-attachments/assets/201b561a-22ec-4c8e-a4e8-f34172cf0aa3",
+  "usage": [
+   "git clone --branch main https://github.com/Devin-AXIS/iPolloWork.git\ncd iPolloWork\nnpm run setup:build\nnpm run build\nnpm start"
+  ],
+  "images": [
+   {
+    "url": "https://www.bestpractices.dev/projects/14127/badge",
+    "alt": "",
+    "local": "assets/projects/Devin-AXIS-iPolloWork-1467ac6c-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Devin-AXIS/iPolloWork/HEAD/docs/assets/ipollowork-official-wechat-group.jpg",
+    "alt": "",
+    "local": "assets/projects/Devin-AXIS-iPolloWork-1467ac6c-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "AhmadHassan-BTed-Jantt-7d52d171": {
+  "ok": true,
+  "full_name": "AhmadHassan-BTed/Jantt",
+  "overview": "Create with AI • Who Uses Jantt • 6 Synced Views • Compare Tools • Free Cloud Sync • Developer Quickstarts • Docs",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/AhmadHassan-BTed/Jantt/HEAD/assets/jantt-logo.svg",
+    "alt": "",
+    "local": "assets/projects/AhmadHassan-BTed-Jantt-7d52d171-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/AhmadHassan-BTed/Jantt/HEAD/assets/screenshots/jantt-swiss-dark-overview.png",
+    "alt": "",
+    "local": "assets/projects/AhmadHassan-BTed-Jantt-7d52d171-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "QwenAudio-Qwen-Audio-Jev-a04d4667": {
+  "ok": true,
+  "full_name": "QwenAudio/Qwen-Audio-Jev",
+  "overview": "Qwen-Audio-Jev turns audio, a natural-language question, and an explicit answer space into a structured decision. A dedicated decision head returns probabilities or a rating in one question-conditioned forward pass, without autoregressive answer generation or free-text answer parsing.",
+  "usage": [
+   "git clone https://github.com/QwenAudio/Qwen-Audio-Jev.git\ncd Qwen-Audio-Jev",
+   "python scripts/setup_hf.py --venv .venv\nsource .venv/bin/activate",
+   "export JEV_CHECKPOINT=\"/path/to/jev-hf\"\nexport CUDA_VISIBLE_DEVICES=0\nmkdir -p runs\nJEV_RUN_DIR=$(mktemp -d \"$PWD/runs/inference.XXXXXX\")",
+   "qwen-audio-jev --input examples/choice.json --output \"$JEV_RUN_DIR/choice.json\""
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/HEAD/docs/assets/decision-demo.gif",
+    "alt": "",
+    "local": "assets/projects/QwenAudio-Qwen-Audio-Jev-a04d4667-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/QwenAudio/Qwen-Audio-Jev/HEAD/docs/assets/jev-architecture.png",
+    "alt": "",
+    "local": "assets/projects/QwenAudio-Qwen-Audio-Jev-a04d4667-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "z-lab-dflash-e67737a1": {
+  "ok": true,
+  "full_name": "z-lab/dflash",
+  "overview": "https://github.com/user-attachments/assets/0b3075eb-44f9-453c-a5ac-6318a1e8f7ef",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/jianc99/jianc99.github.io/master/images/dflash2_system.png",
+    "alt": "",
+    "local": "assets/projects/z-lab-dflash-e67737a1-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/jianc99/jianc99.github.io/master/images/dflash_system.png",
+    "alt": "DFlash architecture",
+    "local": "assets/projects/z-lab-dflash-e67737a1-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "dualverse-ai-pocketrl-1eb7553d": {
+  "ok": true,
+  "full_name": "dualverse-ai/pocketrl",
+  "overview": "PocketRL is a memory-efficient, low-cost RLVR code base. It trains a 7B model with RL on one RTX 5090 in 7.3 hours for $4.71, less than 9% of the training cost of similar models:",
+  "usage": [
+   "git clone https://github.com/dualverse-ai/pocketrl.git\ncd pocketrl\npip install -e '.[math,vllm]'\npip install -e '.[math,vllm,hybrid]'",
+   "pocketrl train paper-1.5b --gpus 1",
+   "pocketrl train paper-7b --gpus 1 --seed 42 --output runs/7b-seed42\nCUDA_VISIBLE_DEVICES=0,1,2,3 pocketrl train paper-27b --gpus 4 --output runs/27b-seed42"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/dualverse-ai/pocketrl/HEAD/assets/badges/project.svg",
+    "alt": "",
+    "local": "assets/projects/dualverse-ai-pocketrl-1eb7553d-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/dualverse-ai/pocketrl/HEAD/assets/badges/paper.svg",
+    "alt": "",
+    "local": "assets/projects/dualverse-ai-pocketrl-1eb7553d-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "modelflare-ai-AnyModelBot-792b9c01": {
+  "ok": true,
+  "full_name": "modelflare-ai/AnyModelBot",
+  "overview": "AnyModelBot 是跑在 Windows / macOS / Linux 上的 AI 机器人团队。每个机器人有自己的人设、默认模型、工作区和记忆；可在应用内聊天，也可接入微信、飞书、Telegram、Slack、Discord。它能读写文件、执行命令、在授权后操作桌面；要写到工作区以外，会先问你。",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/modelflare-ai/AnyModelBot/HEAD/docs/assets/brand/logo-eyes.webp",
+    "alt": "",
+    "local": "assets/projects/modelflare-ai-AnyModelBot-792b9c01-1.webp",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/modelflare-ai/AnyModelBot/HEAD/docs/assets/brand/wordmark-light.svg",
+    "alt": "",
+    "local": "assets/projects/modelflare-ai-AnyModelBot-792b9c01-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
+ },
+ "andylizf-open-daytona-bbd2fa00": {
+  "ok": true,
+  "full_name": "andylizf/open-daytona",
+  "overview": "open-daytona runs isolated Linux sandboxes for agent RL inside ordinary Slurm jobs, with no root and no Docker, and serves them through the API that the official daytona Python SDK speaks. The same 1,536 recorded terminal-agent RL episodes were replayed on open-daytona and on Daytona's hosted service. With CPU admission on, the default, a command round trip took 0.070 s at the median against 0.156 s on Daytona, timed from the same client machine, and no episode ended on an infrastructure error. ",
+  "usage": [
+   "pip install open-daytona\nopen-daytona up\neval \"$(open-daytona env)\"\nopen-daytona down",
+   "pip install daytona\nexport DAYTONA_V2_API_URL=http://127.0.0.1:8790/api/v2 DAYTONA_API_KEY=$(cat ~/.config/open-daytona/token)\npython3 -c 'from daytona import Daytona; s = Daytona().v2.create(\"python:3.12-slim\"); print(s.exec(\"echo 42\").stdout); s.delete()'",
+   "slurm/start_pilots.sh 0:64:128 1:64:128 2:64:128 3:64:128"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/andylizf/open-daytona/HEAD/docs/assets/lockup-tag-light.svg",
+    "alt": "",
+    "local": "assets/projects/andylizf-open-daytona-bbd2fa00-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/andylizf/open-daytona/HEAD/docs/assets/demo.svg",
+    "alt": "",
+    "local": "assets/projects/andylizf-open-daytona-bbd2fa00-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-03"
  }
 }

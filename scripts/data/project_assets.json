@@ -2578,5 +2578,374 @@
    }
   ],
   "ts": "2026-12-03"
+ },
+ "kasonye-browser-pilot-b2c05e46": {
+  "ok": true,
+  "full_name": "kasonye/browser-pilot",
+  "overview": "It turns any AI coding agent (GitHub Copilot, Claude Code, OpenAI Codex, OpenCode, Cursor, Antigravity) into an interactive human-like QA engineer—replacing brittle \"write a blind test script $\\rightarrow$ crash on selector $\\rightarrow$ edit script $\\rightarrow$ re-run from step 1\" loops with a persistent, real-time Observe -> Act -> Verify loop.",
+  "usage": [
+   "bp act click e12\nbp act fill e5 \"ORD-2026-0042\" --submit\nbp act select e8 \"Urgent Priority\"\nbp act upload e42 ./sample.pdf\nbp batch '[{\"op\":\"fill\",\"ref\":\"e3\",\"value\":\"alice\"},{\"op\":\"fill\",\"ref\":\"e4\",\"value\":\"secret\"},{\"op\":\"click\",\"ref\":\"e5\"}]'\nbp mock \"*/api/checkout\" --status 503 --body '{\"error\":\"Service Busy\"}' --once\nbp unmock all\nbp dialog --dismiss"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
+ },
+ "Arekejoker-qwen21-nsfw-pose-skill-61f60110": {
+  "ok": true,
+  "full_name": "Arekejoker/qwen21-nsfw-pose-skill",
+  "overview": "基于 ComfyUI + qwenimage2.1int8convrot 底模（与 Civitai 作者同款底模），复刻并验证过 Civitai 作者样图（2026-10-12）。",
+  "usage": [
+   "python3 scripts/doctor.py",
+   "python3 scripts/qwen_pose_test.py \\\n--mode t2i --name author_case_shower \\\n--prompt \"$(cat prompts/taws_v13_shower.txt)\" \\\n--seed 80964 \\\n--steps 50 --cfg 2.5 --sampler er_sde --scheduler beta \\\n--width 1152 --height 1728 \\\n--lora \"qwen2_1-femaledVaginus-nsfw-v1_3-fine_L22-31.safetensors\" \\\n--lora-strength 1.0 \\"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Arekejoker/qwen21-nsfw-pose-skill/HEAD/references/demo_pose_studio.gif",
+    "alt": "",
+    "local": "assets/projects/Arekejoker-qwen21-nsfw-pose-skill-61f60110-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Arekejoker/qwen21-nsfw-pose-skill/HEAD/references/pose_examples/01_seaside.png",
+    "alt": "",
+    "local": "assets/projects/Arekejoker-qwen21-nsfw-pose-skill-61f60110-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "AgriciDaniel-claude-obsidian-c1ff3e56": {
+  "ok": true,
+  "full_name": "AgriciDaniel/claude-obsidian",
+  "overview": "Everything stays as plain Markdown files on your computer. No cloud database, no lock-in, no telemetry. Apart from the AI tool you chat with, nothing leaves your machine unless you say so.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/AgriciDaniel/claude-obsidian/HEAD/assets/readme/hero.svg",
+    "alt": "",
+    "local": "assets/projects/AgriciDaniel-claude-obsidian-c1ff3e56-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/AgriciDaniel/claude-obsidian/HEAD/assets/screenshots/graph-view.png",
+    "alt": "",
+    "local": "assets/projects/AgriciDaniel-claude-obsidian-c1ff3e56-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "microsoft-mcp-for-beginners-c2b03461": {
+  "ok": true,
+  "full_name": "microsoft/mcp-for-beginners",
+  "overview": "This open-source curriculum introduces the fundamentals of the Model Context Protocol (MCP) through real-world, cross-language examples in .NET (C#), Java, TypeScript, JavaScript, Rust, and Python. It's designed for developers and focuses on practical techniques for building modular, scalable, and secure AI workflows, from your first request-based server to discovery, authorization, testing, deployment, routing, and scaling.",
+  "usage": [
+   "git clone https://github.com/microsoft/mcp-for-beginners.git\ncd mcp-for-beginners\ncode .",
+   "cd 03-GettingStarted/01-first-server/solution/typescript\nnpm ci\nnpm run build"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/microsoft/mcp-for-beginners/HEAD/images/mcp-beginners.png",
+    "alt": "MCP-for-beginners",
+    "local": "assets/projects/microsoft-mcp-for-beginners-c2b03461-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://mcptoplist.com/badge/mcp.so%2Fmcp-for-beginners%2Fmicrosoft.svg",
+    "alt": "MCP Toplist",
+    "local": "assets/projects/microsoft-mcp-for-beginners-c2b03461-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "Ontos-AI-knowhere-d073dec8": {
+  "ok": true,
+  "full_name": "Ontos-AI/knowhere",
+  "overview": "It ingests unstructured documents and produces persistent, navigable memory: parsing, hierarchy reconstruction, multi-modal structuring, and graph construction in a single pipeline. Every result stays connected to its document, section, source pages, and related assets, making the output a natural fit for Agentic RAG, vector-based RAG, or any LLM workflow.",
+  "usage": [
+   "cp apps/api/.env.example apps/api/.env\ncp apps/worker/.env.example apps/worker/.env",
+   "./deploy/local-dev/start-dev.sh"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Ontos-AI/knowhere/HEAD/docs/assets/knowhere-banner-light.jpg",
+    "alt": "",
+    "local": "assets/projects/Ontos-AI-knowhere-d073dec8-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Ontos-AI/knowhere/HEAD/docs/assets/step-1-parse-and-publish.png",
+    "alt": "",
+    "local": "assets/projects/Ontos-AI-knowhere-d073dec8-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "ExplosiveCoderflome-AI-Novel-Writing-Assistant-952b127d": {
+  "ok": true,
+  "full_name": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+  "overview": "AI 小说创作工作台 Biz Novel Studio · 从一句灵感，走向一本完整小说 AI 帮你规划世界与角色、逐章写作、检查和保存，让长篇创作有一条可以继续走下去的路。 Open-source AI novel writing assistant and long-form production studio.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/HEAD/images/v2/微信截图_20260813220255.png",
+    "alt": "世界手册与可视化示例",
+    "local": "assets/projects/ExplosiveCoderflome-AI-Novel-Writing-Assistant-952b127d-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/HEAD/images/导演模式-选择方向.png",
+    "alt": "自动导演方向选择示例",
+    "local": "assets/projects/ExplosiveCoderflome-AI-Novel-Writing-Assistant-952b127d-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "luka0x12-Lyra-0950ded1": {
+  "ok": true,
+  "full_name": "luka0x12/Lyra",
+  "overview": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens, on a single NVIDIA RTX 3060 Ti (8 GB VRAM), by a 14-year-old in Serbia.",
+  "usage": [
+   "git clone https://huggingface.co/luka0x12/Lyra-326M-Instruct\ncd Lyra-326M-Instruct\npip install torch sentencepiece safetensors numpy\npython chat.py"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
+ },
+ "zhukunpenglinyutong-desktop-cc-gui-27e7ebc5": {
+  "ok": true,
+  "full_name": "zhukunpenglinyutong/desktop-cc-gui",
+  "overview": "![][github-contributors-shield] ![][github-forks-shield] ![][github-stars-shield] ![][github-issues-shield] !platform",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/zhukunpenglinyutong/desktop-cc-gui/HEAD/public/app-icon.png",
+    "alt": "",
+    "local": "assets/projects/zhukunpenglinyutong-desktop-cc-gui-27e7ebc5-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://www.google.com/s2/favicons?domain=anthropic.com&sz=64",
+    "alt": "",
+    "local": "assets/projects/zhukunpenglinyutong-desktop-cc-gui-27e7ebc5-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "mrexodia-ida-pro-mcp-287689e1": {
+  "ok": true,
+  "full_name": "mrexodia/ida-pro-mcp",
+  "overview": "https://github.com/user-attachments/assets/6ebeaa92-a9db-43fa-b756-eececce2aca0",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://img.youtube.com/vi/iFxNuk3kxhk/0.jpg",
+    "alt": "",
+    "local": "assets/projects/mrexodia-ida-pro-mcp-287689e1-1.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "nicedreamzapp-claude-code-local-8e624579": {
+  "ok": true,
+  "full_name": "nicedreamzapp/claude-code-local",
+  "overview": "bash curl -fsSL https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/main/install.sh | bash",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/587a5449e6f497cd51fc9e1cbc0ce5ee05237368/assets/readme/promo-video-thumb.jpg",
+    "alt": "",
+    "local": "assets/projects/nicedreamzapp-claude-code-local-8e624579-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://img.youtube.com/vi/a9vtBSl_j_o/hqdefault.jpg",
+    "alt": "",
+    "local": "assets/projects/nicedreamzapp-claude-code-local-8e624579-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "anymorph-ai-Claudable-9dc70e27": {
+  "ok": true,
+  "full_name": "anymorph-ai/Claudable",
+  "overview": "Claudable is an open-source Next.js web app builder that combines local AI coding CLI agents (Claude Code, Codex CLI, Gemini through the Antigravity CLI, and OpenCode) with a fast, Lovable-grade visual app-building workspace.",
+  "usage": [
+   "git clone https://github.com/anymorph-ai/Claudable.git\ncd Claudable\nnpm install\nnpm run dev",
+   "npm run prisma:generate\nnpm run build\nnpm run start",
+   "npm run dev:desktop\nnpm run package:mac\nnpm run package:win\nnpm run package:linux",
+   "Open **http://localhost:3000** (if port 3000 is busy, Claudable automatically picks the next available port)."
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/anymorph-ai/Claudable/HEAD/assets/gif/Claudable_v2_codex_1_1080p.gif",
+    "alt": "Codex CLI Demo",
+    "local": "assets/projects/anymorph-ai-Claudable-9dc70e27-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/anymorph-ai/Claudable/HEAD/assets/gif/Claudable_v2_cc_4_1080p.gif",
+    "alt": "Claudable Demo",
+    "local": "assets/projects/anymorph-ai-Claudable-9dc70e27-2.gif",
+    "limit": 2097152
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "off-grid-ai-OGAM-5f682619": {
+  "ok": true,
+  "full_name": "off-grid-ai/OGAM",
+  "overview": "Anonymous stats and crash reports are off unless you turn them on, and never include your prompts, replies or files. See what we share.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/off-grid-ai/OGAM/HEAD/src/assets/wednesday-logo.svg",
+    "alt": "",
+    "local": "assets/projects/off-grid-ai-OGAM-5f682619-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/off-grid-ai/OGAM/HEAD/demo-gifs/onboarding.gif",
+    "alt": "",
+    "local": "assets/projects/off-grid-ai-OGAM-5f682619-2.gif",
+    "limit": 2097152
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "NVIDIA-skills-af4fcd67": {
+  "ok": true,
+  "full_name": "NVIDIA/skills",
+  "overview": "Skills are portable instruction sets that teach AI agents how to use NVIDIA software optimally: Physical AI and robotics workflows, simulation, CUDA-X libraries, RAG and AI Blueprints, and platform tools. Plugins bundle a product's skills, plus a local MCP server where the product needs one, into a single install for Claude Code, Codex, Cursor, and other agents.",
+  "usage": [
+   "npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --yes"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
+ },
+ "Adjureee-mcp-bench-e30594e8": {
+  "ok": true,
+  "full_name": "Adjureee/mcp-bench",
+  "overview": "Works with any stdio MCP server—regardless of whether it is written in TypeScript, Python (FastMCP), Go, Rust, or C#—with zero LLM API keys required and only 1 runtime dependency (@modelcontextprotocol/sdk).",
+  "usage": [
+   "git clone https://github.com/Adjureee/mcp-bench.git\ncd mcp-bench\nnpm install\nnpm run build",
+   "node ./dist/cli/index.js -- node /path/to/server/dist/index.js\nnode ./dist/cli/index.js --fuzz -- python /path/to/server.py\nnode ./dist/cli/index.js --fuzz -- /path/to/mcp-server-binary\nnode ./dist/cli/index.js --json -- npx -y @modelcontextprotocol/server-everything",
+   "---\n---\nTest your MCP server directly in unit tests (works with both `StdioClientTransport` and `InMemoryTransport`):"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
+ },
+ "Hongyang-Du-code_as_pixels-40dcd6f5": {
+  "ok": true,
+  "full_name": "Hongyang-Du/code_as_pixels",
+  "overview": "Run our local interactive visualizer for both T2I and TI2I: switch tasks and backbones (flux / qwen / longcat) live, upload source images, watch AI branches grow, steer any step or branch with your own prompt & editable Python code, scrub the before/after curtain, and export standalone offline HTML.",
+  "usage": [
+   "code-as-pixels t2i \\\n--prompt \"Three red apples to the left of a blue ceramic mug on a wooden table\" \\\n--backbone qwen \\\n--strategy filmstrip \\\n--vlm-backend openai \\\n--out outputs/t2i_demo",
+   "code-as-pixels ti2i \\\n--image examples/portrait.jpg \\\n--instruction \"Turn this into a warm hand-painted watercolor illustration while keeping the person's face recognizable\" \\\n--backbone qwen \\\n--profile v2 \\\n--max-rounds 3 \\\n--vlm-backend openai \\\n--out outputs/ti2i_demo",
+   "from code_as_pixels.t2i import T2IConfig, run_t2i_single\nfrom code_as_pixels.ti2i import TI2IConfig, run_ti2i_single\nrun_t2i_single(\nprompt=\"A green teacup on top of a yellow hardcover book beside two red apples\",\nout_dir=\"outputs/api_t2i\",\ncfg=T2IConfig(backbone=\"longcat\", strategy=\"filmstrip\", vlm_backend=\"openai\"),\n)\nrun_ti2i_single("
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Hongyang-Du/code_as_pixels/HEAD/assets/teaser.gif",
+    "alt": "",
+    "local": "assets/projects/Hongyang-Du-code_as_pixels-40dcd6f5-1.gif",
+    "limit": 2097152
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "Krittof-gemini-web-bridge-cli-ba64494d": {
+  "ok": true,
+  "full_name": "Krittof/gemini-web-bridge-cli",
+  "overview": "text Clone the open-source repo https://github.com/Krittof/gemini-web-bridge-cli.git into a local folder of my choice, inspect the installer script (Install.ps1 on Windows, or install.sh on macOS) and requirements.txt first, then run .\\Install.ps1 -CreateDesktopShortcut (Windows) or ./install.sh --create-desktop-shortcut (macOS) to set up the local venv and Desktop shortcut, and verify pytest passes. When done, just print the 3-step guide for what I should do after launching the Gemini-Web-CLI D",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Krittof/gemini-web-bridge-cli/HEAD/docs/images/companion-panel.svg",
+    "alt": "",
+    "local": "assets/projects/Krittof-gemini-web-bridge-cli-ba64494d-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Krittof/gemini-web-bridge-cli/HEAD/docs/images/cli-main.svg",
+    "alt": "Gemini Web Bridge CLI Main Interface",
+    "local": "assets/projects/Krittof-gemini-web-bridge-cli-ba64494d-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "fakerybakery-lucid-dc1820c8": {
+  "ok": true,
+  "full_name": "fakerybakery/lucid",
+  "overview": "Lucid is an abliteration and behavioral realignment toolkit for open-weights LLMs.",
+  "usage": [
+   "lucid gui",
+   "lucid run Qwen/Qwen3-8B -o ./Qwen3-8B-Lucid\nlucid run Qwen/Qwen3-8B -o ./Qwen3-8B-Lucid --load-in-4bit --budget fast\nlucid run ./model-Q8_0.gguf -o ./model-abliterated-Q8_0.gguf\nlucid run ./MyModel-FP8 --gguf ./MyModel-Q6_K.gguf -o ./MyModel-FP8-abliterated\nlucid hf-job Qwen/Qwen3-8B your-username/Qwen3-8B-Lucid --flavor l4x1 --private --follow",
+   "import lucid\nlucid.realign(\"Qwen/Qwen3-8B\", output=\"./Qwen3-8B-Lucid\")\nlucid.run_hf_job(\"Qwen/Qwen3-8B\", \"your-username/Qwen3-8B-Lucid\", flavor=\"l4x1\")"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/fakerybakery/lucid/main/assets/banner.png",
+    "alt": "",
+    "local": "assets/projects/fakerybakery-lucid-dc1820c8-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/fakerybakery/lucid/main/assets/benchmarks.svg",
+    "alt": "",
+    "local": "assets/projects/fakerybakery-lucid-dc1820c8-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "jasontitus-dsv41-loop-eval-7f98bba8": {
+  "ok": true,
+  "full_name": "jasontitus/dsv41-loop-eval",
+  "overview": "Drop-in recurrent depth (35.4M params, 135 MiB FP32 / 71 MB BF16, 0.0064% of 552B, looping 12 middle layers L24–35 with coda L36–39 — weights on Hugging Face at sliderforthewin/Looped-DeepSeek-V4.1-Flash) for deepseek-ai/DeepSeek-V4.1-Flash-1017 across two open-source engines: - Apple Silicon Macs (64 GB+ recommended, or an adventurous 48 GB Mac — macOS 26.2+) — powered by sushi (STQ-1.75bpw & STQ-2.7bpw packs by beamster, streaming routed experts + Engram tables from NVMe SSD; see beamivalice/s",
+  "usage": [
+   "./run_friend_eval 2 --suite smoke4\n./run_friend_eval 2-3\n./run_friend_eval 2 --quant 2.7bpw --suite smoke4",
+   "./run_sparks_vllm_cluster.sh 2-3\n./run_sparks_vllm_cluster.sh --sparks 192.168.100.1,192.168.100.2,192.168.100.3,192.168.100.4 -- 2-3"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
+ },
+ "poliucode-antigravity-codex-mcp-17028b14": {
+  "ok": true,
+  "full_name": "poliucode/antigravity-codex-mcp",
+  "overview": "右侧辅助面板与左侧全局视图职责彻底分离，聊天对话内零卡片干扰、同时精简模型返回载荷节省 Token；两套视图均自动跟随宿主深/浅主题（零首帧白闪），支持一键 EN / 中文 切换。",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/poliucode/antigravity-codex-mcp/HEAD/docs/images/quota-overview.png",
+    "alt": "Official Codex Quota",
+    "local": "assets/projects/poliucode-antigravity-codex-mcp-17028b14-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/poliucode/antigravity-codex-mcp/HEAD/docs/images/dashboard-sidebar.png",
+    "alt": "Codex Monitor Right Sidebar",
+    "local": "assets/projects/poliucode-antigravity-codex-mcp-17028b14-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-04"
+ },
+ "openai-mcpfs-8d6d4152": {
+  "ok": true,
+  "full_name": "openai/mcpfs",
+  "overview": "Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input.",
+  "usage": [
+   "./examples/fuse-single/run.sh",
+   "mkdir -p /tmp/openai-docs\ntarget/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs",
+   "ls /tmp/openai-docs/tools\n/tmp/openai-docs/tools/list_api_endpoints --help\n/tmp/openai-docs/tools/list_api_endpoints\n/tmp/openai-docs/tools/search_openai_docs --pretty --query 'Responses API streaming' --limit=1\nfusermount3 -u -- /tmp/openai-docs"
+  ],
+  "images": [],
+  "ts": "2026-12-04"
  }
 }

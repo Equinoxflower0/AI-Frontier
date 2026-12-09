@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FlashMLA：本地编译 DeepSeek 高效注意力内核 · 项目详情 · AI Frontier</title>
-<meta name="description" content="克隆仓库并编译安装 FlashMLA 的 C++/CUDA 内核，为多头潜在注意力提供高效推理加速">
+<title>FlashMLA：本地编译DeepSeek高效注意力内核 · 项目详情 · AI Frontier</title>
+<meta name="description" content="克隆仓库并编译安装FlashMLA，获得DeepSeek多头部潜在注意力的高效CUDA内核，用于本地推理加速">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,10 +34,10 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 13318 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">C++</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">MIT</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">本地直跑</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">FlashMLA：本地编译 DeepSeek 高效注意力内核</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 13355 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">C++</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">MIT</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">本地直跑</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">FlashMLA：本地编译DeepSeek高效注意力内核</h1>
     <p class="text-sm text-slate-500 mb-4">deepseek-ai/FlashMLA</p>
-    <p class="text-base text-slate-700 leading-relaxed">克隆仓库并编译安装 FlashMLA 的 C++/CUDA 内核，为多头潜在注意力提供高效推理加速</p>
+    <p class="text-base text-slate-700 leading-relaxed">克隆仓库并编译安装FlashMLA，获得DeepSeek多头部潜在注意力的高效CUDA内核，用于本地推理加速</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
@@ -51,14 +51,14 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">克隆仓库并编译安装 FlashMLA 的 C++/CUDA 内核，为多头潜在注意力提供高效推理加速</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">克隆仓库并编译安装FlashMLA，获得DeepSeek多头部潜在注意力的高效CUDA内核，用于本地推理加速</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">FlashMLA is DeepSeek&#x27;s library of optimized attention kernels, powering inference of the DeepSeek-V4.1 model on NVIDIA GPUs and Huawei Ascend NPUs. This repo contains token-level sparse attention kernels for prefill and for decoding with an FP8 / FP4 KV cache, a fused kernel that combines Q-norm, Q-RoPE, attention, O-RoPE (conjugate) and the cast to FP8, and dense attention kernels for prefill and backward. The sparse kernels power DeepSeek Sparse Attention (DSA), as introduced in this paper.</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">🖼 效果展示</h2>
-    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">该项目 README 未提供效果截图，因此这里不放示意图。想直观看效果，可点下方「查看 GitHub 原文」看仓库首页的 Demo 或截图；也可以按下面的命令在本地跑一次，输出即是最真实的效果。</div><div class="mt-4 bg-indigo-50 border-l-2 border-indigo-400 pl-4 pr-3 py-3 rounded-r text-sm text-slate-700"><span class="font-semibold text-indigo-700">跑起来能得到什么：</span>适合有 GPU 环境、想研究 MLA 内核实现的开发者；需先 clone 仓库、拉取子模块并本地编译安装，产出为可调用的加速内核库，不是开箱即用的对话 Demo</div>
+    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">该项目 README 未提供效果截图，因此这里不放示意图。想直观看效果，可点下方「查看 GitHub 原文」看仓库首页的 Demo 或截图；也可以按下面的命令在本地跑一次，输出即是最真实的效果。</div><div class="mt-4 bg-indigo-50 border-l-2 border-indigo-400 pl-4 pr-3 py-3 rounded-r text-sm text-slate-700"><span class="font-semibold text-indigo-700">跑起来能得到什么：</span>适合有CUDA环境、想研究或复用DeepSeek MLA内核的开发者；需先git clone并装好编译依赖，按README命令pip install -v . --no-build-isolation完成安装，产出为可调用的C++/CUDA内核库</div>
   </section>
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
@@ -98,7 +98,7 @@ indices=indices,
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>全程仅 git clone 与 pip 本地编译，不依赖境外账号或 HF 原站；按 README 命令操作即可，无需替换端点</p></div>
+        <p>命令仅涉及git clone与pip install，无境外账号或HF原站依赖，国内网络下按README命令直接执行即可</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -108,7 +108,7 @@ indices=indices,
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-01
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-10
   </footer>
 </main>
 </body>

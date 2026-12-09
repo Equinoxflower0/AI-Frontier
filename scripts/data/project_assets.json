@@ -4295,5 +4295,158 @@
    }
   ],
   "ts": "2026-12-09"
+ },
+ "Justin-sky-experience-engine-skill-e7fed02c": {
+  "ok": true,
+  "full_name": "Justin-sky/experience-engine-skill",
+  "overview": "Works natively across Claude Code, Cursor, OpenAI Codex, Google Antigravity, Gemini CLI, Windsurf, GitHub Copilot, Cline, Roo Code, OpenCode, Trae, Kiro, and 40+ agents:",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Justin-sky/experience-engine-skill/HEAD/assets/banner.jpg",
+    "alt": "",
+    "local": "assets/projects/Justin-sky-experience-engine-skill-e7fed02c-1.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-10"
+ },
+ "34306-LLM_TFT-e6c36eb2": {
+  "ok": true,
+  "full_name": "34306/LLM_TFT",
+  "overview": "A small Vietnamese-language model for making strategy decisions in Teamfight Tactics (TFT), Set 19. It is a LoRA fine-tune of Qwen3-0.6B.",
+  "usage": [
+   "llama-server -m gguf/tft-qwen3-0.6b-q8_0.gguf -c 2048 -ngl 99 --jinja --port 8080",
+   "import json, re, requests\nSYSTEM = (\"Bạn là huấn luyện viên TFT Set 19 cấp Thách Đấu, điều khiển tool tự chơi. \"\n\"Đọc trạng thái và chỉ trả lời đúng một object JSON theo yêu cầu.\")\nstate = open(\"state.txt\", encoding=\"utf-8\").read()\nr = requests.post(\"http://127.0.0.1:8080/v1/chat/completions\", json={\n\"messages\": [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": state}],\n\"temperature\": 0.2, \"max_tokens\": 260,\n}).json()",
+   "from transformers import AutoModelForCausalLM, AutoTokenizer\ntok = AutoTokenizer.from_pretrained(\"hf\")\nmodel = AutoModelForCausalLM.from_pretrained(\"hf\", torch_dtype=\"auto\")\nmsgs = [{\"role\": \"system\", \"content\": SYSTEM}, {\"role\": \"user\", \"content\": state}]\nids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors=\"pt\")\nprint(tok.decode(model.generate(ids, max_new_tokens=260, temperature=0.2, do_sample=True)[0][ids.shape[1]:]))"
+  ],
+  "images": [],
+  "ts": "2026-12-10"
+ },
+ "Misakago-langcore-live2d-studio-82fdf64c": {
+  "ok": true,
+  "full_name": "Misakago/langcore-live2d-studio",
+  "overview": "A zero-SDK, browser-native WebGL2 Live2D Studio featuring LangCore (语核酱) — decomposed from a single character sheet into 47 pixel-aligned RGBA layers with Nano Banana 3, driven by custom 4×4 Cubic Bézier FFD, WebGL2 Hardware Stencil masking, Physics3 coupled pendulums, and 100% local MediaPipe ARKit 52 face tracking.",
+  "usage": [
+   "npm install\nnpm run dev",
+   "npm run build",
+   "npx wrangler deploy"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Misakago/langcore-live2d-studio/HEAD/docs/hero-banner.jpg",
+    "alt": "",
+    "local": "assets/projects/Misakago-langcore-live2d-studio-82fdf64c-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Misakago/langcore-live2d-studio/HEAD/docs/demo-preview.gif",
+    "alt": "",
+    "local": "assets/projects/Misakago-langcore-live2d-studio-82fdf64c-2.gif",
+    "limit": 2097152
+   }
+  ],
+  "ts": "2026-12-10"
+ },
+ "withabdul-eling-9fdb8b02": {
+  "ok": true,
+  "full_name": "withabdul/eling",
+  "overview": "Most AI memory tools either dump raw chat logs into prompts (burning tokens and burying important rules) or call an LLM on every message to summarize facts (slow, expensive, and lossy).",
+  "usage": [
+   "curl -fsSL https://raw.githubusercontent.com/withabdul/eling/main/install.sh | sh",
+   "irm https://raw.githubusercontent.com/withabdul/eling/main/install.ps1 | iex",
+   "curl -fsSL https://raw.githubusercontent.com/withabdul/eling/main/install.sh \\\ncurl -fsSLO https://raw.githubusercontent.com/withabdul/eling/main/install.sh\nsh install.sh --harness antigravity --with-skill --embed ollama\nsh install.sh --uninstall"
+  ],
+  "images": [],
+  "ts": "2026-12-10"
+ },
+ "aporiafox-AI-Xue-4e0b48d5": {
+  "ok": true,
+  "full_name": "aporiafox/AI-Xue",
+  "overview": "《AI学》面向高中生及零基础好奇读者，采用经典高中教材体例，以“故事漫画破冰 × 高中初等数学落地 × 人机协作实战”的方式，把当代人工智能（Transformer、注意力与 KV Cache、混合专家、长上下文、开放权重、多模态音画生成、智能体沙箱、偏好对齐、推理扩展律与人工智能法治伦理）讲清、算透。",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/aporiafox/AI-Xue/HEAD/assets/preview/cover_showcase.jpg",
+    "alt": "",
+    "local": "assets/projects/aporiafox-AI-Xue-4e0b48d5-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/aporiafox/AI-Xue/HEAD/assets/preview/vol1_spreads.jpg",
+    "alt": "",
+    "local": "assets/projects/aporiafox-AI-Xue-4e0b48d5-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-10"
+ },
+ "AIFansX-Antigravity-Chrome-5b2a0bc0": {
+  "ok": true,
+  "full_name": "AIFansX/Antigravity-Chrome",
+  "overview": "一款 <1MB、零外部依赖、免 npm install、不拉起独立重型浏览器进程 的轻量化 Chrome 自动化 MCP 扩展——让 Antigravity（反重力）、Gemini、Codex、Claude Desktop、Cursor 安全直连你电脑上已经登录好的主力 Google Chrome，告别在空白沙盒浏览器里反复输密码、掏手机扫码或切代理。",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/AIFansX/Antigravity-Chrome/HEAD/docs/assets/banner.svg",
+    "alt": "",
+    "local": "assets/projects/AIFansX-Antigravity-Chrome-5b2a0bc0-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/AIFansX/Antigravity-Chrome/HEAD/docs/assets/sidepanel-preview.svg",
+    "alt": "",
+    "local": "assets/projects/AIFansX-Antigravity-Chrome-5b2a0bc0-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-10"
+ },
+ "SergiioB-xe-serve-9ae4ebb7": {
+  "ok": true,
+  "full_name": "SergiioB/xe-serve",
+  "overview": "Full measured tables, multi-context scaling, and honest hardware claim boundaries live in docs/BENCHMARKS.md and docs/HARDWARE-SETUP-GUIDE.md.",
+  "usage": [
+   "xe-serve serve \\\n--model ~/models/Qwen4-35B-A3B-XeBit4.3 \\\n--ngram-table ~/models/Qwen4-35B-A3B-PLE/ngram_int8_row128.bin \\\n--moe-cache-slots auto --kv-quant int8 --max-seq 32768 --port 8000\nxe-serve serve \\\n--model ~/models/Qwen4-35B-A3B-XeBit4.9 \\\n--ngram-table ~/models/Qwen4-35B-A3B-PLE/ngram_int8_row128.bin \\\n--dflash --dflash-k 7 --max-seq 393216 --port 8000",
+   "xe-serve agent pi      --model ~/models/Qwen4-35B-A3B-XeBit4.9\nxe-serve agent droid   --model ~/models/Qwen4-35B-A3B-XeBit4.9\nxe-serve agent claude  --model ~/models/Qwen4-35B-A3B-XeBit4.9\nxe-serve agent codex   --model ~/models/Qwen4-35B-A3B-XeBit4.9\nxe-serve agent opencode\nxe-serve stop"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/SergiioB/xe-serve/HEAD/docs/assets/xe-serve-banner.png",
+    "alt": "",
+    "local": "assets/projects/SergiioB-xe-serve-9ae4ebb7-1.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-10"
+ },
+ "haiquanlu-LoopMax-60bbeaec": {
+  "ok": true,
+  "full_name": "haiquanlu/LoopMax",
+  "overview": "https://github.com/user-attachments/assets/675d35be-ec94-45eb-a4c9-e42acc5a4e13",
+  "usage": [],
+  "images": [],
+  "ts": "2026-12-10"
+ },
+ "Inception3D-LoopViM-5dd0da8c": {
+  "ok": true,
+  "full_name": "Inception3D/LoopViM",
+  "overview": "https://github.com/user-attachments/assets/0b85e9a5-3620-450e-892b-e97882e3b456",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Inception3D/LoopViM/HEAD/docs/media/loopvim-sparkle.webp",
+    "alt": "",
+    "local": "assets/projects/Inception3D-LoopViM-5dd0da8c-1.webp",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Inception3D/LoopViM/HEAD/docs/media/project-page.svg",
+    "alt": "",
+    "local": "assets/projects/Inception3D-LoopViM-5dd0da8c-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-10"
  }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C++20/CUDA 引擎单卡跑 Qwen4-35B-A3B - AI 玩法教程 · AI Frontier</title>
+<title>用 Rust 单二进制给 AI 编程助手加本地长期记忆 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-12-09
+      2026-12-10
     </div>
   </div>
 </nav>
@@ -40,13 +40,13 @@
         🚀 可立即试用
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★☆☆☆ · 2/5
+        ★★★☆☆ · 3/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 10min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">C++20/CUDA 引擎单卡跑 Qwen4-35B-A3B</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用 Rust 单二进制给 AI 编程助手加本地长期记忆</h1>
     
   </div>
 </header>
@@ -65,7 +65,7 @@
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://github.com/satellitedown/qwengine" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://github.com/withabdul/eling" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">C++20/CUDA 引擎单卡跑 Qwen4-35B-A3B 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
+  <p class="text-base text-slate-800 leading-relaxed">用 Rust 单二进制给 AI 编程助手加本地长期记忆 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    用 C++20/CUDA 写的推理引擎，在单张 RTX 5090 上以 NVFP4 量化运行 Qwen4-35B-A3B 模型
+    一条安装命令装好 SQLite 本地记忆引擎，让 Cursor、Codex CLI 等 MCP 客户端跨会话记住项目上下文
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -97,7 +97,7 @@
     
     <li class="bg-white border border-slate-200 rounded-lg p-4">
       <div class="font-semibold text-slate-900">Git + 对应语言运行时 </div>
-      <div class="text-sm text-slate-600 mt-1">C++ 环境，具体版本以 README 为准</div>
+      <div class="text-sm text-slate-600 mt-1">Rust 环境，具体版本以 README 为准</div>
     </li>
     <li class="bg-white border border-slate-200 rounded-lg p-4">
       <div class="font-semibold text-slate-900">网络与依赖源 </div>
@@ -115,7 +115,7 @@
         1
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">准备环境</h3>
-      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/satellitedown/qwengine 阅读 README，准备 C++ 运行环境。本项目目前 128 stars，Apache-2.0，国内可达性判定为「国内平替」。</div>
+      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/withabdul/eling 阅读 README，准备 Rust 运行环境。本项目目前 67 stars，Apache-2.0，国内可达性判定为「国内平替」。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>建议先 git clone 到本地，别直接在网页上照抄命令
@@ -126,7 +126,7 @@
         2
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 1 步</h3>
-      <div class="text-base text-slate-700 leading-loose">curl -fsSL https://raw.githubusercontent.com/satellitedown/qwengine/main/get.sh | bash</div>
+      <div class="text-base text-slate-700 leading-loose">curl -fsSL https://raw.githubusercontent.com/withabdul/eling/main/install.sh | sh</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -137,7 +137,7 @@
         3
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">国内环境适配</h3>
-      <div class="text-base text-slate-700 leading-loose">模型权重走 HuggingFace 镜像下载；若引擎需 LLM API，按 README 配置命令换成国产 OpenAI 兼容端点，以原文为准</div>
+      <div class="text-base text-slate-700 leading-loose">安装脚本走 raw.githubusercontent.com，需自备可访问该域的网络；LLM 端点按 README 原文配置，可换国产 OpenAI 兼容地址</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>换用国产模型端点或镜像后，其余命令不变
@@ -171,7 +171,7 @@
         <span>需要境外账号或付费 API 吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">模型权重走 HuggingFace 镜像下载；若引擎需 LLM API，按 README 配置命令换成国产 OpenAI 兼容端点，以原文为准</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">安装脚本走 raw.githubusercontent.com，需自备可访问该域的网络；LLM 端点按 README 原文配置，可换国产 OpenAI 兼容地址</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
@@ -187,7 +187,7 @@
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    用 C++20/CUDA 写的推理引擎，在单张 RTX 5090 上以 NVFP4 量化运行 Qwen4-35B-A3B 模型
+    一条安装命令装好 SQLite 本地记忆引擎，让 Cursor、Codex CLI 等 MCP 客户端跨会话记住项目上下文
   </blockquote>
 </section>
 

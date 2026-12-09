@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>巴西法律版本库与智能体技能包 - AI 玩法教程 · AI Frontier</title>
+<title>RAG-Anything：一条命令装好的全能RAG框架 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-12-09
+      2026-12-10
     </div>
   </div>
 </nav>
@@ -46,7 +46,7 @@
         ⏱ 约 10min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">巴西法律版本库与智能体技能包</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">RAG-Anything：一条命令装好的全能RAG框架</h1>
     
   </div>
 </header>
@@ -59,23 +59,27 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    GitHub · 本周新建 · B级
+    GitHub · 本周活跃 · B级
   </span>
   
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://github.com/criptogus/juridico-open" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://github.com/HKUDS/RAG-Anything" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
     
+<div class="mb-4">
+  <div class="text-xs text-slate-500 mb-2 font-semibold">🛠 涉及工具</div>
+  <div class="flex items-center gap-1.5 flex-wrap"><span class="inline-flex items-center px-2 py-1 rounded text-xs bg-cyan-50 text-cyan-700 border border-cyan-200">LlamaIndex</span></div>
+</div>
   </div>
 
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">巴西法律版本库与智能体技能包 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
+  <p class="text-base text-slate-800 leading-relaxed">RAG-Anything：一条命令装好的全能RAG框架 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +90,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    提供带可验证来源的巴西法律版本化数据与开放技能，供法律智能体和机器人调用
+    pip 安装即用的多模态 RAG 框架，支持文本与图像检索增强，可接 OpenAI 兼容接口产出问答与检索结果
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -115,7 +119,7 @@
         1
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">准备环境</h3>
-      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/criptogus/juridico-open 阅读 README，准备 Python 运行环境。本项目目前 122 stars，MIT，国内可达性判定为「本地直跑」。</div>
+      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/HKUDS/RAG-Anything 阅读 README，准备 Python 运行环境。本项目目前 25593 stars，MIT，国内可达性判定为「国内平替」。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>建议先 git clone 到本地，别直接在网页上照抄命令
@@ -126,7 +130,7 @@
         2
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 1 步</h3>
-      <div class="text-base text-slate-700 leading-loose">git clone https://github.com/criptogus/juridico-open.git</div>
+      <div class="text-base text-slate-700 leading-loose">pip install raganything</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -137,7 +141,7 @@
         3
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 2 步</h3>
-      <div class="text-base text-slate-700 leading-loose">cd juridico-open</div>
+      <div class="text-base text-slate-700 leading-loose">pip install 'raganything[all]'</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -148,7 +152,7 @@
         4
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 3 步</h3>
-      <div class="text-base text-slate-700 leading-loose">python3 -m venv .venv</div>
+      <div class="text-base text-slate-700 leading-loose">pip install 'raganything[image]'</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -159,7 +163,7 @@
         5
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 4 步</h3>
-      <div class="text-base text-slate-700 leading-loose">. .venv/bin/activate</div>
+      <div class="text-base text-slate-700 leading-loose">pip install 'raganything[text]'</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -170,7 +174,7 @@
         6
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 5 步</h3>
-      <div class="text-base text-slate-700 leading-loose">python -m pip install -e .</div>
+      <div class="text-base text-slate-700 leading-loose">pip install 'raganything[image,text]'</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -181,7 +185,7 @@
         7
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">国内环境适配</h3>
-      <div class="text-base text-slate-700 leading-loose">本地直跑，按 README 命令操作即可；若需联网拉取依赖，确保 pip 源可用，无需替换境外服务</div>
+      <div class="text-base text-slate-700 leading-loose">README 示例用 openai_complete_if_cache 的 api_key 与 base_url 参数，可把 base_url 换成国产 OpenAI 兼容端点地址、api_key 填对应密钥</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>换用国产模型端点或镜像后，其余命令不变
@@ -215,7 +219,7 @@
         <span>需要境外账号或付费 API 吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">本地直跑，按 README 命令操作即可；若需联网拉取依赖，确保 pip 源可用，无需替换境外服务</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">README 示例用 openai_complete_if_cache 的 api_key 与 base_url 参数，可把 base_url 换成国产 OpenAI 兼容端点地址、api_key 填对应密钥</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
@@ -231,7 +235,7 @@
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    提供带可验证来源的巴西法律版本化数据与开放技能，供法律智能体和机器人调用
+    pip 安装即用的多模态 RAG 框架，支持文本与图像检索增强，可接 OpenAI 兼容接口产出问答与检索结果
   </blockquote>
 </section>
 

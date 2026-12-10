@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="all-in-1-swarm multi-model orchestration demo">
+  <defs>
+    <pattern id="hex-grid" width="31.18" height="54" patternUnits="userSpaceOnUse"><path d="M15.59,0 L31.18,9 L31.18,27 L15.59,36 L0,27 L0,9 Z M15.59,36 L15.59,54" fill="none" stroke="#21262d" stroke-width="0.9"/></pattern>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="898" height="358" rx="14"/>
+    </clipPath>
+    <clipPath id="right-clip">
+      <rect x="435" y="35" width="464" height="324"/>
+    </clipPath>
+  </defs>
+
+  <!-- Self-contained dark card -->
+  <rect x="1" y="1" width="898" height="358" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Subtle top header bar -->
+    <rect x="1" y="1" width="898" height="33" fill="#161b22"/>
+    <line x1="1" y1="34" x2="899" y2="34" stroke="#21262d" stroke-width="1"/>
+    <!-- Vertical split divider -->
+    <line x1="434" y1="1" x2="434" y2="359" stroke="#21262d" stroke-width="1"/>
+
+    <!-- LEFT HEADER: macOS traffic lights + title + phase pill -->
+    <circle cx="20" cy="17" r="5" fill="#ff5f56"/>
+    <circle cx="36" cy="17" r="5" fill="#ffbd2e"/>
+    <circle cx="52" cy="17" r="5" fill="#27c93f"/>
+    <text x="196" y="21" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">antigravity — /all-in-1-swarm</text>
+    
+      <g id="left-phase-pill">
+        <!-- PREFLIGHT (0-4s) -->
+        <g opacity="1">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="1;1;0;0;1" keyTimes="0;0.279;0.293;0.986;1"/>
+          <rect x="338" y="7" width="84" height="20" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="0.8"/>
+          <text x="380" y="20" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">PREFLIGHT</text>
+        </g>
+        <!-- DISPATCH x5 (4.0-7.8s) -->
+        <g opacity="0">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="0;0;1;1;0;0" keyTimes="0;0.279;0.293;0.550;0.564;1"/>
+          <rect x="338" y="7" width="84" height="20" rx="10" fill="#2d2208" stroke="#F59E0B" stroke-width="0.8"/>
+          <text x="380" y="20" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">DISPATCH ×5</text>
+        </g>
+        <!-- VERIFY (7.8-10.8s) -->
+        <g opacity="0">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="0;0;1;1;0;0" keyTimes="0;0.550;0.564;0.764;0.779;1"/>
+          <rect x="338" y="7" width="84" height="20" rx="10" fill="#2d1912" stroke="#D97757" stroke-width="0.8"/>
+          <text x="380" y="20" text-anchor="middle" fill="#fdba74" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">VERIFY</text>
+        </g>
+        <!-- DONE (10.8-13.8s) -->
+        <g opacity="0">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="0;0;1;1;0;0" keyTimes="0;0.764;0.779;0.964;0.993;1"/>
+          <rect x="338" y="7" width="84" height="20" rx="10" fill="#0d2d1a" stroke="#34A853" stroke-width="0.8"/>
+          <text x="380" y="20" text-anchor="middle" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">DONE ✓</text>
+        </g>
+      </g>
+    
+
+    <!-- RIGHT HEADER: Swarm Graph label + status pill -->
+    <text x="450" y="21" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.5">SWARM GRAPH · LIVE ORCHESTRATION</text>
+    
+      <g id="right-status-pill">
+        <g opacity="1">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="1;1;0;0;1" keyTimes="0;0.764;0.779;0.986;1"/>
+          <rect x="778" y="7" width="108" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="0.9"/>
+          <circle cx="791" cy="17" r="3" fill="#F59E0B">
+            <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
+          </circle>
+          <text x="837" y="20" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">HIVE ACTIVE</text>
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+            values="0;0;1;1;0;0" keyTimes="0;0.764;0.779;0.964;0.993;1"/>
+          <rect x="778" y="7" width="108" height="20" rx="10" fill="#0d2d1a" stroke="#34A853" stroke-width="0.9"/>
+          <text x="832" y="20" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">ALL MERGED ✓</text>
+        </g>
+      </g>
+    
+
+    <!-- LEFT PANE: Terminal lines + cursor + progress bar -->
+    <text x="16" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#F59E0B" font-weight="700">❯</tspan> <tspan fill="#e6edf3">/all-in-1-swarm ship auth + UI + banner</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0.000;0.014;0.964;0.993;1.000"/></text><text x="16" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#34A853">✓</tspan> <tspan fill="#c9d1d9">codex-bridge (OAuth) · coding-bridge (11+)</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.146;0.157;0.964;0.993;1.000"/></text><text x="16" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#F59E0B">▸ dispatch ×5 parallel workers:</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.275;0.286;0.964;0.993;1.000"/></text><text x="16" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#4285F4">●</tspan> <tspan fill="#e6edf3">@web-researcher</tspan>  <tspan fill="#8b949e">Google Search (native)</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.289;0.300;0.964;0.993;1.000"/></text><text x="16" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#10A37F">●</tspan> <tspan fill="#e6edf3">@codex-worker</tspan>    <tspan fill="#8b949e">GPT-6.2-Sol · backend</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.311;0.321;0.964;0.993;1.000"/></text><text x="16" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#3859FF">●</tspan> <tspan fill="#e6edf3">@glm-worker</tspan>      <tspan fill="#8b949e">GLM-5.4 · frontend UI</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.332;0.343;0.964;0.993;1.000"/></text><text x="16" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#FF5530">●</tspan> <tspan fill="#e6edf3">@minimax-worker</tspan>  <tspan fill="#8b949e">MiniMax-M4 · 1M audit</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.354;0.364;0.964;0.993;1.000"/></text><text x="16" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#8B5CF6">●</tspan> <tspan fill="#e6edf3">@codex-assets</tspan>    <tspan fill="#8b949e">image_gen · banner PNG</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.375;0.386;0.964;0.993;1.000"/></text><text x="16" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0">  <tspan fill="#D97757">●</tspan> <tspan fill="#e6edf3">▸ @verifier</tspan> <tspan fill="#8b949e">(Claude Max) cross-model review</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.546;0.557;0.964;0.993;1.000"/></text><text x="16" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#FBBC05">⚠ patch requested → @codex-worker</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.618;0.629;0.964;0.993;1.000"/></text><text x="16" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#34A853">✓ patch verified · 0 regressions</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.689;0.700;0.964;0.993;1.000"/></text><text x="16" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" xml:space="preserve" opacity="0"><tspan fill="#34A853" font-weight="700">✓ [done] 5 tracks merged · all tests pass</tspan><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.000;0.761;0.771;0.964;0.993;1.000"/></text>
+    <rect x="307" y="48" width="7" height="13" rx="1" fill="#58a6ff" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="1;0;1;0;1;0;0" keyTimes="0;0.036;0.071;0.107;0.143;0.157;1"/></rect>
+    
+      <rect x="14" y="344" width="406" height="3" rx="1.5" fill="#21262d"/>
+      <rect x="14" y="344" width="0" height="3" rx="1.5" fill="#58a6ff">
+        <animate attributeName="width" dur="14s" repeatCount="indefinite"
+          values="0;406;406;0" keyTimes="0;0.964;0.993;1"/>
+        <animate attributeName="fill" dur="14s" repeatCount="indefinite"
+          values="#58a6ff;#58a6ff;#F59E0B;#D97757;#34A853;#34A853"
+          keyTimes="0;0.279;0.293;0.557;0.771;1"/>
+      </rect>
+    
+
+    <!-- RIGHT PANE: Hexagonal hive background -->
+    <rect x="435" y="35" width="464" height="324" fill="url(#hex-grid)" opacity="0.65"/>
+
+    <!-- RIGHT PANE: Beams, Verifier arcs, Commander Bee, Worker Cards, Verifier Node -->
+    <path d="M554,178 C615,178 635,68 688,68" fill="none" stroke="#21262d" stroke-width="1.3"/><path id="beam-0" d="M554,178 C615,178 635,68 688,68" fill="none" stroke="#4285F4" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;0.9;0.9;0.2;0.2;0.95;0;0" keyTimes="0;0.293;0.314;0.550;0.571;0.764;0.786;0.971;1"/><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#4285F4;#4285F4;#34A853;#34A853;#4285F4" keyTimes="0;0.757;0.779;0.971;1"/></path><path id="rev-0" d="M688,68 C635,68 615,178 554,178" fill="none" stroke="none"/><circle r="3.2" fill="#4285F4" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.296;0.300;0.364;0.429;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.300;0.429;1" calcMode="linear"><mpath href="#beam-0"/></animateMotion></circle><circle r="3.4" fill="#34A853" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.768;0.771;0.829;0.871;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.771;0.871;1" calcMode="linear"><mpath href="#rev-0"/></animateMotion></circle><path d="M554,178 C615,178 635,122 688,122" fill="none" stroke="#21262d" stroke-width="1.3"/><path id="beam-1" d="M554,178 C615,178 635,122 688,122" fill="none" stroke="#10A37F" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;0.9;0.9;0.2;0.2;0.95;0;0" keyTimes="0;0.314;0.336;0.550;0.571;0.764;0.786;0.971;1"/><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#10A37F;#10A37F;#34A853;#34A853;#10A37F" keyTimes="0;0.757;0.779;0.971;1"/></path><path id="rev-1" d="M688,122 C635,122 615,178 554,178" fill="none" stroke="none"/><circle r="3.2" fill="#10A37F" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.318;0.321;0.386;0.450;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.321;0.450;1" calcMode="linear"><mpath href="#beam-1"/></animateMotion></circle><circle r="3.4" fill="#34A853" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.776;0.780;0.837;0.880;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.780;0.880;1" calcMode="linear"><mpath href="#rev-1"/></animateMotion></circle><path d="M554,178 C615,178 635,176 688,176" fill="none" stroke="#21262d" stroke-width="1.3"/><path id="beam-2" d="M554,178 C615,178 635,176 688,176" fill="none" stroke="#3859FF" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;0.9;0.9;0.2;0.2;0.95;0;0" keyTimes="0;0.336;0.357;0.550;0.571;0.764;0.786;0.971;1"/><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#3859FF;#3859FF;#34A853;#34A853;#3859FF" keyTimes="0;0.757;0.779;0.971;1"/></path><path id="rev-2" d="M688,176 C635,176 615,178 554,178" fill="none" stroke="none"/><circle r="3.2" fill="#3859FF" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.339;0.343;0.407;0.471;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.343;0.471;1" calcMode="linear"><mpath href="#beam-2"/></animateMotion></circle><circle r="3.4" fill="#34A853" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.785;0.789;0.846;0.889;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.789;0.889;1" calcMode="linear"><mpath href="#rev-2"/></animateMotion></circle><path d="M554,178 C615,178 635,230 688,230" fill="none" stroke="#21262d" stroke-width="1.3"/><path id="beam-3" d="M554,178 C615,178 635,230 688,230" fill="none" stroke="#FF5530" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;0.9;0.9;0.2;0.2;0.95;0;0" keyTimes="0;0.357;0.379;0.550;0.571;0.764;0.786;0.971;1"/><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#FF5530;#FF5530;#34A853;#34A853;#FF5530" keyTimes="0;0.757;0.779;0.971;1"/></path><path id="rev-3" d="M688,230 C635,230 615,178 554,178" fill="none" stroke="none"/><circle r="3.2" fill="#FF5530" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.361;0.364;0.429;0.493;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.364;0.493;1" calcMode="linear"><mpath href="#beam-3"/></animateMotion></circle><circle r="3.4" fill="#34A853" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.794;0.797;0.854;0.897;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.797;0.897;1" calcMode="linear"><mpath href="#rev-3"/></animateMotion></circle><path d="M554,178 C615,178 635,284 688,284" fill="none" stroke="#21262d" stroke-width="1.3"/><path id="beam-4" d="M554,178 C615,178 635,284 688,284" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;0.9;0.9;0.2;0.2;0.95;0;0" keyTimes="0;0.379;0.400;0.550;0.571;0.764;0.786;0.971;1"/><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#8B5CF6;#8B5CF6;#34A853;#34A853;#8B5CF6" keyTimes="0;0.757;0.779;0.971;1"/></path><path id="rev-4" d="M688,284 C635,284 615,178 554,178" fill="none" stroke="none"/><circle r="3.2" fill="#8B5CF6" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.382;0.386;0.450;0.514;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.386;0.514;1" calcMode="linear"><mpath href="#beam-4"/></animateMotion></circle><circle r="3.4" fill="#34A853" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.802;0.806;0.863;0.906;1"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.806;0.906;1" calcMode="linear"><mpath href="#rev-4"/></animateMotion></circle>
+    
+      <path d="M598,302 C655,270 660,165 688,128" fill="none" stroke="#21262d" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <path id="patch-arc" d="M598,302 C655,270 660,165 688,128" fill="none" stroke="#FBBC05" stroke-width="2"
+        stroke-dasharray="5 3" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;0.95;0.95;0;0"
+          keyTimes="0;0.614;0.629;0.693;0.707;1"/>
+      </path>
+      <circle r="3.4" fill="#FBBC05" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;1;1;0;0" keyTimes="0;0.625;0.632;0.679;0.696;1"/>
+        <animateMotion dur="14s" repeatCount="indefinite"
+          keyPoints="0;0;1;1" keyTimes="0;0.629;0.693;1" calcMode="linear">
+          <mpath href="#patch-arc"/>
+        </animateMotion>
+      </circle>
+
+      <path id="verify-back-arc" d="M688,128 C660,165 655,270 598,302" fill="none" stroke="#34A853" stroke-width="2" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;0.95;0.95;0;0"
+          keyTimes="0;0.693;0.704;0.757;0.775;1"/>
+      </path>
+      <circle r="3.4" fill="#34A853" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;1;1;0;0" keyTimes="0;0.696;0.704;0.750;0.768;1"/>
+        <animateMotion dur="14s" repeatCount="indefinite"
+          keyPoints="0;0;1;1" keyTimes="0;0.700;0.764;1" calcMode="linear">
+          <mpath href="#verify-back-arc"/>
+        </animateMotion>
+      </circle>
+    
+    
+    <g id="commander-bee" transform="translate(528,178)">
+      <!-- Golden dispatch aura (4.0s-7.8s) -->
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;0.55;0.15;0.55;0;0"
+          keyTimes="0;0.279;0.300;0.414;0.543;0.564;1"/>
+        <animate attributeName="r" dur="14s" repeatCount="indefinite"
+          values="30;30;40;33;40;30;30"
+          keyTimes="0;0.279;0.300;0.414;0.543;0.564;1"/>
+      </circle>
+      <!-- Emerald merge aura (10.8s-13.5s) -->
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#34A853" stroke-width="2.2" opacity="0">
+        <animate attributeName="opacity" dur="14s" repeatCount="indefinite"
+          values="0;0;0.75;0.35;0.75;0;0"
+          keyTimes="0;0.764;0.786;0.871;0.957;0.993;1"/>
+        <animate attributeName="r" dur="14s" repeatCount="indefinite"
+          values="30;30;42;34;42;30;30"
+          keyTimes="0;0.764;0.786;0.871;0.957;0.993;1"/>
+      </circle>
+
+      <!-- Gentle hover bob -->
+      <g>
+        <animateTransform attributeName="transform" type="translate"
+          values="0,0; 0,-3; 0,0; 0,2; 0,0" dur="3.5s" repeatCount="indefinite"/>
+
+        <!-- Fluttering translucent wings -->
+        <ellipse cx="-10" cy="-19" rx="12" ry="7" fill="#e2e8f0" fill-opacity="0.72"
+          stroke="#94a3b8" stroke-width="0.9">
+          <animateTransform attributeName="transform" type="rotate"
+            values="-14 -6 -13; 18 -6 -13; -14 -6 -13" dur="0.28s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="4" cy="-20" rx="12" ry="7" fill="#e2e8f0" fill-opacity="0.72"
+          stroke="#94a3b8" stroke-width="0.9">
+          <animateTransform attributeName="transform" type="rotate"
+            values="14 2 -13; -18 2 -13; 14 2 -13" dur="0.28s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- Antennae -->
+        <path d="M8,-15 Q13,-24 18,-23" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="18" cy="-23" r="2.2" fill="#F59E0B" stroke="#1F2937" stroke-width="0.9"/>
+        <path d="M2,-16 Q4,-25 9,-26" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="9" cy="-26" r="2.2" fill="#F59E0B" stroke="#1F2937" stroke-width="0.9"/>
+
+        <!-- Stinger -->
+        <polygon points="-21,0 -27,2 -21,4" fill="#1F2937"/>
+
+        <!-- Round Q-style golden-amber body -->
+        <ellipse cx="0" cy="0" rx="22" ry="18" fill="#F59E0B" stroke="#1F2937" stroke-width="1.6"/>
+        <!-- Charcoal stripes -->
+        <path d="M-11,-15.5 A22,18 0 0,0 -11,15.5" fill="none" stroke="#1F2937" stroke-width="4.2"/>
+        <path d="M-2,-17.8 L-2,17.8" stroke="#1F2937" stroke-width="4.2"/>
+
+        <!-- Cute expressive eyes & rosy cheek -->
+        <circle cx="10.5" cy="-3.5" r="2.7" fill="#111827"/>
+        <circle cx="11.4" cy="-4.5" r="1.0" fill="#ffffff"/>
+        <ellipse cx="9" cy="3.5" rx="3.2" ry="1.8" fill="#FB7185" fill-opacity="0.65"/>
+        <path d="M13,2.5 Q15.5,5 17.5,2.5" fill="none" stroke="#111827" stroke-width="1.3" stroke-linecap="round"/>
+
+        <!-- Mini crisp flag reading 'agy' -->
+        <line x1="18" y1="6" x2="26" y2="-18" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="25" y="-22" width="27" height="13" rx="3" fill="#1d4ed8" stroke="#93c5fd" stroke-width="0.9"/>
+        <text x="38.5" y="-12.5" text-anchor="middle" fill="#ffffff"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="8.5" font-weight="700">agy</text>
+      </g>
+
+      <!-- Commander badge -->
+      <rect x="-46" y="25" width="92" height="17" rx="8.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+      <text x="0" y="36.5" text-anchor="middle" fill="#f0b429"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="9" font-weight="600">Commander · agy</text>
+    </g>
+    <g><rect x="688" y="48" width="196" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#30363d;#30363d;#4285F4;#4285F4;#30363d;#30363d;#34A853;#34A853;#30363d" keyTimes="0;0.293;0.311;0.550;0.571;0.764;0.786;0.964;1"/></rect><g transform="translate(708.0,68.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#4285F4" stroke="#0d1117" stroke-width="1"/><path d="M-5,-7.3 L-5,7.3" stroke="#EA4335" stroke-width="2.4"/><path d="M-1,-8.4 L-1,8.4" stroke="#FBBC05" stroke-width="2.4"/><path d="M3,-8.1 L3,8.1" stroke="#34A853" stroke-width="2.4"/><circle cx="6.2" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.6" cy="-2.0" r="0.5" fill="#ffffff"/></g><text x="726" y="65" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@web-researcher</text><text x="726" y="79" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Google Search</text></g><g><rect x="688" y="102" width="196" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#30363d;#30363d;#10A37F;#10A37F;#30363d;#30363d;#34A853;#34A853;#30363d" keyTimes="0;0.314;0.332;0.550;0.571;0.764;0.786;0.964;1"/></rect><g transform="translate(708.0,122.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#10A37F" stroke="#0d1117" stroke-width="1"/><path d="M-3,-8.1 L-3,8.1" stroke="#1F2937" stroke-width="2.1"/><path d="M2,-8.3 L2,8.3" stroke="#1F2937" stroke-width="2.1"/><circle cx="5.8" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.2" cy="-2.0" r="0.5" fill="#ffffff"/></g><text x="726" y="119" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@codex-worker</text><text x="726" y="133" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">GPT-6.2-Sol</text></g><g><rect x="688" y="156" width="196" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#30363d;#30363d;#3859FF;#3859FF;#30363d;#30363d;#34A853;#34A853;#30363d" keyTimes="0;0.336;0.354;0.550;0.571;0.764;0.786;0.964;1"/></rect><g transform="translate(708.0,176.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#3859FF" stroke="#0d1117" stroke-width="1"/><path d="M-3,-8.1 L-3,8.1" stroke="#1F2937" stroke-width="2.1"/><path d="M2,-8.3 L2,8.3" stroke="#1F2937" stroke-width="2.1"/><circle cx="5.8" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.2" cy="-2.0" r="0.5" fill="#ffffff"/></g><text x="726" y="173" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@glm-worker</text><text x="726" y="187" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">GLM-5.4</text></g><g><rect x="688" y="210" width="196" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#30363d;#30363d;#FF5530;#FF5530;#30363d;#30363d;#34A853;#34A853;#30363d" keyTimes="0;0.357;0.375;0.550;0.571;0.764;0.786;0.964;1"/></rect><g transform="translate(708.0,230.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#FF5530" stroke="#0d1117" stroke-width="1"/><path d="M-2,-8 A10,8.5 0 0,1 -2,8.3 L-5,7.4 A10,8.5 0 0,1 -5,-7.4 Z" fill="#EA5EC1"/><path d="M-3,-8.1 L-3,8.1" stroke="#1F2937" stroke-width="2.1"/><path d="M2,-8.3 L2,8.3" stroke="#1F2937" stroke-width="2.1"/><circle cx="5.8" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.2" cy="-2.0" r="0.5" fill="#ffffff"/></g><text x="726" y="227" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@minimax-worker</text><text x="726" y="241" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">MiniMax-M4</text></g><g><rect x="688" y="264" width="196" height="40" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"><animate attributeName="stroke" dur="14s" repeatCount="indefinite" values="#30363d;#30363d;#8B5CF6;#8B5CF6;#30363d;#30363d;#34A853;#34A853;#30363d" keyTimes="0;0.379;0.396;0.550;0.571;0.764;0.786;0.964;1"/></rect><g transform="translate(708.0,284.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#8B5CF6" stroke="#0d1117" stroke-width="1"/><path d="M-2,-8 A10,8.5 0 0,1 -2,8.3 L-5,7.4 A10,8.5 0 0,1 -5,-7.4 Z" fill="#10A37F"/><path d="M-3,-8.1 L-3,8.1" stroke="#1F2937" stroke-width="2.1"/><path d="M2,-8.3 L2,8.3" stroke="#1F2937" stroke-width="2.1"/><circle cx="5.8" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.2" cy="-2.0" r="0.5" fill="#ffffff"/></g><text x="726" y="281" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@codex-assets</text><text x="726" y="295" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">image_gen</text></g>
+    
+      <g id="verifier-node">
+        <rect x="456" y="288" width="144" height="40" rx="10"
+          fill="#161b22" stroke="#30363d" stroke-width="1.2">
+          <animate attributeName="stroke" dur="14s" repeatCount="indefinite"
+            values="#30363d;#30363d;#D97757;#FBBC05;#34A853;#34A853;#30363d"
+            keyTimes="0;0.550;0.564;0.629;0.700;0.964;1"/>
+        </rect>
+        <g transform="translate(476.0,308.0)"><ellipse cx="-4" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="-10 -4 -6;14 -4 -6;-10 -4 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="3" cy="-9" rx="5.5" ry="3.2" fill="#e2e8f0" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.6"><animateTransform attributeName="transform" type="rotate" values="10 3 -6;-14 3 -6;10 3 -6" dur="0.32s" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#D97757" stroke="#0d1117" stroke-width="1"/><path d="M-3,-8.1 L-3,8.1" stroke="#1F2937" stroke-width="2.1"/><path d="M2,-8.3 L2,8.3" stroke="#1F2937" stroke-width="2.1"/><circle cx="5.8" cy="-1.6" r="1.4" fill="#0d1117"/><circle cx="6.2" cy="-2.0" r="0.5" fill="#ffffff"/></g>
+        <text x="494" y="305" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">@verifier</text>
+        <text x="494" y="319" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5">Claude Max</text>
+      </g>
+    
+  </g>
+</svg>

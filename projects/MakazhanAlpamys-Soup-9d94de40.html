@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用一份 YAML 微调大模型，4GB 显卡跑 8B · 项目详情 · AI Frontier</title>
-<meta name="description" content="Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML">
+<title>用一份 YAML 微调大模型，4GB 笔记本显卡跑 8B · 项目详情 · AI Frontier</title>
+<meta name="description" content="Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML，并支持导出 GGUF 部署">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,10 +34,10 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 10995 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用一份 YAML 微调大模型，4GB 显卡跑 8B</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 11164 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用一份 YAML 微调大模型，4GB 笔记本显卡跑 8B</h1>
     <p class="text-sm text-slate-500 mb-4">MakazhanAlpamys/Soup</p>
-    <p class="text-base text-slate-700 leading-relaxed">Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML</p>
+    <p class="text-base text-slate-700 leading-relaxed">Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML，并支持导出 GGUF 部署</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/MakazhanAlpamys/Soup" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
@@ -51,7 +51,7 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Soup 通过层流式训练，让 4GB 显存的笔记本 GPU 也能微调 8B 大模型，配置只需一份 YAML，并支持导出 GGUF 部署</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">Soup turns the pain of LLM fine-tuning into a simple workflow. One config, one command, done.</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
@@ -65,7 +65,7 @@
     Soup Web UI — New Training · 图片来自项目 README，版权归原作者
   </figcaption>
 </figure><figure class="mb-5">
-  <img src="../assets/projects/MakazhanAlpamys-Soup-9d94de40-2.png" alt="用一份 YAML 微调大模型，4GB 显卡跑 8B"
+  <img src="../assets/projects/MakazhanAlpamys-Soup-9d94de40-2.png" alt="用一份 YAML 微调大模型，4GB 笔记本显卡跑 8B"
        loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white">
   <figcaption class="text-xs text-slate-500 mt-2">
     项目 README 中的效果截图 · 图片来自项目 README，版权归原作者
@@ -105,7 +105,7 @@ soup init --template chat</code></pre>
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>模型下载走 HF 镜像即可；导出 GGUF 后可配合 ollama 本地部署，具体配置以 README 原文为准</p></div>
+        <p>如需填写模型 API Key，优先选 DeepSeek / 通义等国产兼容端点；具体变量名和配置命令以 README 为准。</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -115,7 +115,7 @@ soup init --template chat</code></pre>
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-02
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-11
   </footer>
 </main>
 </body>

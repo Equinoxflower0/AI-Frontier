@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用NVIDIA Auto Ontology给数据建语义图谱推理层 - AI 玩法教程 · AI Frontier</title>
+<title>用一张产品图生成60fps 3D空间文字海报 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-12-12
+      2026-12-13
     </div>
   </div>
 </nav>
@@ -40,13 +40,13 @@
         🚀 可立即试用
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★☆☆ · 3/5
+        ★★☆☆☆ · 2/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 10min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用NVIDIA Auto Ontology给数据建语义图谱推理层</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">用一张产品图生成60fps 3D空间文字海报</h1>
     
   </div>
 </header>
@@ -59,13 +59,13 @@
     
 <div class="flex items-center gap-2 mb-4 flex-wrap">
   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700 border border-yellow-200">
-    GitHub · 本周活跃 · B级
+    GitHub · 本周新建 · B级
   </span>
   
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://github.com/NVIDIA/auto-ontology" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://github.com/maobao-ai/banana3-3d-poster" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">用NVIDIA Auto Ontology给数据建语义图谱推理层 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
+  <p class="text-base text-slate-800 leading-relaxed">用一张产品图生成60fps 3D空间文字海报 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    基于Python的语义图谱框架，为LLM和Agent工作流生成确定性查询、提升上下文检索并增强可解释性
+    把单张产品图或人像拆成RGBA图层，自动生成带真实景深和卖点文案的60fps 3D空间排版动态海报
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -115,7 +115,7 @@
         1
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">准备环境</h3>
-      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/NVIDIA/auto-ontology 阅读 README，准备 Python 运行环境。本项目目前 19738 stars，Apache-2.0，国内可达性判定为「国内平替」。</div>
+      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/maobao-ai/banana3-3d-poster 阅读 README，准备 Python 运行环境。本项目目前 168 stars，MIT，国内可达性判定为「本地直跑」。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>建议先 git clone 到本地，别直接在网页上照抄命令
@@ -126,7 +126,7 @@
         2
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 1 步</h3>
-      <div class="text-base text-slate-700 leading-loose">git clone https://github.com/NVIDIA/auto-ontology.git &amp;&amp; cd auto-ontology</div>
+      <div class="text-base text-slate-700 leading-loose">git clone https://github.com/maobao-ai/banana3-3d-poster.git &quot;$env:USERPROFILE\.gemini\config\skills\banana3-3d-poster&quot;</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -137,7 +137,7 @@
         3
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 2 步</h3>
-      <div class="text-base text-slate-700 leading-loose">cp .env.example .env</div>
+      <div class="text-base text-slate-700 leading-loose">pip install -r &quot;$env:USERPROFILE\.gemini\config\skills\banana3-3d-poster\requirements.txt&quot;</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -148,7 +148,7 @@
         4
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">国内环境适配</h3>
-      <div class="text-base text-slate-700 leading-loose">需LLM API：把.env里DEFAULT_MODELS_API_KEY换成国产兼容端点密钥，并按README原文替换各模型角色的nvapi-占位值</div>
+      <div class="text-base text-slate-700 leading-loose">命令为git clone与pip install本地操作，无需境外账号；pip可换国内镜像源加速，具体配置按README原文操作</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>换用国产模型端点或镜像后，其余命令不变
@@ -182,7 +182,7 @@
         <span>需要境外账号或付费 API 吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">需LLM API：把.env里DEFAULT_MODELS_API_KEY换成国产兼容端点密钥，并按README原文替换各模型角色的nvapi-占位值</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">命令为git clone与pip install本地操作，无需境外账号；pip可换国内镜像源加速，具体配置按README原文操作</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
@@ -198,7 +198,7 @@
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    基于Python的语义图谱框架，为LLM和Agent工作流生成确定性查询、提升上下文检索并增强可解释性
+    把单张产品图或人像拆成RGBA图层，自动生成带真实景深和卖点文案的60fps 3D空间排版动态海报
   </blockquote>
 </section>
 

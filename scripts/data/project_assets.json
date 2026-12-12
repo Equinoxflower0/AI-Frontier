@@ -5018,5 +5018,163 @@
    }
   ],
   "ts": "2026-12-12"
+ },
+ "hejingzhouai-geminidock-b87b024e": {
+  "ok": true,
+  "full_name": "hejingzhouai/geminidock",
+  "overview": "把 macOS 本机原生 /Applications/Gemini.app（任务 / Task 模式） 封装成纯后台、零弹窗的命令行工具与标准 MCP 子代理服务——让你的 Antigravity、Codex（CLI 与 ChatGPT 桌面端）、Claude Code、Cursor 或 OpenClaw 可以直接在后台把编码、写测试、文档与仓内调研等独立任务派给 Gemini App 执行，自动回收 result.md 并在同一对话内追问，全程不抢前台、不盖窗口、不动鼠标键盘。",
+  "usage": [],
+  "images": [],
+  "ts": "2026-12-13"
+ },
+ "chanlyccc-AutoMedia-Agent-73adc09b": {
+  "ok": true,
+  "full_name": "chanlyccc/AutoMedia-Agent",
+  "overview": "结论可以回到学生短片拍摄笔记和编导练习笔记核对。Studio 里能展开每一步执行记录，看它搜了什么、打开了哪篇，以及哪里没有读到。",
+  "usage": [
+   "git clone https://github.com/chanlyccc/AutoMedia-Agent.git\ncd AutoMedia-Agent\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -e \".[desktop]\"\ncp -n config.example.json config.json",
+   "python -m automedia.configuration init\npython -m ga_cli studio"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/chanlyccc/AutoMedia-Agent/HEAD/docs/assets/studio-research.webp",
+    "alt": "",
+    "local": "assets/projects/chanlyccc-AutoMedia-Agent-73adc09b-1.webp",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "bskrobek-spoofoogle-04cd6d91": {
+  "ok": true,
+  "full_name": "bskrobek/spoofoogle",
+  "overview": "Polski · First-run wizard · Installation · Configuration · Updates · Troubleshooting",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/bskrobek/spoofoogle/HEAD/docs/assets/ui-collage-en.png",
+    "alt": "Spoofoogle dashboard: overview, speakers and speech settings",
+    "local": "assets/projects/bskrobek-spoofoogle-04cd6d91-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/bskrobek/spoofoogle/HEAD/docs/assets/spoofoogle-logo.png",
+    "alt": "",
+    "local": "assets/projects/bskrobek-spoofoogle-04cd6d91-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "anomalyco-baku-6d4a69b1": {
+  "ok": true,
+  "full_name": "anomalyco/baku",
+  "overview": "No add-on, no arbitrary Python: agents get a confined language, exact rollback and snapshots in a headless Blender that stays warm.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/anomalyco/baku/HEAD/assets/logo/baku-light.svg",
+    "alt": "",
+    "local": "assets/projects/anomalyco-baku-6d4a69b1-1.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "maobao-ai-banana3-3d-poster-2622af4d": {
+  "ok": true,
+  "full_name": "maobao-ai/banana3-3d-poster",
+  "overview": "text 用 banana3-3d-poster 把这张太阳镜图做成中英混排 3D 商业大片（可选指定 3D 强度：低 / 中 / 高，默认中）",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/maobao-ai/banana3-3d-poster/HEAD/assets/showcase_workflow.png",
+    "alt": "AI 分析卖点与双层商业文案自动补全演示",
+    "local": "assets/projects/maobao-ai-banana3-3d-poster-2622af4d-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/maobao-ai/banana3-3d-poster/HEAD/assets/showcase_trio.png",
+    "alt": "4 大商业品类 3D 空间文字动态海报实拍展示",
+    "local": "assets/projects/maobao-ai-banana3-3d-poster-2622af4d-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "mirabase-mirabase-da3c97ff": {
+  "ok": true,
+  "full_name": "mirabase/mirabase",
+  "overview": "Choose where Mirabase runs, then connect your agent or your code.",
+  "usage": [
+   "curl -fsSL https://raw.githubusercontent.com/mirabase/mirabase/main/scripts/install.sh | sh",
+   "cd mirabase\neval \"$(docker compose -f compose.quickstart.yml exec -T engine node dist/starter/main.js env)\"\ndocker compose -f compose.quickstart.yml exec engine node dist/starter/main.js demo",
+   "echo 'MIRABASE_IMAGE=docker.io/mirabase/mirabase-engine:0.11.3' >> .env\ndocker compose -f compose.quickstart.yml up -d --wait",
+   "docker run -d --name mirabase -p 127.0.0.1:4010:4010 -v mirabase-data:/var/lib/mirabase mirabase/mirabase:0.11.3\ndocker logs -f mirabase\neval \"$(docker exec mirabase /opt/mirabase/all-in-one/start.sh env)\""
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/mirabase/mirabase/HEAD/docs/assets/brand/mirabase-banner-dark.webp",
+    "alt": "",
+    "local": "assets/projects/mirabase-mirabase-da3c97ff-1.webp",
+    "limit": 819200
+   },
+   {
+    "url": "https://api.scorecard.dev/projects/github.com/mirabase/mirabase/badge",
+    "alt": "",
+    "local": "assets/projects/mirabase-mirabase-da3c97ff-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "listill-Tunesync-e33a1cc4": {
+  "ok": true,
+  "full_name": "listill/Tunesync",
+  "overview": "Tunesync runs on your own Mac, Linux box, NAS, or Docker host to keep playlists continuously synchronized across major Chinese & global streaming services, Hi-Res platforms, Bilibili & YouTube, and local music libraries. All credentials stay encrypted locally with zero subscriptions or track caps.",
+  "usage": [
+   "docker run -d \\\n--name tunesync \\\n--restart unless-stopped \\\n-p 3000:3000 \\\n-v \"$(pwd)/data:/app/data\" \\\nghcr.io/listill/tunesync:latest",
+   "git clone https://github.com/listill/Tunesync.git && cd Tunesync\ndocker compose pull && docker compose up -d",
+   "pnpm install\npnpm dev\npnpm build && pnpm start\npnpm test"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/listill/Tunesync/HEAD/docs/tunesync-lockup.svg",
+    "alt": "",
+    "local": "assets/projects/listill-Tunesync-e33a1cc4-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/listill/Tunesync/HEAD/docs/screenshots/dashboard-light.png",
+    "alt": "",
+    "local": "assets/projects/listill-Tunesync-e33a1cc4-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
+ },
+ "ATtacK030130-CrossNode-b67e2bd2": {
+  "ok": true,
+  "full_name": "ATtacK030130/CrossNode",
+  "overview": "Multi-Agent Desktop Workbench · Local & SSH Execution Nodes · Multi-Agent Swarm · Collectible Member Cards · Interactive Task Browser · Native Terminal & Auditable Diffs",
+  "usage": [
+   "xattr -dr com.apple.quarantine /Applications/Crossnode.app",
+   "git clone https://github.com/ATtacK030130/CrossNode.git\ncd CrossNode\nnpm ci --ignore-scripts\nnpm run check\nnpm run build:native\nnpm run build:remote\nnpm run build:workbench\nnpm run build:desktop"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/ATtacK030130/CrossNode/HEAD/docs/assets/hero-dark.webp",
+    "alt": "",
+    "local": "assets/projects/ATtacK030130-CrossNode-b67e2bd2-1.webp",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/ATtacK030130/CrossNode/HEAD/docs/assets/v030-queue-en.webp",
+    "alt": "Crossnode showing prompt cache hits, a context breakdown, and a queued test request being ",
+    "local": "assets/projects/ATtacK030130-CrossNode-b67e2bd2-2.webp",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-13"
  }
 }

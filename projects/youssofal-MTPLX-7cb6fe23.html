@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用 MTPLX 在 Mac 上本地跑大模型推理 · 项目详情 · AI Frontier</title>
-<meta name="description" content="在 Apple Silicon Mac 上通过原生 MTP 投机解码加速运行 Inkling 2 Mini、Qwen 3.8 等模型，最高约 128 tok/s">
+<title>用MTPLX在Mac本地跑Qwen4-35B-A3B · 项目详情 · AI Frontier</title>
+<meta name="description" content="通过brew安装MTPLX，在Apple Silicon Mac上以Metal加速本地运行Qwen4-35B-A3B等大模型，支持无损与S-Mode两种推理模式">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,16 +34,16 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 2911 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用 MTPLX 在 Mac 上本地跑大模型推理</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 3023 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用MTPLX在Mac本地跑Qwen4-35B-A3B</h1>
     <p class="text-sm text-slate-500 mb-4">youssofal/MTPLX</p>
-    <p class="text-base text-slate-700 leading-relaxed">在 Apple Silicon Mac 上通过原生 MTP 投机解码加速运行 Inkling 2 Mini、Qwen 3.8 等模型，最高约 128 tok/s</p>
+    <p class="text-base text-slate-700 leading-relaxed">通过brew安装MTPLX，在Apple Silicon Mac上以Metal加速本地运行Qwen4-35B-A3B等大模型，支持无损与S-Mode两种推理模式</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/youssofal/MTPLX" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
         查看 GitHub 原文 ↗
       </a>
-      <a href="../tutorials/github-trending-c344ba4b.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-semibold border border-indigo-200 hover:bg-indigo-100">📖 查看分步教程</a>
+      <a href="../tutorials/github-trending-25876582.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-semibold border border-indigo-200 hover:bg-indigo-100">📖 查看分步教程</a>
       <a href="../playground.html" class="inline-flex items-center px-4 py-2 rounded-lg
          bg-white border border-slate-300 text-slate-700 text-sm hover:border-slate-400">← 返回玩法实验室</a>
     </div>
@@ -51,7 +51,7 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">在 Apple Silicon Mac 上通过原生 MTP 投机解码加速运行 Inkling 2 Mini、Qwen 3.8 等模型，最高约 128 tok/s</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">通过brew安装MTPLX，在Apple Silicon Mac上以Metal加速本地运行Qwen4-35B-A3B等大模型，支持无损与S-Mode两种推理模式</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">MTPLX is a native Mac app and a command line that runs local language models on Apple Silicon with the model&#x27;s own multi-token prediction (MTP) heads. It runs Inkling 2 Mini on MTPLX&#x27;s own Metal kernels, Qwen 3.8 Flash Next, the 125B mixture of experts, Qwen 3.8 27B and Prism ML&#x27;s Ternary Bonsai 2 27B, plus Qwen 3.6, Qwen 3.5 and Gemma 4. The model drafts several tokens ahead of itself, one batched forward pass verifies the draft, and tokens are committed through exact rejection sampling with re</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
@@ -59,13 +59,13 @@
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">🖼 效果展示</h2>
     <figure class="mb-5">
-  <img src="../assets/projects/youssofal-MTPLX-7cb6fe23-1.jpg" alt="用 MTPLX 在 Mac 上本地跑大模型推理"
+  <img src="../assets/projects/youssofal-MTPLX-7cb6fe23-1.jpg" alt="用MTPLX在Mac本地跑Qwen4-35B-A3B"
        loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white">
   <figcaption class="text-xs text-slate-500 mt-2">
     项目 README 中的效果截图 · 图片来自项目 README，版权归原作者
   </figcaption>
 </figure><figure class="mb-5">
-  <img src="../assets/projects/youssofal-MTPLX-7cb6fe23-2.jpg" alt="用 MTPLX 在 Mac 上本地跑大模型推理"
+  <img src="../assets/projects/youssofal-MTPLX-7cb6fe23-2.jpg" alt="用MTPLX在Mac本地跑Qwen4-35B-A3B"
        loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white">
   <figcaption class="text-xs text-slate-500 mt-2">
     项目 README 中的效果截图 · 图片来自项目 README，版权归原作者
@@ -115,7 +115,7 @@ mtplx doctor</code></pre>
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>模型可走国内镜像下载；若接 API，按 README 原文配置 OpenAI 兼容端点，具体变量名以 README 为准</p></div>
+        <p>若需接国产模型API，按README配置命令操作，将端点指向DeepSeek或Qwen的OpenAI兼容地址，以原文为准</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -125,7 +125,7 @@ mtplx doctor</code></pre>
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-05
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-14
   </footer>
 </main>
 </body>

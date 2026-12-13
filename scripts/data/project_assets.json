@@ -5176,5 +5176,191 @@
    }
   ],
   "ts": "2026-12-13"
+ },
+ "JamesZhaoY-jinghong-3ee5b2d9": {
+  "ok": true,
+  "full_name": "JamesZhaoY/jinghong",
+  "overview": "jinghong 适合需要反复核对执行细节的工作，例如网站功能回归、内部流程自动化和研究记录整理。主对话按步骤实时流式展示模型思考过程、阶段说明与行内工具调用，完成后自动收拢在回复上方；右侧检查器按时间列出每次调用的作用、参数、结果与耗时，并支持按多轮次追踪计划进度与 Token 用量。需要人工判断或密钥授权时，你可以查看实时画面或审批卡片，处理后再继续任务。",
+  "usage": [
+   "git clone https://github.com/JamesZhaoY/jinghong.git\ncd jinghong\nif [ ! -f .env ]; then\n(umask 077\ntoken=$(openssl rand -hex 32) &&\nprintf 'WORKBENCH_BIND=127.0.0.1\\nWORKBENCH_INTERNAL_TOKEN=%s\\n' \"$token\" > .env)\nfi\n./start.sh",
+   "docker compose exec workbench python -c '\nfrom getpass import getpass\nimport httpx\nresponse = httpx.post(\"http://127.0.0.1:10000/api/auth/setup\",\njson={\"username\": \"admin\", \"password\": getpass(\"Admin password: \")})\nresponse.raise_for_status()\nprint(\"Administrator account created.\")\n'"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/JamesZhaoY/jinghong/HEAD/assets/banner.jpg",
+    "alt": "",
+    "local": "assets/projects/JamesZhaoY-jinghong-3ee5b2d9-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/JamesZhaoY/jinghong/HEAD/assets/qq-group.jpg",
+    "alt": "",
+    "local": "assets/projects/JamesZhaoY-jinghong-3ee5b2d9-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "Exploit-Garbage-Plumb-3ee36c47": {
+  "ok": true,
+  "full_name": "Exploit-Garbage/Plumb",
+  "overview": "Plumb is an open-source multi-agent security research orchestration system built on top of Codex CLI. It targets authorized closed-source, privately deployed products, deploying the real target service inside an isolated lab environment and driving end-to-end vulnerability research through to verified unauthenticated remote code execution (RCE).",
+  "usage": [
+   "WS=\".plumb-example-product\"\nPRODUCT=\"example-product\"\nmkdir -p \"$WS\"\ncp plumb.example.json \"$WS/plumb.json\"",
+   "./plumb --workspace \"$WS\" --product \"$PRODUCT\" \\\nexecutor check --transport app-server --profile all\n./plumb --workspace \"$WS\" --product \"$PRODUCT\" \\\nexecutor status --transport app-server",
+   "./plumb --workspace \"$WS\" --product \"$PRODUCT\" --transport app-server run task-1",
+   "./plumb --workspace \"$WS\" --product \"$PRODUCT\" --transport app-server status task-1\n./plumb --workspace \"$WS\" --product \"$PRODUCT\" --transport app-server trace task-1"
+  ],
+  "images": [],
+  "ts": "2026-12-14"
+ },
+ "Generated-Computers-GCPU-36ba14b1": {
+  "ok": true,
+  "full_name": "Generated-Computers/GCPU",
+  "overview": "2.4× faster first token 80 ms vs. 193 ms for vLLM, 16 users on one A100 130× faster sandboxes 1,000 isolated tool turns: 0.72 s vs. 94 s with bwrap 0 bytes plaintext in host RAM prompts, files and code are decrypted only on the GPU 0.00 CPU cores after boot at 2,471 tok/s; vLLM needs 1.49",
+  "usage": [
+   "make -j4 && make tokenizer MODEL=~/qwen4-fp8-view\npython3 sandbox/py/frontend/gcpu_serve.py --model ~/qwen4-fp8-view --gpu 0 --port 8811 --agents 8 --gpu-only \\\n--api-keys \"team:sk-team\"\npython3 sandbox/py/gcpu_console.py"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Generated-Computers/GCPU/HEAD/docs/assets/logo-dark.png#gh-dark-mode-only",
+    "alt": "",
+    "local": "assets/projects/Generated-Computers-GCPU-36ba14b1-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Generated-Computers/GCPU/HEAD/docs/assets/spacer.png",
+    "alt": "",
+    "local": "assets/projects/Generated-Computers-GCPU-36ba14b1-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "mikutyan4-P-Accept-0ab427a5": {
+  "ok": true,
+  "full_name": "mikutyan4/P-Accept",
+  "overview": "Asking an LLM to \"rate my paper 1–10\" in isolation fails because different models have wildly different harshness scales (2+ point gaps on identical papers), \"this is my draft\" cues trigger sycophancy or over-correction, and raw scores ignore real conference acceptance bars.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/mikutyan4/P-Accept/HEAD/figures/report_pdf_preview.png",
+    "alt": "P-Accept Editorial PDF Review Report Preview",
+    "local": "assets/projects/mikutyan4-P-Accept-0ab427a5-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/mikutyan4/P-Accept/HEAD/figures/workflow_overview.png",
+    "alt": "How P-Accept Works",
+    "local": "assets/projects/mikutyan4-P-Accept-0ab427a5-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "cayden970207-nb3-pixel-character-craft-5b4a2680": {
+  "ok": true,
+  "full_name": "cayden970207/nb3-pixel-character-craft",
+  "overview": "Everything below is 100% clean-room original, bundled right inside this 11 MB repository (procedural CC0 mannequins, zero 3D-to-pixel blur, ready for commercial indie games):",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/cayden970207/nb3-pixel-character-craft/HEAD/samples/topdown4/showcase_topdown4_poster.png",
+    "alt": "Top-Down 4-Direction Showcase",
+    "local": "assets/projects/cayden970207-nb3-pixel-character-craft-5b4a2680-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/cayden970207/nb3-pixel-character-craft/HEAD/starters/showcase_style_starters_4x3.png",
+    "alt": "4 Archetypes x 3 Style Starters",
+    "local": "assets/projects/cayden970207-nb3-pixel-character-craft-5b4a2680-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "MultipleAIModels-multimodels-nodejs-script-659954fb": {
+  "ok": true,
+  "full_name": "MultipleAIModels/multimodels-nodejs-script",
+  "overview": "Runnable Node.js examples for the ablitmodels API, built on the official openai and @anthropic-ai/sdk packages.",
+  "usage": [
+   "npm run chat\nnpm run stream\nnpm run models\nnpm run conversation\nnpm run tools\nnpm run anthropic"
+  ],
+  "images": [],
+  "ts": "2026-12-14"
+ },
+ "deepfates-inky-34ecfcc9": {
+  "ok": true,
+  "full_name": "deepfates/inky",
+  "overview": "Inky is a fast, local branching writing app for base language models—built first for Thinking Machines Lab's Inkling-2-Mini-Base on Apple Silicon (MLX), and compatible with NVIDIA GPUs, Windows, Linux, and any base model via standard /v1/completions servers (llama-server, vLLM, SGLang, LM Studio, or hosted APIs).",
+  "usage": [
+   "git clone https://github.com/deepfates/inky.git\ncd inky\ncd backend\npython3 -m venv .venv\nsource .venv/bin/activate\npip install --upgrade pip\npip install -r requirements.txt\ncd ../frontend",
+   "llama-server -m /path/to/your-base-model.gguf --port 8080 --parallel 4",
+   "INKY_API_BASE=http://127.0.0.1:8080/v1 ./start.sh"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/deepfates/inky/HEAD/docs/screenshots/theme-blueprint.png",
+    "alt": "Inky in Blueprint theme with inline lookahead preview",
+    "local": "assets/projects/deepfates-inky-34ecfcc9-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/deepfates/inky/HEAD/docs/screenshots/hero-braun.png",
+    "alt": "Inky in Braun theme showing the vertical tree map, continuous writing column, docked paral",
+    "local": "assets/projects/deepfates-inky-34ecfcc9-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "liuhongran626-F2AX-35160dae": {
+  "ok": true,
+  "full_name": "liuhongran626/F2AX",
+  "overview": "把 Figma 选区转成可编辑的 Android XML 布局初稿，优先复用你工程里已有的控件和样式。F2AX 是一个可从命令行运行的 Skill。默认在本地匹配，也可接入大模型选择控件、映射属性。",
+  "usage": [
+   "python3 run.py --demo --generate outputs/demo",
+   "python3 run.py --repo examples/reader --input examples/semantic_card.json --ai --generate outputs/ai-card",
+   "python3 install.py"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/liuhongran626/F2AX/HEAD/docs/model-settings-preview.png",
+    "alt": "中文模型设置页，DeepSeek 已选中，凭据输入框为空，下方可测试连接或保存模型",
+    "local": "assets/projects/liuhongran626-F2AX-35160dae-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/liuhongran626/F2AX/HEAD/docs/trail-atlas/comparison.zh-CN.png",
+    "alt": "左侧是 Trail Atlas 的 Figma 原稿，右侧是 F2AX 生成的 XML 在 Android Layoutlib 中的渲染",
+    "local": "assets/projects/liuhongran626-F2AX-35160dae-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
+ },
+ "lucidrains-titans-pytorch-2b8379b6": {
+  "ok": true,
+  "full_name": "lucidrains/titans-pytorch",
+  "overview": "Unofficial implementation of Titans in Pytorch. Will also contain some explorations into architectures beyond their simple 1-4 layer MLP for the neural memory module, if it works well to any degree.",
+  "usage": [
+   "import torch\nfrom titans_pytorch import NeuralMemory\nmem = NeuralMemory(\ndim = 384,\nchunk_size = 64\n).cuda()\nseq = torch.randn(2, 1024, 384).cuda()\nretrieved, mem_state = mem(seq)",
+   "import torch\nfrom titans_pytorch import MemoryAsContextTransformer\ntransformer = MemoryAsContextTransformer(\nnum_tokens = 256,\ndim = 256,\ndepth = 2,\nsegment_len = 128,\nnum_persist_mem_tokens = 4,"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/lucidrains/titans-pytorch/HEAD/fig2.png",
+    "alt": "",
+    "local": "assets/projects/lucidrains-titans-pytorch-2b8379b6-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/lucidrains/titans-pytorch/HEAD/fig1.png",
+    "alt": "",
+    "local": "assets/projects/lucidrains-titans-pytorch-2b8379b6-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-14"
  }
 }

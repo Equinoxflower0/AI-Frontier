@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>secretgator：本地脱敏日志配置再喂给大模型 - AI 玩法教程 · AI Frontier</title>
+<title>RoboSky：机器人实时多模态LLM流式框架 - AI 玩法教程 · AI Frontier</title>
 <link rel="stylesheet" href="../assets/tailwind.css">
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
@@ -27,7 +27,7 @@
       <span class="text-slate-900 font-semibold">教程</span>
     </div>
     <div class="text-xs text-slate-400">
-      2026-12-20
+      2026-12-21
     </div>
   </div>
 </nav>
@@ -40,13 +40,13 @@
         🚀 可立即试用
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
-        ★★★☆☆ · 3/5
+        ★★☆☆☆ · 2/5
       </span>
       <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-semibold backdrop-blur">
         ⏱ 约 10min
       </span>
     </div>
-    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">secretgator：本地脱敏日志配置再喂给大模型</h1>
+    <h1 class="text-3xl md:text-4xl font-black leading-tight mb-3">RoboSky：机器人实时多模态LLM流式框架</h1>
     
   </div>
 </header>
@@ -65,7 +65,7 @@
   <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600">
     技术社区
   </span>
-  <a href="https://github.com/Wyh-4/secretgator" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
+  <a href="https://github.com/phy17/RoboSky" target="_blank" rel="noopener" class="text-xs text-blue-600 hover:underline ml-auto">
     查看原文 →
   </a>
 </div>
@@ -75,7 +75,7 @@
   
 <section class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-l-4 border-indigo-400 rounded-r-2xl p-6 mb-8">
   <div class="text-sm font-bold text-indigo-700 mb-2">📌 这是什么</div>
-  <p class="text-base text-slate-800 leading-relaxed">secretgator：本地脱敏日志配置再喂给大模型 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
+  <p class="text-base text-slate-800 leading-relaxed">RoboSky：机器人实时多模态LLM流式框架 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。</p>
 </section>
 <aside class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
   <div class="text-xs font-bold text-slate-500 mb-3 uppercase tracking-wide">目录</div>
@@ -86,7 +86,7 @@
     <span class="text-3xl">🎯</span> 为什么值得玩
   </h2>
   <p class="text-base text-slate-700 leading-loose bg-amber-50 border border-amber-200 rounded-xl p-5">
-    在日志和配置发给 LLM 前，用离线正则和软隐私规则替换成稳定占位符，支持自带密钥流式分析
+    在冻结的VLA模型上叠加实时流式多模态LLM，提供零失败支持探针与解析接触原语，可本地起服务演示
   </p>
 </section>
 <section id="prerequisites" class="mb-10">
@@ -115,7 +115,7 @@
         1
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">准备环境</h3>
-      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/Wyh-4/secretgator 阅读 README，准备 Python 运行环境。本项目目前 54 stars，MIT，国内可达性判定为「国内平替」。</div>
+      <div class="text-base text-slate-700 leading-loose">打开仓库 https://github.com/phy17/RoboSky 阅读 README，准备 Python 运行环境。本项目目前 53 stars，NOASSERTION，国内可达性判定为「国内平替」。</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>建议先 git clone 到本地，别直接在网页上照抄命令
@@ -126,7 +126,7 @@
         2
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 1 步</h3>
-      <div class="text-base text-slate-700 leading-loose">git clone https://github.com/Wyh-4/secretgator.git</div>
+      <div class="text-base text-slate-700 leading-loose">git clone https://github.com/phy17/RoboSky.git &amp;&amp; cd RoboSky</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -137,7 +137,7 @@
         3
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 2 步</h3>
-      <div class="text-base text-slate-700 leading-loose">cd secretgator</div>
+      <div class="text-base text-slate-700 leading-loose">pip install numpy pillow scipy</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -148,7 +148,7 @@
         4
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 3 步</h3>
-      <div class="text-base text-slate-700 leading-loose">python -m venv backend\.venv</div>
+      <div class="text-base text-slate-700 leading-loose">npm run test:py &amp;&amp; npm test</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -159,7 +159,7 @@
         5
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 4 步</h3>
-      <div class="text-base text-slate-700 leading-loose">backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt</div>
+      <div class="text-base text-slate-700 leading-loose">python3 scripts/run_cell.py --port 8780</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
@@ -169,38 +169,16 @@
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
         6
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 5 步</h3>
-      <div class="text-base text-slate-700 leading-loose">npm install</div>
-      
-        <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
-        </div>
-    </div>
-    <div id="step-7" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
-      <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
-        7
-      </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-2">按 Quick Start 执行 · 第 6 步</h3>
-      <div class="text-base text-slate-700 leading-loose">npm --prefix frontend install</div>
-      
-        <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
-          💡 <span class="font-semibold">小贴士：</span>逐行执行；报依赖错误先看 requirements / pyproject
-        </div>
-    </div>
-    <div id="step-8" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
-      <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
-        8
-      </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">国内环境适配</h3>
-      <div class="text-base text-slate-700 leading-loose">分析端点支持 OpenAI 兼容 API，按 README 配置原文把端点指向国产兼容服务即可；脱敏本身离线运行</div>
+      <div class="text-base text-slate-700 leading-loose">按README的echo &quot;OPENAI_API_KEY=...&quot; &gt; .env写入密钥，模型提供方选DashScope(Qwen)或本地OpenAI兼容服务，具体地址以README原文为准</div>
       
         <div class="mt-3 bg-amber-50 border-l-2 border-amber-400 rounded-r px-3 py-2 text-sm text-amber-800">
           💡 <span class="font-semibold">小贴士：</span>换用国产模型端点或镜像后，其余命令不变
         </div>
     </div>
-    <div id="step-9" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
+    <div id="step-7" class="relative pl-12 pb-8 border-l-2 border-indigo-200 last:border-l-0">
       <div class="absolute -left-5 top-0 w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-white font-bold flex items-center justify-center shadow-lg">
-        9
+        7
       </div>
       <h3 class="text-lg font-bold text-slate-900 mb-2">验证跑通</h3>
       <div class="text-base text-slate-700 leading-loose">命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。</div>
@@ -226,7 +204,7 @@
         <span>需要境外账号或付费 API 吗？</span>
         <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
       </summary>
-      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">分析端点支持 OpenAI 兼容 API，按 README 配置原文把端点指向国产兼容服务即可；脱敏本身离线运行</div>
+      <div class="px-4 pb-4 text-sm text-slate-700 leading-loose">按README的echo &quot;OPENAI_API_KEY=...&quot; &gt; .env写入密钥，模型提供方选DashScope(Qwen)或本地OpenAI兼容服务，具体地址以README原文为准</div>
     </details>
     <details class="bg-white border border-slate-200 rounded-lg group">
       <summary class="cursor-pointer p-4 font-semibold text-slate-900 flex items-center justify-between">
@@ -242,7 +220,7 @@
     <span class="text-3xl">💡</span> 一句话总结
   </h2>
   <blockquote class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-lg font-semibold rounded-2xl p-6 shadow-lg">
-    在日志和配置发给 LLM 前，用离线正则和软隐私规则替换成稳定占位符，支持自带密钥流式分析
+    在冻结的VLA模型上叠加实时流式多模态LLM，提供零失败支持探针与解析接触原语，可本地起服务演示
   </blockquote>
 </section>
 

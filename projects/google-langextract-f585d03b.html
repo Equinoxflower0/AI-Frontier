@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>用LLM从长文本抽取结构化信息并溯源 · 项目详情 · AI Frontier</title>
-<meta name="description" content="基于LLM从非结构化文本抽取结构化信息，标注原文出处并生成交互式可视化结果">
+<title>用 LLM 从非结构化文本抽取结构化信息 · 项目详情 · AI Frontier</title>
+<meta name="description" content="把长文本交给 LLM，抽取成带原文出处定位的结构化数据，并生成可交互的可视化结果">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,16 +34,16 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 39716 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用LLM从长文本抽取结构化信息并溯源</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 39776 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Python</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用 LLM 从非结构化文本抽取结构化信息</h1>
     <p class="text-sm text-slate-500 mb-4">google/langextract</p>
-    <p class="text-base text-slate-700 leading-relaxed">基于LLM从非结构化文本抽取结构化信息，标注原文出处并生成交互式可视化结果</p>
+    <p class="text-base text-slate-700 leading-relaxed">把长文本交给 LLM，抽取成带原文出处定位的结构化数据，并生成可交互的可视化结果</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/google/langextract" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
         查看 GitHub 原文 ↗
       </a>
-      
+      <a href="../tutorials/github-trending-beb3315d.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-semibold border border-indigo-200 hover:bg-indigo-100">📖 查看分步教程</a>
       <a href="../playground.html" class="inline-flex items-center px-4 py-2 rounded-lg
          bg-white border border-slate-300 text-slate-700 text-sm hover:border-slate-400">← 返回玩法实验室</a>
     </div>
@@ -51,7 +51,7 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">基于LLM从非结构化文本抽取结构化信息，标注原文出处并生成交互式可视化结果</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">把长文本交给 LLM，抽取成带原文出处定位的结构化数据，并生成可交互的可视化结果</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">LangExtract is a Python library that uses LLMs to extract structured information from unstructured text documents based on user-defined instructions. It processes materials such as clinical notes or reports, identifying and organizing key details while ensuring the extracted data corresponds to the source text.</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
@@ -59,7 +59,7 @@
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">🖼 效果展示</h2>
     <figure class="mb-5">
-  <img src="../assets/projects/google-langextract-f585d03b-1.gif" alt="用LLM从长文本抽取结构化信息并溯源"
+  <img src="../assets/projects/google-langextract-f585d03b-1.gif" alt="用 LLM 从非结构化文本抽取结构化信息"
        loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white">
   <figcaption class="text-xs text-slate-500 mt-2">
     项目 README 中的效果截图 · 图片来自项目 README，版权归原作者
@@ -131,7 +131,7 @@ f.write(html_content)</code></pre>
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>按README的API Key Setup配置LANGEXTRACT_API_KEY，云端模型可换国产兼容端点，或按证据用ollama跑本地模型</p></div>
+        <p>云端模型需 API Key，可改用 Ollama 本地模型或国产兼容端点；具体配置按 README 的 API Key Setup 原文操作</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -141,7 +141,7 @@ f.write(html_content)</code></pre>
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-17
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-24
   </footer>
 </main>
 </body>

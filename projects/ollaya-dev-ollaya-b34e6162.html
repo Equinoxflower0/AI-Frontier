@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>本地部署决策模型API服务，兼容TypeSafe SDK · 项目详情 · AI Frontier</title>
-<meta name="description" content="用Rust构建的本地API服务器，拉取并运行29个开源决策模型，通过/v1/systemone端点提供兼容TypeSafe SDK的接口">
+<title>用 Ollaya 本地部署决策模型 API 服务 · 项目详情 · AI Frontier</title>
+<meta name="description" content="Rust 编写的 Ollama 式决策模型服务端，可拉取并本地托管 29 个模型家族，提供 /v1/systemone 兼容接口">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,10 +34,10 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 1501 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Rust</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">本地部署决策模型API服务，兼容TypeSafe SDK</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 1542 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Rust</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">用 Ollaya 本地部署决策模型 API 服务</h1>
     <p class="text-sm text-slate-500 mb-4">ollaya-dev/ollaya</p>
-    <p class="text-base text-slate-700 leading-relaxed">用Rust构建的本地API服务器，拉取并运行29个开源决策模型，通过/v1/systemone端点提供兼容TypeSafe SDK的接口</p>
+    <p class="text-base text-slate-700 leading-relaxed">Rust 编写的 Ollama 式决策模型服务端，可拉取并本地托管 29 个模型家族，提供 /v1/systemone 兼容接口</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/ollaya-dev/ollaya" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
@@ -51,7 +51,7 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">用Rust构建的本地API服务器，拉取并运行29个开源决策模型，通过/v1/systemone端点提供兼容TypeSafe SDK的接口</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">Rust 编写的 Ollama 式决策模型服务端，可拉取并本地托管 29 个模型家族，提供 /v1/systemone 兼容接口</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">A decision model reads a state (a message, an email, a ticket, any JSON) plus typed questions (choice, score, noul) and returns calibrated probabilities in a single forward pass, in milliseconds. It never generates text. Ollaya pulls these models by name and serves them from a local daemon behind a self-hosted, Jev-compatible API (TypeSafe&#x27;s /v1/systemone wire format), so the TypeSafe SDK and existing Jev clients work unchanged once they point at Ollaya and name an open model.</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
@@ -59,7 +59,7 @@
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">🖼 效果展示</h2>
     <figure class="mb-5">
-  <img src="../assets/projects/ollaya-dev-ollaya-b34e6162-1.jpg" alt="本地部署决策模型API服务，兼容TypeSafe SDK"
+  <img src="../assets/projects/ollaya-dev-ollaya-b34e6162-1.jpg" alt="用 Ollaya 本地部署决策模型 API 服务"
        loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white">
   <figcaption class="text-xs text-slate-500 mt-2">
     项目 README 中的效果截图 · 图片来自项目 README，版权归原作者
@@ -91,7 +91,7 @@ cargo build --release -p ollaya --features cuda</code></pre>
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>模型拉取若走HuggingFace原站需配镜像；API端点可改TYPESAFE_BASE_URL指向本地或国产兼容服务，具体变量以README原文为准</p></div>
+        <p>按 README 配置命令操作，以原文为准；将 TYPESAFE_BASE_URL 指向本地 http://localhost:11435，TYPESAFE_API_KEY 填任意非空值</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -101,7 +101,7 @@ cargo build --release -p ollaya --features cuda</code></pre>
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-06
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-25
   </footer>
 </main>
 </body>

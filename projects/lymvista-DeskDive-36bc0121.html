@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DeskDive：16MB Rust 桌面屏幕语音助手 · 项目详情 · AI Frontier</title>
-<meta name="description" content="用 Rust 写的轻量桌面助手，捕获屏幕与语音，接 DeepSeek、Gemini Live 或 Ollama 等模型，支持 stdio MCP">
+<title>DeskDive：Rust 写的桌面接管助手，可接 DeepSeek 或 Ollama · 项目详情 · AI Frontier</title>
+<meta name="description" content="用 Rust 实现的轻量桌面接管工具，截图加提示词交给 DeepSeek、Ollama 或任意兼容模型，可本地跑、无遥测">
 <link rel="stylesheet" href="../assets/tailwind.css">
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -34,16 +34,16 @@
   </div>
 
   <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
-    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 829 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Rust</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
-    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">DeskDive：16MB Rust 桌面屏幕语音助手</h1>
+    <div class="flex flex-wrap gap-2 mb-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">⭐ 6200 stars</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Rust</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs">Apache-2.0</span><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs border border-emerald-200">国内平替</span></div>
+    <h1 class="text-2xl sm:text-3xl font-black leading-tight mb-2">DeskDive：Rust 写的桌面接管助手，可接 DeepSeek 或 Ollama</h1>
     <p class="text-sm text-slate-500 mb-4">lymvista/DeskDive</p>
-    <p class="text-base text-slate-700 leading-relaxed">用 Rust 写的轻量桌面助手，捕获屏幕与语音，接 DeepSeek、Gemini Live 或 Ollama 等模型，支持 stdio MCP</p>
+    <p class="text-base text-slate-700 leading-relaxed">用 Rust 实现的轻量桌面接管工具，截图加提示词交给 DeepSeek、Ollama 或任意兼容模型，可本地跑、无遥测</p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener nofollow"
          class="inline-flex items-center px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">
         查看 GitHub 原文 ↗
       </a>
-      <a href="../tutorials/github-trending-8bd338b3.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-semibold border border-indigo-200 hover:bg-indigo-100">📖 查看分步教程</a>
+      <a href="../tutorials/github-trending-92157fd3.html" class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-sm font-semibold border border-indigo-200 hover:bg-indigo-100">📖 查看分步教程</a>
       <a href="../playground.html" class="inline-flex items-center px-4 py-2 rounded-lg
          bg-white border border-slate-300 text-slate-700 text-sm hover:border-slate-400">← 返回玩法实验室</a>
     </div>
@@ -51,7 +51,7 @@
 
   <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 mb-6">
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">📌 这个项目是什么</h2>
-    <p class="text-sm text-slate-700 leading-relaxed mb-4">用 Rust 写的轻量桌面助手，捕获屏幕与语音，接 DeepSeek、Gemini Live 或 Ollama 等模型，支持 stdio MCP</p>
+    <p class="text-sm text-slate-700 leading-relaxed mb-4">用 Rust 实现的轻量桌面接管工具，截图加提示词交给 DeepSeek、Ollama 或任意兼容模型，可本地跑、无遥测</p>
     <p class="text-sm text-slate-600 leading-relaxed border-l-2 border-slate-200 pl-4">Live X11 capture driving Google Chrome + Excalidraw: click-through HUD excluded from capture frames, explicit Confirm action? gate on canvas reset, 10.74 ms Stop ack, and 15.89 ms Cancel ack.</p>
     <p class="text-xs text-slate-400 mt-3">上段为项目 README 原文简介，由本站自动摘录，未做改写。</p>
   </section>
@@ -79,7 +79,8 @@
     
     <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900 mb-4">
   <div class="px-4 py-2 border-b border-slate-700 text-xs text-slate-300 font-semibold">第 1 步 · 安装（卡片上的 Quick Start）</div>
-  <pre class="px-4 py-3 text-xs text-slate-100 overflow-x-auto whitespace-pre-wrap leading-relaxed"><code>curl -fsSL https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.sh | sh</code></pre>
+  <pre class="px-4 py-3 text-xs text-slate-100 overflow-x-auto whitespace-pre-wrap leading-relaxed"><code>curl -fsSL https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.sh | sh
+cargo install --locked --git https://github.com/lymvista/DeskDive</code></pre>
 </div>
 <p class="text-xs text-slate-500 -mt-2 mb-5">这段来自项目 README 的安装/部署命令，执行完只是把工具装上，项目还不会自己运行。</p>
     <h3 class="text-base font-bold mb-3 mt-7 text-slate-800">运行</h3>
@@ -114,7 +115,7 @@ deskdive bench --output runs/local --json</code></pre>
     <h2 class="text-xl font-bold mb-4 flex items-center gap-2">❓ 上手前须知</h2>
     <div class="space-y-4 text-sm text-slate-700">
       <div><p class="font-semibold mb-1">国内网络能直接用吗？</p>
-        <p>把 ~/.config/deskdive/env 里的 GEMINI_API_KEY 换成 DEEPSEEK_API_KEY，或按 deskdive.example.toml 指向 Ollama 本地端点</p></div>
+        <p>按 README 配置命令把模型端点换成 DeepSeek 或本地 Ollama，以原文为准；无需境外账号</p></div>
       <div><p class="font-semibold mb-1">需要额外账号或付费 API 吗？</p>
         <p>以仓库 README 为准；本站不代替项目声明，也不会替你推断配置项。</p></div>
       <div><p class="font-semibold mb-1">为什么没有更详细的步骤？</p>
@@ -124,7 +125,7 @@ deskdive bench --output runs/local --json</code></pre>
   </section>
 
   <footer class="text-center text-xs text-slate-400 pb-8">
-    AI Frontier · 内容摘自项目 README · 生成于 2026-12-17
+    AI Frontier · 内容摘自项目 README · 生成于 2026-12-25
   </footer>
 </main>
 </body>

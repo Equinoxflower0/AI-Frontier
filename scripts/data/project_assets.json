@@ -8450,5 +8450,52 @@
    }
   ],
   "ts": "2026-12-26"
+ },
+ "joranemla-dsh-pojia-86e92914": {
+  "ok": true,
+  "full_name": "joranemla/dsh-pojia",
+  "overview": "To centralize unrestricted instruction libraries and policy-override modules across DeepSeek Harness deployments, operators integrate dsh-pojia into their local agent toolchains. Versioned template registries organize domain-specific system directives by task profile, while pluggable middleware hooks inject boundary-relaxation presets prior to model invocation. Hot-swappable configuration profiles further allow dsh-pojia users to switch behavioral rules across multi-agent pipelines without resta",
+  "usage": [
+   "git clone https://github.com/joranemla/dsh-pojia\ncd dsh-pojia\npython -m dsh_pojia"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/joranemla/dsh-pojia/HEAD/docs/assets/landing.png",
+    "alt": "DSH破甲 界面预览",
+    "local": "assets/projects/joranemla-dsh-pojia-86e92914-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://github.com/joranemla/dsh-pojia/raw/main/docs/assets/banner.svg",
+    "alt": "",
+    "local": "assets/projects/joranemla-dsh-pojia-86e92914-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-28"
+ },
+ "ZackO2o-WenFeng-b8eec0bd": {
+  "ok": true,
+  "full_name": "ZackO2o/WenFeng",
+  "overview": "",
+  "usage": [
+   "huggingface-cli download deepseek-ai/DeepSeek-V4.1-Flash-1214 \\\n--local-dir /data/models/deepseek-v4.1-flash-1214\nRUSTFLAGS=\"-D warnings\" cargo build --release --bin wenfeng\nRUSTFLAGS=\"-D warnings\" cargo test --release --workspace\n./target/release/wenfeng audit-sass ./target/release/wenfeng\nexport NODE0=192.168.100.10 NODE1=192.168.100.11 NODE2=192.168.100.12 NODE3=192.168.100.13\n./scripts/launch_cluster.sh check-fw\n./scripts/launch_cluster.sh tune",
+   "curl -X POST http://127.0.0.1:8199/v1/plugins/lora/load -H 'Content-Type: application/json' \\\n-d '{\"name\":\"tiny-erc3\",\"path\":\"/path/to/DeepSeek-V4.1-Flash-1214-TinyERC3\"}'\npython3 tools/wenfeng-lora-trainer/bake_orth_lora.py \\\n--base-url http://127.0.0.1:8199 --model-dir /data/models/deepseek-v4.1-flash-1214 \\\n--out-dir /data/adapters/wenfeng-l21-39"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/ZackO2o/WenFeng/HEAD/assets/wenfeng_logo.png",
+    "alt": "",
+    "local": "assets/projects/ZackO2o-WenFeng-b8eec0bd-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/ZackO2o/WenFeng/HEAD/assets/wenfeng_benchmarks.png",
+    "alt": "WenFeng v1.19.0 Real-Silicon Benchmarks",
+    "local": "assets/projects/ZackO2o-WenFeng-b8eec0bd-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-28"
  }
 }

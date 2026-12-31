@@ -9404,5 +9404,230 @@
    }
   ],
   "ts": "2026-12-30"
+ },
+ "anomalyco-bleed-849fe0d5": {
+  "ok": true,
+  "full_name": "anomalyco/bleed",
+  "overview": "Open the editor &nbsp;·&nbsp; Website &nbsp;·&nbsp; Agent docs &nbsp;·&nbsp; Report an issue",
+  "usage": [
+   "bleed new poster.bleed --sample showcase\nbleed --file poster.bleed render -o look.png\nbleed --file poster.bleed exec doc.info\nbleed --file poster.bleed unpack --out poster\nbleed pack --dir poster -o poster-copy.bleed\nbleed share poster.bleed\nbleed mcp",
+   "git clone https://github.com/anomalyco/bleed.git\ncd bleed\ndocker build -t bleed .\ndocker run --rm -p 127.0.0.1:48995:48995 bleed",
+   "brew install llvm@22 lld@22 binaryen\nmkdir -p .toolchain/blood-0.0.25\ncurl -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz \\\n./scripts/b pkg fetch\n./scripts/build.sh\n./target/blood-design serve",
+   "alias bleed=\"$PWD/target/blood-design\"\nexport BLEED_DIST=\"$PWD/dist\""
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/anomalyco/bleed/HEAD/web/public/brand/app-icon.svg",
+    "alt": "",
+    "local": "assets/projects/anomalyco-bleed-849fe0d5-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/anomalyco/bleed/HEAD/web/public/img/shot-design.webp",
+    "alt": "",
+    "local": "assets/projects/anomalyco-bleed-849fe0d5-2.webp",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "marcohildebrandmh-ops-booca-all-sports-36d8b0b9": {
+  "ok": true,
+  "full_name": "marcohildebrandmh-ops/booca-all-sports",
+  "overview": "Watch the film (90 seconds, with sound, recorded straight from the app)",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/marcohildebrandmh-ops/booca-all-sports/HEAD/media/film.jpg",
+    "alt": "Watch the film",
+    "local": "assets/projects/marcohildebrandmh-ops-booca-all-sports-36d8b0b9-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/marcohildebrandmh-ops/booca-all-sports/HEAD/media/all-sports.jpg",
+    "alt": "All sports at a glance",
+    "local": "assets/projects/marcohildebrandmh-ops-booca-all-sports-36d8b0b9-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "Albert-Weasker-niubigeo-36b68c1b": {
+  "ok": true,
+  "full_name": "Albert-Weasker/niubigeo",
+  "overview": "Pipe live AI recommendation rates, competitor pressure, and third-party citation gaps straight into your terminal and CI pipeline.",
+  "usage": [
+   "curl -fsSL https://raw.githubusercontent.com/Albert-Weasker/niubigeo/main/install.sh | sh",
+   "irm https://raw.githubusercontent.com/Albert-Weasker/niubigeo/main/install.ps1 | iex",
+   "docker run --rm -p 8787:8787 herche/niubigeo-cli ui --host 0.0.0.0 --port 8787 --no-open"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Albert-Weasker/niubigeo/HEAD/docs/assets/screenshots/workbench-light-diagnose.png",
+    "alt": "NiubiGEO Static Workbench Light Mode",
+    "local": "assets/projects/Albert-Weasker-niubigeo-36b68c1b-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Albert-Weasker/niubigeo/HEAD/docs/assets/screenshots/workbench-light-leads.png",
+    "alt": "NiubiGEO Static Workbench Find Your Customers",
+    "local": "assets/projects/Albert-Weasker-niubigeo-36b68c1b-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "yanstd888-bloodwall-55865e1e": {
+  "ok": true,
+  "full_name": "yanstd888/bloodwall",
+  "overview": "bloodwall is a local, single-binary hook for coding agents. Secrets in tool output are redacted before the model reads them, credential files are denied before a tool opens them, runaway loops and session token spend get a brake, and MCP servers and skills are scanned and hash-pinned before you install them. No account, no telemetry, and this build makes no network calls at all.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/yanstd888/bloodwall/HEAD/assets/demo.gif",
+    "alt": "bloodwall demo",
+    "local": "assets/projects/yanstd888-bloodwall-55865e1e-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/yanstd888/bloodwall/HEAD/assets/banner.png",
+    "alt": "bloodwall",
+    "local": "assets/projects/yanstd888-bloodwall-55865e1e-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "raihankhan-rk-bloodwright-9e677d58": {
+  "ok": true,
+  "full_name": "raihankhan-rk/bloodwright",
+  "overview": "Give your agent this task: approve the release checklist as Ada Lovelace, verify the confirmation, and save a trace. The CLI keeps the same browser session open across commands. This demo needs Node.js 22.4+ and stock Chrome on your PATH as google-chrome, but no Playwright or web server.",
+  "usage": [
+   "demo_dir=$(mktemp -d)\ncd \"$demo_dir\"\nnpm install bloodwright-core@0.6.1\nexport BLOODWRIGHT_BROWSER_PATH=google-chrome\nexport BLOODWRIGHT_DAEMON_DIR=\"$PWD/daemon\"",
+   "npx bloodwright -s demo run-trace start ./agent-run.json\nnpx bloodwright -s demo snapshot --interactive\nnpx bloodwright -s demo snapshot\nnpx bloodwright -s demo fill e3 'Ada Lovelace'\nnpx bloodwright -s demo click e4 --json\nnpx bloodwright -s demo snapshot --diff\nnpx bloodwright -s demo text '[role=status]'\nnpx bloodwright -s demo run-trace stop"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/raihankhan-rk/bloodwright/HEAD/docs/assets/agent-workflow-demo.gif",
+    "alt": "Agent workflow demo on stock Chrome",
+    "local": "assets/projects/raihankhan-rk-bloodwright-9e677d58-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://raw.githubusercontent.com/raihankhan-rk/bloodwright/HEAD/docs/assets/banner.png",
+    "alt": "Bloodwright",
+    "local": "assets/projects/raihankhan-rk-bloodwright-9e677d58-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "AtomicBot-ai-Atomic-Chat-ec782cd5": {
+  "ok": true,
+  "full_name": "AtomicBot-ai/Atomic-Chat",
+  "overview": "Local AI app and inference engine for agents. Run open-weight LLMs locally — private, on your machine.",
+  "usage": [
+   "git clone https://github.com/AtomicBot-ai/Atomic-Chat\ncd Atomic-Chat\nmake dev",
+   "yarn install\nyarn build:tauri:plugin:api\nyarn build:core\nyarn build:extensions\nyarn dev",
+   "curl -fsSL https://atomic-chat-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat-app.gpg >/dev/null\necho \"deb [signed-by=/usr/share/keyrings/atomic-chat-app.gpg] https://atomic-chat-packages.fsn1.your-objectstorage.com/deb stable main\" \\\nsudo apt update && sudo apt install atomic-chat"
+  ],
+  "images": [
+   {
+    "url": "https://github.com/AtomicBot-ai/.github/raw/main/assets/0529_final.gif",
+    "alt": "",
+    "local": "assets/projects/AtomicBot-ai-Atomic-Chat-ec782cd5-1.gif",
+    "limit": 2097152
+   },
+   {
+    "url": "https://github.com/AtomicBot-ai/atomic-engine/blob/main/docs/bench-results/2026-12-05-qwen4-35b-7-nvidia/speed-chart.png",
+    "alt": "",
+    "local": "assets/projects/AtomicBot-ai-Atomic-Chat-ec782cd5-2.png",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "sanskarprajapati-free-heygen-avatar-e3c0ec82": {
+  "ok": true,
+  "full_name": "sanskarprajapati/free-heygen-avatar",
+  "overview": "Train a talking-head avatar on your own video, then turn any voiceover into a talking video. It runs on your own computer, with no subscription and no uploads.",
+  "usage": [
+   "git clone https://github.com/sanskarprajapati/free-heygen-avatar.git\ncd free-heygen-avatar\npython3 -m venv .venv\n.venv/bin/pip install -e .\n.venv/bin/talking-head all \"/path/to/your/videos\"\n.venv/bin/talking-head render voice.wav -o output/video.mp4"
+  ],
+  "images": [],
+  "ts": "2026-12-31"
+ },
+ "colombo-77-Trapman-716332b0": {
+  "ok": true,
+  "full_name": "colombo-77/Trapman",
+  "overview": "No dependencies, no outgoing connections, and nothing but Node 20 or newer to run it. Cloudflare is only needed for the public server.",
+  "usage": [
+   "npm start",
+   "npm run sim\nTRAP_COMPACT=1 npm run suspect",
+   "sudo apt-get update && sudo apt-get install -y git\nsudo git clone https://github.com/colombo-77/trapman.git /opt/trapman\nsudo bash /opt/trapman/deploy/setup.sh",
+   "sudo bash /opt/trapman/deploy/reset.sh"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/colombo-77/Trapman/HEAD/docs/banner.svg",
+    "alt": "",
+    "local": "assets/projects/colombo-77-Trapman-716332b0-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/colombo-77/Trapman/HEAD/docs/network-map.svg",
+    "alt": "An agent works its way into the maze: 1,329 hosts, down to level 28",
+    "local": "assets/projects/colombo-77-Trapman-716332b0-2.jpg",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "toyxyz-Anime-Character-AI-Guide-4b4bf8e4": {
+  "ok": true,
+  "full_name": "toyxyz/Anime-Character-AI-Guide",
+  "overview": "A 3D character modelling guide and the Face Lab fitting toolkit for AI agents.",
+  "usage": [],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/toyxyz/Anime-Character-AI-Guide/HEAD/docs/images/reference.png",
+    "alt": "",
+    "local": "assets/projects/toyxyz-Anime-Character-AI-Guide-4b4bf8e4-1.png",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/toyxyz/Anime-Character-AI-Guide/HEAD/docs/images/model.webp",
+    "alt": "",
+    "local": "assets/projects/toyxyz-Anime-Character-AI-Guide-4b4bf8e4-2.webp",
+    "limit": 819200
+   }
+  ],
+  "ts": "2026-12-31"
+ },
+ "Aero-by-AI-demiurge-ecff919c": {
+  "ok": true,
+  "full_name": "Aero-by-AI/demiurge",
+  "overview": "Tell your agent: \"Find out why Qwen4 chose that word. Then try to prove yourself wrong.\"",
+  "usage": [
+   "sh gufo/build_plugin.sh /path/gufo -C profile.cmake\ncd direct_query\ng++ -std=c++20 -O2 -ffp-contract=off -DDQ_FAST_MATVEC -fopenmp -mavx2 -mfma -mf16c \\\n-mavx512f -mavx512bw -mavx512dq -mavx512vl -mavx512vnni tools/dq_crew.cpp -o ../agents/dq_crew -ldl\ncd ../agents && pip install jinja2\nMODEL=/path/MODEL.gguf PLUGIN=/path/libdemiurge_gufo.so PLUGIN_EXTRA=mtp=/path/MTP.gguf,agents=4 python3 server_crew.py",
+   "curl http://127.0.0.1:8214/v1/chat/completions -d '{\"agent\": \"one\", \"temperature\": 0, \"reasoning_effort\": \"none\", \"messages\": [{\"role\": \"user\", \"content\": \"Write a story about a lighthouse.\"}]}'\ncurl http://127.0.0.1:8214/note -d '{\"text\": \"The substitute teacher is Ms. Marlene.\", \"from\": \"judge\"}'",
+   "cd demiurge_kit\nbash build.sh linux\nsh start.sh",
+   "demiurge_kit/engine/linux-amd/demiurge MODEL.gguf 32768"
+  ],
+  "images": [
+   {
+    "url": "https://raw.githubusercontent.com/Aero-by-AI/demiurge/HEAD/docs/banner.svg",
+    "alt": "",
+    "local": "assets/projects/Aero-by-AI-demiurge-ecff919c-1.jpg",
+    "limit": 819200
+   },
+   {
+    "url": "https://raw.githubusercontent.com/Aero-by-AI/demiurge/HEAD/docs/agent-debugs-qwen4.gif",
+    "alt": "",
+    "local": "assets/projects/Aero-by-AI-demiurge-ecff919c-2.gif",
+    "limit": 2097152
+   }
+  ],
+  "ts": "2026-12-31"
  }
 }

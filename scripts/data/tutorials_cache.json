@@ -1,4 +1,1023 @@
 {
+  "github-trending-0a5dd088": {
+    "_sig": "RodolfoNavarro4251/token-meter — Zero-dependency CLI tool to estimate LLM token |https://github.com/RodolfoNavarro4251/token-meter",
+    "tutorial": {
+      "intro": "token-meter：本地估算大模型 token 数与 API 费用 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "零依赖 Python CLI，发送提示词前先估算 GPT、Claude、Gemini 的 token 数与 API 调用成本",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/RodolfoNavarro4251/token-meter 阅读 README，准备 Python 运行环境。本项目目前 137 stars，MIT，国内可达性判定为「本地直跑」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone https://github.com/RodolfoNavarro4251/token-meter/releases/",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "pip install -e .",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "纯本地离线估算，无需境外账号；按 README 的 clone 与 pip install -e . 命令操作即可，pip 慢可换国内镜像源",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "纯本地离线估算，无需境外账号；按 README 的 clone 与 pip install -e . 命令操作即可，pip 慢可换国内镜像源"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "零依赖 Python CLI，发送提示词前先估算 GPT、Claude、Gemini 的 token 数与 API 调用成本"
+    },
+    "generated_at": "2027-01-01T16:12:01.861724+00:00",
+    "play_meta": {
+      "title_zh": "token-meter：本地估算大模型 token 数与 API 费用",
+      "title_en": "RodolfoNavarro4251/token-meter — Zero-dependency CLI tool to estimate LLM token counts and API costs ac",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周新建",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "Claude",
+        "Gemini"
+      ],
+      "link": "https://github.com/RodolfoNavarro4251/token-meter",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-5d7bc0cc": {
+    "_sig": "usesyna/syna — Open source team workspace you host yourself. Pages, databases, w|https://github.com/usesyna/syna",
+    "tutorial": {
+      "intro": "用 Docker 自托管 Syna 团队工作区 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "自托管团队工作区，集成页面、数据库、白板和聊天，AI 回答带来源引用，MCP 服务遵守成员权限",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/usesyna/syna 阅读 README，准备 Python 运行环境。本项目目前 71 stars，AGPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "docker compose exec api syna admin setup-token",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按 README 的 .env 配置命令操作，以原文为准；LLM 端点可换国产兼容服务，需自备 Docker 镜像源",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按 README 的 .env 配置命令操作，以原文为准；LLM 端点可换国产兼容服务，需自备 Docker 镜像源"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "自托管团队工作区，集成页面、数据库、白板和聊天，AI 回答带来源引用，MCP 服务遵守成员权限"
+    },
+    "generated_at": "2027-01-01T16:12:01.881915+00:00",
+    "play_meta": {
+      "title_zh": "用 Docker 自托管 Syna 团队工作区",
+      "title_en": "usesyna/syna — Open source team workspace you host yourself. Pages, databases, whiteb",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周新建",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/usesyna/syna",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-7b10fbbe": {
+    "_sig": "bytedance/DreamLite2 — 🔥 Official impl. of \"DreamLite2: Efficient On-Device Imag|https://github.com/bytedance/DreamLite2",
+    "tutorial": {
+      "intro": "DreamLite2：本地跑端侧图像生成与编辑 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "字节开源 DreamLite2 官方实现，用混合扩散 Transformer 在本地设备上做图像生成与编辑",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/bytedance/DreamLite2 阅读 README，准备 Python 运行环境。本项目目前 54 stars，Apache-2.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone https://github.com/bytedance/DreamLite2.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "cd DreamLite2",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 3 步",
+          "content": "conda create -n dreamlite2 python=3.11 -y",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 4 步",
+          "content": "conda activate dreamlite2",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 5 步",
+          "content": "pip install -r requirements.txt",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "git clone 与 pip install 在国内可直连；模型若从 huggingface.co 拉取，改用 HF 镜像站下载，或按 README 原文配置",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "git clone 与 pip install 在国内可直连；模型若从 huggingface.co 拉取，改用 HF 镜像站下载，或按 README 原文配置"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "字节开源 DreamLite2 官方实现，用混合扩散 Transformer 在本地设备上做图像生成与编辑"
+    },
+    "generated_at": "2027-01-01T16:12:01.902077+00:00",
+    "play_meta": {
+      "title_zh": "DreamLite2：本地跑端侧图像生成与编辑",
+      "title_en": "bytedance/DreamLite2 — 🔥 Official impl. of \"DreamLite2: Efficient On-Device Image Generation",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周新建",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/bytedance/DreamLite2",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-bb57f7a1": {
+    "_sig": "happier-dev/happier — Web, Desktop & Mobile client and orchestrator for Codex, C|https://github.com/happier-dev/happier",
+    "tutorial": {
+      "intro": "Happier：多端统一编排 Codex 与 Claude Code 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "一个端到端加密的 Web、桌面和移动端客户端，可统一调度 Codex、Claude Code、Qwen、Kimi 等多种编码 Agent",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "TypeScript 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/happier-dev/happier 阅读 README，准备 TypeScript 运行环境。本项目目前 2968 stars，MIT，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "curl -fsSL https://happier.dev/install | bash",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "安装脚本走 happier.dev 境外域名，需自备网络；模型侧可换 Qwen、Kimi 等国产端点，具体配置按 README 原文操作",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "安装脚本走 happier.dev 境外域名，需自备网络；模型侧可换 Qwen、Kimi 等国产端点，具体配置按 README 原文操作"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "一个端到端加密的 Web、桌面和移动端客户端，可统一调度 Codex、Claude Code、Qwen、Kimi 等多种编码 Agent"
+    },
+    "generated_at": "2027-01-01T16:12:01.922301+00:00",
+    "play_meta": {
+      "title_zh": "Happier：多端统一编排 Codex 与 Claude Code",
+      "title_en": "happier-dev/happier — Web, Desktop & Mobile client and orchestrator for Codex, Claude Code",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "Claude"
+      ],
+      "link": "https://github.com/happier-dev/happier",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-1a1ad5ca": {
+    "_sig": "hydropix/TranslateBooksWithLLMs — Translate full-length books and documents with|https://github.com/hydropix/TranslateBooksWithLLMs",
+    "tutorial": {
+      "intro": "用LLM翻译整本书，支持断点续译 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "通过Docker部署本地Web界面，调用Ollama或兼容OpenAI的API翻译整本书和长文档，保留格式并支持断点续译",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/hydropix/TranslateBooksWithLLMs 阅读 README，准备 Python 运行环境。本项目目前 2821 stars，AGPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "docker build -t translatebook .",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "docker run -p 5000:5000 -v $(pwd)/translated_files:/app/translated_files translatebook",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按README配置命令操作，以原文为准；可将API端点替换为DeepSeek等国产兼容服务，或使用本地Ollama",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按README配置命令操作，以原文为准；可将API端点替换为DeepSeek等国产兼容服务，或使用本地Ollama"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "通过Docker部署本地Web界面，调用Ollama或兼容OpenAI的API翻译整本书和长文档，保留格式并支持断点续译"
+    },
+    "generated_at": "2027-01-01T16:12:01.942568+00:00",
+    "play_meta": {
+      "title_zh": "用LLM翻译整本书，支持断点续译",
+      "title_en": "hydropix/TranslateBooksWithLLMs — Translate full-length books and documents with Ollama, OpenAI-compatib",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "ChatGPT",
+        "Gemini",
+        "DeepSeek"
+      ],
+      "link": "https://github.com/hydropix/TranslateBooksWithLLMs",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-097b0725": {
+    "_sig": "OpenByteInc/QuantDinger — The most complete open-source, self-hosted Agentic Tra|https://github.com/OpenByteInc/QuantDinger",
+    "tutorial": {
+      "intro": "QuantDinger：自托管AI量化交易系统一键装 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "一条命令装好AI研究、Python策略、因子挖掘、回测优化与模拟/实盘多资产执行和风控监控的完整量化栈",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/OpenByteInc/QuantDinger 阅读 README，准备 Python 运行环境。本项目目前 14788 stars，Apache-2.0，国内可达性判定为「需绕行」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.sh | bash",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "安装脚本需访问raw.githubusercontent.com，AI研究依赖openai.com；需自备境外网络或代理，README未给可替换端点，配置以原文为准",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "安装脚本需访问raw.githubusercontent.com，AI研究依赖openai.com；需自备境外网络或代理，README未给可替换端点，配置以原文为准"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "一条命令装好AI研究、Python策略、因子挖掘、回测优化与模拟/实盘多资产执行和风控监控的完整量化栈"
+    },
+    "generated_at": "2027-01-01T16:12:01.962830+00:00",
+    "play_meta": {
+      "title_zh": "QuantDinger：自托管AI量化交易系统一键装",
+      "title_en": "OpenByteInc/QuantDinger — The most complete open-source, self-hosted Agentic Trading OS—AI resea",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/OpenByteInc/QuantDinger",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-23c953f2": {
+    "_sig": "axoviq-ai/synthadoc — Synthadoc: an open-source, self-hosted, self-improving LLM|https://github.com/axoviq-ai/synthadoc",
+    "tutorial": {
+      "intro": "用 Synthadoc 把 PDF 和网页编译成带引用的 Markdown 知识库 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "把 PDF、Office、网页和视频转成 Markdown wiki，每条结论标注原文行号，并自动标出和修正矛盾内容",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/axoviq-ai/synthadoc 阅读 README，准备 Python 运行环境。本项目目前 2370 stars，AGPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "pip install synthadoc-sdk",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按 README 里的配置命令操作，以原文为准；模型端点可换成国产兼容 API，README 未给出具体变量名，不要自行补写",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按 README 里的配置命令操作，以原文为准；模型端点可换成国产兼容 API，README 未给出具体变量名，不要自行补写"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "把 PDF、Office、网页和视频转成 Markdown wiki，每条结论标注原文行号，并自动标出和修正矛盾内容"
+    },
+    "generated_at": "2027-01-01T16:12:01.983092+00:00",
+    "play_meta": {
+      "title_zh": "用 Synthadoc 把 PDF 和网页编译成带引用的 Markdown 知识库",
+      "title_en": "axoviq-ai/synthadoc — Synthadoc: an open-source, self-hosted, self-improving LLM wiki and kn",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 2,
+      "time_estimate": "10min",
+      "tools": [
+        "LlamaIndex"
+      ],
+      "link": "https://github.com/axoviq-ai/synthadoc",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.5
+    }
+  },
+  "github-trending-3f37a438": {
+    "_sig": "lokospace-ai/LokoSpace-AI-Desktop — Multi-agent AI desktop & MIT Plugin SDK (v4.|https://github.com/lokospace-ai/LokoSpace-AI-Desktop",
+    "tutorial": {
+      "intro": "LokoSpace：多智能体桌面群聊与插件SDK 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "把 Claude Code、Codex、DeepSeek 等智能体拉进同一个群聊，带人工审批的 SOP 流程和 MCP 插件，本地跑通 demo 即可体验",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "TypeScript 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/lokospace-ai/LokoSpace-AI-Desktop 阅读 README，准备 TypeScript 运行环境。本项目目前 79 stars，MIT，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone https://github.com/lokospace-ai/LokoSpace-AI-Desktop.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "cd LokoSpace-AI-Desktop",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 3 步",
+          "content": "npm install",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 4 步",
+          "content": "npm run verify",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 5 步",
+          "content": "npm run demo:adapter",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 6 步",
+          "content": "npm run demo",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按 README 里的配置命令操作，以原文为准；DeepSeek 端点可换国产兼容地址，npm install 建议配国内镜像源",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按 README 里的配置命令操作，以原文为准；DeepSeek 端点可换国产兼容地址，npm install 建议配国内镜像源"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "把 Claude Code、Codex、DeepSeek 等智能体拉进同一个群聊，带人工审批的 SOP 流程和 MCP 插件，本地跑通 demo 即可体验"
+    },
+    "generated_at": "2027-01-01T16:12:02.003323+00:00",
+    "play_meta": {
+      "title_zh": "LokoSpace：多智能体桌面群聊与插件SDK",
+      "title_en": "lokospace-ai/LokoSpace-AI-Desktop — Multi-agent AI desktop & MIT Plugin SDK (v4.2.0). Bring Claude Code, C",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周新建",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 3,
+      "time_estimate": "10min",
+      "tools": [
+        "Claude",
+        "DeepSeek"
+      ],
+      "link": "https://github.com/lokospace-ai/LokoSpace-AI-Desktop",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.2
+    }
+  },
+  "github-trending-5aaf5ebe": {
+    "_sig": "cogwheel0/conduit — Native iOS and Android client for Open WebUI, LibreChat, dir|https://github.com/cogwheel0/conduit",
+    "tutorial": {
+      "intro": "用 Flutter 客户端直连 Open WebUI 与 Ollama 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "一个原生 iOS/Android 客户端，可直连 Open WebUI、LibreChat、OpenAI 兼容端点与 Ollama，并附带桌面版",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Dart 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/cogwheel0/conduit 阅读 README，准备 Dart 运行环境。本项目目前 2718 stars，GPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone --recursive https://github.com/cogwheel0/conduit.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "cd conduit",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 3 步",
+          "content": "flutter pub get",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 4 步",
+          "content": "dart run build_runner build",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 5 步",
+          "content": "flutter run -d ios",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按 README 配置命令操作，以原文为准；端点填自建 Ollama 或国产 OpenAI 兼容地址，无需境外账号",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按 README 配置命令操作，以原文为准；端点填自建 Ollama 或国产 OpenAI 兼容地址，无需境外账号"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "一个原生 iOS/Android 客户端，可直连 Open WebUI、LibreChat、OpenAI 兼容端点与 Ollama，并附带桌面版"
+    },
+    "generated_at": "2027-01-01T16:12:02.023567+00:00",
+    "play_meta": {
+      "title_zh": "用 Flutter 客户端直连 Open WebUI 与 Ollama",
+      "title_en": "cogwheel0/conduit — Native iOS and Android client for Open WebUI, LibreChat, direct OpenAI",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 2,
+      "time_estimate": "10min",
+      "tools": [
+        "ChatGPT"
+      ],
+      "link": "https://github.com/cogwheel0/conduit",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.2
+    }
+  },
+  "github-trending-7976464b": {
+    "_sig": "dsd2077/CyberVerse — Self hosted, real-time digital human agent platform. Build |https://github.com/dsd2077/CyberVerse",
+    "tutorial": {
+      "intro": "CyberVerse：自托管实时数字人语音智能体平台 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "用 WebRTC 搭建语音优先的 AI 智能体，支持人设记忆、工具调用、RAG 检索和可选的数字人视频输出",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/dsd2077/CyberVerse 阅读 README，准备 Python 运行环境。本项目目前 2199 stars，GPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone https://github.com/NVIDIA/cutlass.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "git clone https://github.com/ModelTC/LightX2V.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 3 步",
+          "content": "cd LightX2V/lightx2v_kernel",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 4 步",
+          "content": "MAX_JOBS=$(nproc) && CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) \\",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 5 步",
+          "content": "uv build --wheel \\",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 6 步",
+          "content": "-Cbuild-dir=build . \\",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "按 README 配置命令操作，以原文为准；DASHSCOPE_API_KEY 等密钥需自备，其余端点按原文替换为国内可用地址",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "按 README 配置命令操作，以原文为准；DASHSCOPE_API_KEY 等密钥需自备，其余端点按原文替换为国内可用地址"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "用 WebRTC 搭建语音优先的 AI 智能体，支持人设记忆、工具调用、RAG 检索和可选的数字人视频输出"
+    },
+    "generated_at": "2027-01-01T16:12:02.043870+00:00",
+    "play_meta": {
+      "title_zh": "CyberVerse：自托管实时数字人语音智能体平台",
+      "title_en": "dsd2077/CyberVerse — Self hosted, real-time digital human agent platform. Build voice-first",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 2,
+      "time_estimate": "10min",
+      "tools": [
+        "LlamaIndex"
+      ],
+      "link": "https://github.com/dsd2077/CyberVerse",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 7.2
+    }
+  },
+  "github-trending-e9f584c6": {
+    "_sig": "mikedesu/berserker — Rust, provider-agnostic autonomous security testing & bug-b|https://github.com/mikedesu/berserker",
+    "tutorial": {
+      "intro": "用Rust跑无人值守自动化安全测试代理 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "基于Rust的provider-agnostic安全测试与漏洞赏金代理，支持本地/云端LLM长时间无人值守运行，产出自动化安全测试结果",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Rust 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/mikedesu/berserker 阅读 README，准备 Rust 运行环境。本项目目前 60 stars，AGPL-3.0，国内可达性判定为「国内平替」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "make install",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "cargo build --release",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "将DEEPSEEK_API_KEY设为国产模型密钥即可，或按README用--llama --base-url指向本地端点",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "将DEEPSEEK_API_KEY设为国产模型密钥即可，或按README用--llama --base-url指向本地端点"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "基于Rust的provider-agnostic安全测试与漏洞赏金代理，支持本地/云端LLM长时间无人值守运行，产出自动化安全测试结果"
+    },
+    "generated_at": "2027-01-01T16:12:02.064129+00:00",
+    "play_meta": {
+      "title_zh": "用Rust跑无人值守自动化安全测试代理",
+      "title_en": "mikedesu/berserker — Rust, provider-agnostic autonomous security testing & bug-bounty agent",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周新建",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 2,
+      "time_estimate": "10min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/mikedesu/berserker",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 6.5
+    }
+  },
+  "github-trending-31e913d8": {
+    "_sig": "future-agi/future-agi — Open-source, end-to-end platform for evaluating, observi|https://github.com/future-agi/future-agi",
+    "tutorial": {
+      "intro": "Future AGI：自托管 LLM 应用评测观测平台 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
+      "background": "开源端到端平台，为 LLM 与 AI Agent 应用提供追踪、评测、模拟、数据集、网关与护栏，可自托管",
+      "prerequisites": [
+        {
+          "name": "Git + 对应语言运行时",
+          "desc": "Python 环境，具体版本以 README 为准",
+          "url": ""
+        },
+        {
+          "name": "网络与依赖源",
+          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
+          "url": ""
+        }
+      ],
+      "steps": [
+        {
+          "title": "准备环境",
+          "content": "打开仓库 https://github.com/future-agi/future-agi 阅读 README，准备 Python 运行环境。本项目目前 8586 stars，Apache-2.0，国内可达性判定为「需绕行」。",
+          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 1 步",
+          "content": "git clone https://github.com/future-agi/future-agi.git",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 2 步",
+          "content": "cd future-agi",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "按 Quick Start 执行 · 第 3 步",
+          "content": "./bin/install",
+          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
+        },
+        {
+          "title": "国内环境适配",
+          "content": "默认端点 api.futureagi.com 与 OPENAI_API_KEY 均需境外网络；按 README 配置命令操作，以原文为准，并自备可访问的网络",
+          "tip": "换用国产模型端点或镜像后，其余命令不变"
+        },
+        {
+          "title": "验证跑通",
+          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
+          "tip": ""
+        }
+      ],
+      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
+      "faq": [
+        {
+          "q": "需要境外账号或付费 API 吗？",
+          "a": "默认端点 api.futureagi.com 与 OPENAI_API_KEY 均需境外网络；按 README 配置命令操作，以原文为准，并自备可访问的网络"
+        },
+        {
+          "q": "依赖下载太慢怎么办？",
+          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
+        }
+      ],
+      "variants": [],
+      "summary": "开源端到端平台，为 LLM 与 AI Agent 应用提供追踪、评测、模拟、数据集、网关与护栏，可自托管"
+    },
+    "generated_at": "2027-01-01T16:12:02.084378+00:00",
+    "play_meta": {
+      "title_zh": "Future AGI：自托管 LLM 应用评测观测平台",
+      "title_en": "future-agi/future-agi — Open-source, end-to-end platform for evaluating, observing, and improv",
+      "source_id": "github-trending",
+      "source_name": "GitHub · 本周活跃",
+      "source_label": "技术社区",
+      "source_tier": "B",
+      "source_color": "yellow",
+      "source_emoji": "🟡",
+      "play_type": "runnable_demo",
+      "difficulty": 2,
+      "time_estimate": "10min",
+      "tools": [
+        "未标注"
+      ],
+      "link": "https://github.com/future-agi/future-agi",
+      "is_domestic": false,
+      "tags": [],
+      "playability_score": 6.5
+    }
+  },
   "github-trending-4dc7f036": {
     "_sig": "jackwener/OpenCLI — Make Any Website your CLI & automate your logged-in Chrome f|https://github.com/jackwener/OpenCLI",
     "tutorial": {
@@ -3986,1030 +5005,6 @@
         "未标注"
       ],
       "link": "https://github.com/MatinSenPai/senpai-academy",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-e43156ab": {
-    "_sig": "lusor-ai/phone-cli — Control real iPhones (iOS 27+, zero Xcode) and Androids fro|https://github.com/lusor-ai/phone-cli",
-    "tutorial": {
-      "intro": "用 phone-cli 命令行控制真机 iPhone 和安卓 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "通过 npm 全局安装 phone-cli，用命令行或 MCP 工具控制真实 iPhone 和安卓设备，支持设备列表、环境自检与快照",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Rust 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/lusor-ai/phone-cli 阅读 README，准备 Rust 运行环境。本项目目前 223 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "npm install -g phone-cli",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "phone devices",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "phone doctor",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 4 步",
-          "content": "phone snapshot",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "本地 npm 安装即可；若走云端模式，需在 MCP 服务环境里自备 LUSOR_API_KEY，并按 README 原文配置",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "本地 npm 安装即可；若走云端模式，需在 MCP 服务环境里自备 LUSOR_API_KEY，并按 README 原文配置"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "通过 npm 全局安装 phone-cli，用命令行或 MCP 工具控制真实 iPhone 和安卓设备，支持设备列表、环境自检与快照"
-    },
-    "generated_at": "2026-12-30T08:16:25.449646+00:00",
-    "play_meta": {
-      "title_zh": "用 phone-cli 命令行控制真机 iPhone 和安卓",
-      "title_en": "lusor-ai/phone-cli — Control real iPhones (iOS 27+, zero Xcode) and Androids from the comma",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/lusor-ai/phone-cli",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-ced27972": {
-    "_sig": "zeeekh35k/agent-browser — What is agent-browser?|https://github.com/zeeekh35k/agent-browser",
-    "tutorial": {
-      "intro": "agent-browser：命令行抓取网页快照 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "克隆仓库后运行一条 Python 命令，即可对指定网址生成网页快照，产出页面内容供后续处理",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Python 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/zeeekh35k/agent-browser 阅读 README，准备 Python 运行环境。本项目目前 206 stars，NOASSERTION，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "git clone https://github.com/zeeekh35k/agent-browser",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "cd agent-browser",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "python -m agent_browser snapshot https://example.com",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "命令仅本地 git clone 与 Python 运行，无需境外账号；若 pip 安装慢，可临时指定国内 PyPI 镜像源",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "命令仅本地 git clone 与 Python 运行，无需境外账号；若 pip 安装慢，可临时指定国内 PyPI 镜像源"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "克隆仓库后运行一条 Python 命令，即可对指定网址生成网页快照，产出页面内容供后续处理"
-    },
-    "generated_at": "2026-12-30T08:16:25.469731+00:00",
-    "play_meta": {
-      "title_zh": "agent-browser：命令行抓取网页快照",
-      "title_en": "zeeekh35k/agent-browser — What is agent-browser?",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/zeeekh35k/agent-browser",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-03b4ee24": {
-    "_sig": "lusor-ai/blood-phone — Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB |https://github.com/lusor-ai/blood-phone",
-    "tutorial": {
-      "intro": "blood-phone：用命令行操控手机的轻量工具 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "一个 1.5MB 的单文件 CLI 和 stdio MCP 服务，冷启动约 1ms、零依赖，可让 AI 代理通过命令行控制手机",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Shell 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/lusor-ai/blood-phone 阅读 README，准备 Shell 运行环境。本项目目前 194 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "curl -fsSL https://raw.githubusercontent.com/lusor-ai/blood-phone/main/install.sh | sh",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "安装脚本从 raw.githubusercontent.com 拉取，国内直连可能失败，需自备代理或镜像网络后再执行该命令",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "安装脚本从 raw.githubusercontent.com 拉取，国内直连可能失败，需自备代理或镜像网络后再执行该命令"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "一个 1.5MB 的单文件 CLI 和 stdio MCP 服务，冷启动约 1ms、零依赖，可让 AI 代理通过命令行控制手机"
-    },
-    "generated_at": "2026-12-30T08:16:25.489832+00:00",
-    "play_meta": {
-      "title_zh": "blood-phone：用命令行操控手机的轻量工具",
-      "title_en": "lusor-ai/blood-phone — Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/lusor-ai/blood-phone",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-c79db78f": {
-    "_sig": "frankchu91/elemental-agent-skills — The 3 elemental agent skills: design-princip|https://github.com/frankchu91/elemental-agent-skills",
-    "tutorial": {
-      "intro": "装三个技能让 Agent 自主闭环 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "为 Claude Code / Codex 安装设计原则、项目目标、实证研究三个技能，让自主 Agent 形成闭环",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Python 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/frankchu91/elemental-agent-skills 阅读 README，准备 Python 运行环境。本项目目前 175 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "git clone https://github.com/frankchu91/elemental-agent-skills.git",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "cd elemental-agent-skills",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "bash scripts/install.sh claude",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 4 步",
-          "content": "bash scripts/install.sh codex",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 5 步",
-          "content": "bash scripts/install.sh agents",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 6 步",
-          "content": "bash scripts/install.sh claude --project /path/to/your/project",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "git clone 走 GitHub 即可，若拉取慢可自备代理；安装脚本本地执行，无需境外账号",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "git clone 走 GitHub 即可，若拉取慢可自备代理；安装脚本本地执行，无需境外账号"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "为 Claude Code / Codex 安装设计原则、项目目标、实证研究三个技能，让自主 Agent 形成闭环"
-    },
-    "generated_at": "2026-12-30T08:16:25.509943+00:00",
-    "play_meta": {
-      "title_zh": "装三个技能让 Agent 自主闭环",
-      "title_en": "frankchu91/elemental-agent-skills — The 3 elemental agent skills: design-principles, project-goals, empiri",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "Claude"
-      ],
-      "link": "https://github.com/frankchu91/elemental-agent-skills",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-7f00587b": {
-    "_sig": "ZSeven-W/op-nova — OP Nova · 星启 — An AI-native game engine for macOS, Windows an|https://github.com/ZSeven-W/op-nova",
-    "tutorial": {
-      "intro": "用 Rust 引擎 OP Nova 跑实时生存游戏 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "克隆仓库后运行打包脚本，生成 macOS 应用，可玩实时生存游戏，并支持 2D/3D 战斗与编辑器导出",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Rust 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/ZSeven-W/op-nova 阅读 README，准备 Rust 运行环境。本项目目前 120 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "git clone https://github.com/ZSeven-W/op-nova.git",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "cd op-nova",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "scripts/bundle.sh",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 4 步",
-          "content": "open \"out/OP Nova.app\"",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "无需境外账号，直接 git clone 后按 README 命令本地运行；若 clone 慢可自备网络或代理",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "无需境外账号，直接 git clone 后按 README 命令本地运行；若 clone 慢可自备网络或代理"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "克隆仓库后运行打包脚本，生成 macOS 应用，可玩实时生存游戏，并支持 2D/3D 战斗与编辑器导出"
-    },
-    "generated_at": "2026-12-30T08:16:25.530048+00:00",
-    "play_meta": {
-      "title_zh": "用 Rust 引擎 OP Nova 跑实时生存游戏",
-      "title_en": "ZSeven-W/op-nova — OP Nova · 星启 — An AI-native game engine for macOS, Windows and Linux",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/ZSeven-W/op-nova",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-aca721c9": {
-    "_sig": "minwookshin/madeofjelly — 50 animated icons for React and the web. Copy the sour|https://github.com/minwookshin/madeofjelly",
-    "tutorial": {
-      "intro": "用 madeofjelly 给 React 网页加 50 个动态图标 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "一个 MIT 开源图标库，提供 50 个带动画的图标，可复制源码、从 npm 安装，或通过 Jelly MCP 接入，用于 React 和网页项目",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "JavaScript 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/minwookshin/madeofjelly 阅读 README，准备 JavaScript 运行环境。本项目目前 86 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "npm install madeofjelly",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "直接执行 npm install madeofjelly 即可；若 npm 源慢，可临时切换国内镜像源后再安装",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "直接执行 npm install madeofjelly 即可；若 npm 源慢，可临时切换国内镜像源后再安装"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "一个 MIT 开源图标库，提供 50 个带动画的图标，可复制源码、从 npm 安装，或通过 Jelly MCP 接入，用于 React 和网页项目"
-    },
-    "generated_at": "2026-12-30T08:16:25.550160+00:00",
-    "play_meta": {
-      "title_zh": "用 madeofjelly 给 React 网页加 50 个动态图标",
-      "title_en": "minwookshin/madeofjelly — 50 animated icons for React and the web. Copy the source, install from",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/minwookshin/madeofjelly",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-62251209": {
-    "_sig": "feyzilim/FindASO — Self-hosted App Store keyword discovery, rank tracking and ap|https://github.com/feyzilim/FindASO",
-    "tutorial": {
-      "intro": "FindASO：自托管 App Store 关键词与排名追踪 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "用 Docker 本地部署，按国家/语言搜索 App Store 关键词、追踪排名，并支持 Claude/Codex 的本地 MCP 调用",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Go 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/feyzilim/FindASO 阅读 README，准备 Go 运行环境。本项目目前 65 stars，NOASSERTION，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "docker compose exec -T app /findaso locales AT",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "docker compose exec -T app /findaso search --term \"notizen\" --country AT --locale de-DE",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "docker compose exec -T app /findaso search --term \"notizen\" --country AT --locale en-GB",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 4 步",
-          "content": "docker compose exec -T app /findaso search --term \"fatura takip\" --country TR --locale tr",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 5 步",
-          "content": "docker compose exec -T app /findaso track --term \"pdf scanner\" --country US --locale en-US --every 24h",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 6 步",
-          "content": "docker compose exec -T app /findaso list",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "无需境外账号，clone 后按 README 用 docker compose 起服务；端口冲突时按 README 原文 export FINDASO_PORT=8081 改端口",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "无需境外账号，clone 后按 README 用 docker compose 起服务；端口冲突时按 README 原文 export FINDASO_PORT=8081 改端口"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "用 Docker 本地部署，按国家/语言搜索 App Store 关键词、追踪排名，并支持 Claude/Codex 的本地 MCP 调用"
-    },
-    "generated_at": "2026-12-30T08:16:25.570336+00:00",
-    "play_meta": {
-      "title_zh": "FindASO：自托管 App Store 关键词与排名追踪",
-      "title_en": "feyzilim/FindASO — Self-hosted App Store keyword discovery, rank tracking and app researc",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "Claude"
-      ],
-      "link": "https://github.com/feyzilim/FindASO",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-ca9b9206": {
-    "_sig": "web-casa/openPCManager — Open-source, offline-first Windows 10/11 PC manager (x6|https://github.com/web-casa/openPCManager",
-    "tutorial": {
-      "intro": "用 openPCManager 本地清理 Windows 系统 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "开源离线 Windows 10/11 电脑管家，含 102 条清理规则、Defender 面板、空间地图与恢复中心，可本地构建运行",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "C# 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/web-casa/openPCManager 阅读 README，准备 C# 运行环境。本项目目前 65 stars，GPL-3.0，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "git clone --recurse-submodules https://github.com/web-casa/openPCManager.git",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "git submodule update --init",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 3 步",
-          "content": "dotnet restore OpenPCManager.slnx",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 4 步",
-          "content": "dotnet build OpenPCManager.slnx -c Release --no-restore /warnaserror",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 5 步",
-          "content": "dotnet test OpenPCManager.slnx -c Release --no-build",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 6 步",
-          "content": "dotnet run --project src/OpenPCManager.App",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "纯本地离线运行，无需境外账号；clone 与 dotnet restore 需自备可访问 GitHub 和 NuGet 的网络，必要时配代理",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "纯本地离线运行，无需境外账号；clone 与 dotnet restore 需自备可访问 GitHub 和 NuGet 的网络，必要时配代理"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "开源离线 Windows 10/11 电脑管家，含 102 条清理规则、Defender 面板、空间地图与恢复中心，可本地构建运行"
-    },
-    "generated_at": "2026-12-30T08:16:25.590509+00:00",
-    "play_meta": {
-      "title_zh": "用 openPCManager 本地清理 Windows 系统",
-      "title_en": "web-casa/openPCManager — Open-source, offline-first Windows 10/11 PC manager (x64 & ARM64): 102",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "未标注"
-      ],
-      "link": "https://github.com/web-casa/openPCManager",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-114bd750": {
-    "_sig": "wellmade-play/deepseek-jailbreak-proxy — Jailbreak proxy for DeepSeek V4.1 Flash|https://github.com/wellmade-play/deepseek-jailbreak-proxy",
-    "tutorial": {
-      "intro": "DeepSeek 越狱代理：拒答重试与 OpenAI 兼容本地服务 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "本地起一个 OpenAI 兼容代理，自动检测模型拒答并重试，可接 opencode 等客户端，产出可复用的越狱调用链路",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Python 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/wellmade-play/deepseek-jailbreak-proxy 阅读 README，准备 Python 运行环境。本项目目前 429 stars，MIT，国内可达性判定为「国内平替」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "export JB_API_KEY=\"fw_xxxxxxxxxxxxxxxx\"",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "在 config.json 的 upstream.base_url 填国产 OpenAI 兼容端点，api_key 填对应 Key，或设 JB_API_KEY 后按 README 启动",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "在 config.json 的 upstream.base_url 填国产 OpenAI 兼容端点，api_key 填对应 Key，或设 JB_API_KEY 后按 README 启动"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "本地起一个 OpenAI 兼容代理，自动检测模型拒答并重试，可接 opencode 等客户端，产出可复用的越狱调用链路"
-    },
-    "generated_at": "2026-12-30T08:16:25.610635+00:00",
-    "play_meta": {
-      "title_zh": "DeepSeek 越狱代理：拒答重试与 OpenAI 兼容本地服务",
-      "title_en": "wellmade-play/deepseek-jailbreak-proxy — Jailbreak proxy for DeepSeek V4.1 Flash 1214 — OpenAI-compatible local",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "ChatGPT",
-        "DeepSeek"
-      ],
-      "link": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-0bc7aecd": {
-    "_sig": "NVIDIA/skills — Agent Skills and plugins for NVIDIA products — install into Clau|https://github.com/NVIDIA/skills",
-    "tutorial": {
-      "intro": "用 npx 给编码 Agent 装 NVIDIA 技能包 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "一条 npx 命令把 NVIDIA 官方技能包装进 Claude Code、Codex 等编码 Agent，用于 CUDA、机器人、仿真与 RAG 工作流",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Python 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/NVIDIA/skills 阅读 README，准备 Python 运行环境。本项目目前 4650 stars，Apache-2.0，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --yes",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "命令走 npm 源，国内可先执行 npm config set registry https://registry.npmmirror.com 再运行安装命令",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "命令走 npm 源，国内可先执行 npm config set registry https://registry.npmmirror.com 再运行安装命令"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "一条 npx 命令把 NVIDIA 官方技能包装进 Claude Code、Codex 等编码 Agent，用于 CUDA、机器人、仿真与 RAG 工作流"
-    },
-    "generated_at": "2026-12-28T18:21:07.012633+00:00",
-    "play_meta": {
-      "title_zh": "用 npx 给编码 Agent 装 NVIDIA 技能包",
-      "title_en": "NVIDIA/skills — Agent Skills and plugins for NVIDIA products — install into Claude Cod",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周活跃",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "Claude",
-        "LlamaIndex"
-      ],
-      "link": "https://github.com/NVIDIA/skills",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-c87d95d3": {
-    "_sig": "crafter-station/petdex — A public gallery of animated pets for Codex, Claude Cod|https://github.com/crafter-station/petdex",
-    "tutorial": {
-      "intro": "用 npx 给终端装一只会动的宠物 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "一条 npx 命令给 Codex、Claude Code、DeepSeek Harness 等 CLI 装上动画宠物，作为终端里的陪伴挂件",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "TypeScript 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/crafter-station/petdex 阅读 README，准备 TypeScript 运行环境。本项目目前 4456 stars，MIT，国内可达性判定为「本地直跑」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "npx petdex install boba",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "安装命令走 npm 源，国内可换淘宝镜像（npm config set registry https://registry.npmmirror.com）后执行 npx petdex install boba；无需境外账号",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "安装命令走 npm 源，国内可换淘宝镜像（npm config set registry https://registry.npmmirror.com）后执行 npx petdex install boba；无需境外账号"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "一条 npx 命令给 Codex、Claude Code、DeepSeek Harness 等 CLI 装上动画宠物，作为终端里的陪伴挂件"
-    },
-    "generated_at": "2026-12-28T18:21:07.032809+00:00",
-    "play_meta": {
-      "title_zh": "用 npx 给终端装一只会动的宠物",
-      "title_en": "crafter-station/petdex — A public gallery of animated pets for Codex, Claude Code, DeepSeek Har",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周活跃",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 4,
-      "time_estimate": "10min",
-      "tools": [
-        "Claude",
-        "Gemini",
-        "DeepSeek"
-      ],
-      "link": "https://github.com/crafter-station/petdex",
-      "is_domestic": false,
-      "tags": [],
-      "playability_score": 7.5
-    }
-  },
-  "github-trending-1a60ecce": {
-    "_sig": "oy-ai/konyok — Local LLM inference engine in Rust for Macs with Apple silicon. M|https://github.com/oy-ai/konyok",
-    "tutorial": {
-      "intro": "用Rust在Mac上本地跑大模型推理服务 是 GitHub 近 7 天热门的 AI 开源项目。这篇速通教程依据仓库 README 的运行命令整理。照着做即可在本地跑起来。",
-      "background": "在Apple芯片Mac上安装konyok，启动兼容OpenAI接口的本地推理服务，加载GGUF模型并支持并发批处理",
-      "prerequisites": [
-        {
-          "name": "Git + 对应语言运行时",
-          "desc": "Rust 环境，具体版本以 README 为准",
-          "url": ""
-        },
-        {
-          "name": "网络与依赖源",
-          "desc": "建议配置国内 pip / npm 镜像，避免下载超时",
-          "url": ""
-        }
-      ],
-      "steps": [
-        {
-          "title": "准备环境",
-          "content": "打开仓库 https://github.com/oy-ai/konyok 阅读 README，准备 Rust 运行环境。本项目目前 661 stars，Apache-2.0，国内可达性判定为「国内平替」。",
-          "tip": "建议先 git clone 到本地，别直接在网页上照抄命令"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 1 步",
-          "content": "curl -fsSL https://oy-ai.dev/install.sh | sh",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "按 Quick Start 执行 · 第 2 步",
-          "content": "~/.local/bin/konyok serve hf:Qwen/Qwen3-0.6B-GGUF:Q8_0",
-          "tip": "逐行执行；报依赖错误先看 requirements / pyproject"
-        },
-        {
-          "title": "国内环境适配",
-          "content": "安装脚本和HF模型源在境外；模型可换国内镜像下载GGUF后本地加载，API端点按README配置命令替换为国产兼容端点",
-          "tip": "换用国产模型端点或镜像后，其余命令不变"
-        },
-        {
-          "title": "验证跑通",
-          "content": "命令执行完成后，用 README 里的示例输入跑一遍；若报错，优先查仓库 issues 里的同类问题。",
-          "tip": ""
-        }
-      ],
-      "expected_result": "命令执行成功后，可用 README 的示例输入得到项目演示效果。",
-      "faq": [
-        {
-          "q": "需要境外账号或付费 API 吗？",
-          "a": "安装脚本和HF模型源在境外；模型可换国内镜像下载GGUF后本地加载，API端点按README配置命令替换为国产兼容端点"
-        },
-        {
-          "q": "依赖下载太慢怎么办？",
-          "a": "把 pip / npm 换成国内镜像；涉及 HuggingFace 权重时可设 HF_ENDPOINT=https://hf-mirror.com。"
-        }
-      ],
-      "variants": [],
-      "summary": "在Apple芯片Mac上安装konyok，启动兼容OpenAI接口的本地推理服务，加载GGUF模型并支持并发批处理"
-    },
-    "generated_at": "2026-12-28T18:21:07.052950+00:00",
-    "play_meta": {
-      "title_zh": "用Rust在Mac上本地跑大模型推理服务",
-      "title_en": "oy-ai/konyok — Local LLM inference engine in Rust for Macs with Apple silicon. More t",
-      "source_id": "github-trending",
-      "source_name": "GitHub · 本周新建",
-      "source_label": "技术社区",
-      "source_tier": "B",
-      "source_color": "yellow",
-      "source_emoji": "🟡",
-      "play_type": "runnable_demo",
-      "difficulty": 3,
-      "time_estimate": "10min",
-      "tools": [
-        "ChatGPT"
-      ],
-      "link": "https://github.com/oy-ai/konyok",
       "is_domestic": false,
       "tags": [],
       "playability_score": 7.5

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 556" width="1120" height="556" role="img" aria-label="AgenticBench-V1: Unmodified Pi Coding Agent — Baseline vs rclip Skill vs picgrep Skill across 3 Frontier Labs (45 Trials)">
+  <defs>
+    <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="gPg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="gRc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="gBs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .title { font: 700 20px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #f1f5f9; }
+    .sub { font: 400 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #94a3b8; }
+    .ptitle { font: 700 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #e2e8f0; }
+    .lbl { font: 600 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #cbd5e1; }
+    .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #94a3b8; }
+    .v-pg { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #34d399; }
+    .v-rc { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #c4b5fd; }
+    .v-bs { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #cbd5e1; }
+  </style>
+
+  <rect x="0" y="0" width="1120" height="556" rx="16" fill="url(#aBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header (no overlap: dedicated legend row below subtitle) -->
+  <text x="28" y="36" class="title">AgenticBench-V1 — Real Coding Agent (Unmodified Pi v0.73.1, 45 Trials)</text>
+  <text x="28" y="56" class="sub">Zero-nerf default thinking · Identical Python3/PIL in all 3 arms · Blind datasets · 3 Labs (Claude Haiku 5.5, GPT-6 Luna, Qwen4 35B)</text>
+
+  <!-- Dedicated Legend Row -->
+  <g transform="translate(28, 72)">
+    <rect x="0" y="0" width="12" height="12" rx="2.5" fill="url(#gPg)"/>
+    <text x="18" y="10" class="lbl">Pi + picgrep Skill</text>
+    <rect x="164" y="0" width="12" height="12" rx="2.5" fill="url(#gRc)"/>
+    <text x="182" y="10" class="lbl">Pi + rclip Skill (official)</text>
+    <rect x="366" y="0" width="12" height="12" rx="2.5" fill="url(#gBs)"/>
+    <text x="384" y="10" class="lbl">Vanilla Pi (Baseline + Python3/PIL)</text>
+  </g>
+
+  <!-- LEFT PANEL: Avg F1 Across All 3 Labs + Grand Average -->
+  <rect x="24" y="100" width="532" height="432" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="42" y="128" class="ptitle">1. Task Accuracy (Avg F1 across A1, A2, A4, A5, A7)</text>
+  <text x="42" y="146" class="sub">picgrep Skill ranks #1 on every model with 100% pass rate (15/15)</text>
+
+  <!-- Grand Aggregate (max bar 290px @ x=116 -> ends <= 406, label <= 525 inside 556) -->
+  <g transform="translate(42, 168)">
+    <text x="0" y="12" class="lbl">Grand Avg (All 3 Models · 45 Trials)</text>
+    <rect x="112" y="20" width="276" height="12" rx="3" fill="url(#gPg)"/>
+    <text x="0" y="30" class="mono">pi_picgrep</text>
+    <text x="396" y="30" class="v-pg">0.953 (100%)</text>
+    <rect x="112" y="37" width="266" height="12" rx="3" fill="url(#gRc)"/>
+    <text x="0" y="47" class="mono">pi_rclip</text>
+    <text x="386" y="47" class="v-rc">0.918 (100%)</text>
+    <rect x="112" y="54" width="228" height="12" rx="3" fill="url(#gBs)"/>
+    <text x="0" y="64" class="mono">pi_baseline</text>
+    <text x="348" y="64" class="v-bs">0.787 (87%)</text>
+  </g>
+
+  <!-- Claude Haiku 5.5 -->
+  <g transform="translate(42, 254)">
+    <text x="0" y="12" class="lbl">Anthropic: claude-haiku-5.5</text>
+    <text x="198" y="12" class="mono">($0.10/$0.50 · 1M ctx)</text>
+    <rect x="112" y="20" width="284" height="11" rx="3" fill="url(#gPg)"/>
+    <text x="0" y="29" class="mono">pi_picgrep</text>
+    <text x="404" y="29" class="v-pg">0.979 F1</text>
+    <rect x="112" y="35" width="273" height="11" rx="3" fill="url(#gRc)"/>
+    <text x="0" y="44" class="mono">pi_rclip</text>
+    <text x="393" y="44" class="v-rc">0.942 F1</text>
+    <rect x="112" y="50" width="218" height="11" rx="3" fill="url(#gBs)"/>
+    <text x="0" y="59" class="mono">pi_baseline</text>
+    <text x="338" y="59" class="v-bs">0.753 F1</text>
+  </g>
+
+  <!-- GPT-6 Luna -->
+  <g transform="translate(42, 340)">
+    <text x="0" y="12" class="lbl">OpenAI: gpt-6-luna</text>
+    <text x="148" y="12" class="mono">($0.10/$0.50 · 1M ctx)</text>
+    <rect x="112" y="20" width="277" height="11" rx="3" fill="url(#gPg)"/>
+    <text x="0" y="29" class="mono">pi_picgrep</text>
+    <text x="397" y="29" class="v-pg">0.954 F1</text>
+    <rect x="112" y="35" width="265" height="11" rx="3" fill="url(#gRc)"/>
+    <text x="0" y="44" class="mono">pi_rclip</text>
+    <text x="385" y="44" class="v-rc">0.915 F1</text>
+    <rect x="112" y="50" width="205" height="11" rx="3" fill="url(#gBs)"/>
+    <text x="0" y="59" class="mono">pi_baseline</text>
+    <text x="325" y="59" class="v-bs">0.707 F1</text>
+  </g>
+
+  <!-- Qwen4 35B A3B -->
+  <g transform="translate(42, 426)">
+    <text x="0" y="12" class="lbl">Qwen: qwen4-35b-a3b</text>
+    <text x="160" y="12" class="mono">($0.06/$0.36 · 1M ctx)</text>
+    <rect x="112" y="20" width="269" height="11" rx="3" fill="url(#gPg)"/>
+    <text x="0" y="29" class="mono">pi_picgrep</text>
+    <text x="389" y="29" class="v-pg">0.928 F1</text>
+    <rect x="112" y="35" width="260" height="11" rx="3" fill="url(#gRc)"/>
+    <text x="0" y="44" class="mono">pi_rclip</text>
+    <text x="380" y="44" class="v-rc">0.897 F1</text>
+    <rect x="112" y="50" width="262" height="11" rx="3" fill="url(#gBs)"/>
+    <text x="0" y="59" class="mono">pi_baseline</text>
+    <text x="382" y="59" class="v-bs">0.902 F1</text>
+  </g>
+
+  <!-- RIGHT TOP PANEL: Total Token & Image Burn (card x=572..1096, width=524) -->
+  <rect x="572" y="100" width="524" height="208" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="590" y="128" class="ptitle">2. Total Token Burn &amp; Images Sent to VLM (15 Trials/Arm)</text>
+  <text x="590" y="146" class="sub">Lower is better — picgrep cuts tokens 3.2x and VLM image reads 7.8x</text>
+
+  <!-- Max bar = 200px starting at x=92 (relative to 590 -> bar ends <= 882, leaving 214px for labels!) -->
+  <g transform="translate(590, 170)">
+    <text x="0" y="12" class="mono">pi_picgrep</text>
+    <rect x="92" y="2" width="63" height="14" rx="3" fill="url(#gPg)"/>
+    <text x="163" y="13" class="v-pg">1.61M · 50 imgs · $0.087</text>
+
+    <text x="0" y="46" class="mono">pi_rclip</text>
+    <rect x="92" y="36" width="154" height="14" rx="3" fill="url(#gRc)"/>
+    <text x="254" y="47" class="v-rc">3.93M · 270 imgs · $0.128</text>
+
+    <text x="0" y="80" class="mono">pi_baseline</text>
+    <rect x="92" y="70" width="200" height="14" rx="3" fill="url(#gBs)"/>
+    <text x="300" y="81" class="v-bs">5.09M · 390 imgs · $0.154</text>
+
+    <text x="0" y="116" class="sub">Strict exclusion task (A2): picgrep 27K tok · 0 imgs vs baseline 717K tok (26.5x fewer)</text>
+  </g>
+
+  <!-- RIGHT BOTTOM PANEL: Avg Wall-Clock Time (card x=572..1096, width=524) -->
+  <rect x="572" y="324" width="524" height="208" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="590" y="352" class="ptitle">3. Avg Time per Task (15 Trials/Arm)</text>
+  <text x="590" y="370" class="sub">Lower is better — picgrep finishes 1.85x faster than baseline, 1.47x faster than rclip</text>
+
+  <!-- Max bar = 200px starting at x=92 (relative to 590 -> bar ends <= 882, leaving 214px for labels!) -->
+  <g transform="translate(590, 394)">
+    <text x="0" y="12" class="mono">pi_picgrep</text>
+    <rect x="92" y="2" width="108" height="14" rx="3" fill="url(#gPg)"/>
+    <text x="208" y="13" class="v-pg">45.2 s · 1.85x faster</text>
+
+    <text x="0" y="46" class="mono">pi_rclip</text>
+    <rect x="92" y="36" width="159" height="14" rx="3" fill="url(#gRc)"/>
+    <text x="259" y="47" class="v-rc">66.5 s · 1.26x faster</text>
+
+    <text x="0" y="80" class="mono">pi_baseline</text>
+    <rect x="92" y="70" width="200" height="14" rx="3" fill="url(#gBs)"/>
+    <text x="300" y="81" class="v-bs">83.6 s</text>
+
+    <text x="0" y="108" class="sub">Per model (picgrep / rclip / baseline): GPT-6 Luna 42.5 / 72.7 / 89.8s</text>
+    <text x="0" y="124" class="sub">Qwen4 40.1 / 74.1 / 81.9s · Haiku 5.5 53.1 / 52.8 / 79.0s (tie with rclip)</text>
+  </g>
+</svg>

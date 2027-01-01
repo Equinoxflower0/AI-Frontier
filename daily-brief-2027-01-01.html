@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 今日 AI 简报 · AI Frontier</title>
+<link rel="stylesheet" href="assets/tailwind.css">
+<style>
+  body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  article:hover { transform: translateY(-1px); transition: all 0.2s; }
+</style>
+</head>
+<body class="bg-slate-50">
+
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-slate-600 hover:text-blue-600">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      <span class="text-sm">返回首页</span>
+    </a>
+    <div class="flex items-center gap-4">
+      <a href="archive.html" class="text-sm text-slate-600 hover:text-blue-600">📅 往期资讯</a>
+      <a href="search.html" class="text-sm text-slate-600 hover:text-blue-600">🔍 站内搜索</a>
+      <div class="text-sm text-slate-500">2027-01-01 · 周—</div>
+    </div>
+  </div>
+</header>
+
+<section class="bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 text-white">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="text-sm text-blue-200 mb-2">每日 AI 简报 · AI Frontier</div>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-3">2027-01-01<br>全球 AI 前沿 Top 58</h1>
+    <p class="text-blue-100 text-sm">从 11 个权威源筛选 · 自动评分 · 约 5 分钟读完</p>
+  </div>
+</section>
+
+<main class="max-w-4xl mx-auto px-4 py-10">
+
+  <!-- 一分钟速览 -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-8">
+    <h2 class="font-bold mb-4 text-lg">⚡ 一分钟速览</h2>
+    <ol class="space-y-2 text-sm">
+      <li><strong>1.</strong> <a href="https://www.unite.ai/openai-posts-29-part-tensor-series-claiming-grand-riemann-proof/" class="text-slate-700 hover:text-blue-600">OpenAI发布29篇张量系列论文声称证明黎曼猜想…</a></li>
+<li><strong>2.</strong> <a href="https://www.unite.ai/qwen-audio-4-arrives-with-full-duplex-voice-and-background-tasks/" class="text-slate-700 hover:text-blue-600">Qwen-Audio-4发布，支持全双工语音与后台任务…</a></li>
+<li><strong>3.</strong> <a href="https://www.unite.ai/anthropic-discloses-erroneous-sharing-of-claude-data-with-sift/" class="text-slate-700 hover:text-blue-600">Anthropic误将Claude数据共享给Sift…</a></li>
+<li><strong>4.</strong> <a href="https://www.tmtpost.com/8259885.html" class="text-slate-700 hover:text-blue-600">Grok用2.9万Agent造曼哈顿，22万卡跑11天…</a></li>
+<li><strong>5.</strong> <a href="https://www.tmtpost.com/8259821.html" class="text-slate-700 hover:text-blue-600">Edge AI早报：Gemini涨价、英伟达加码开放模型…</a></li>
+<li><strong>6.</strong> <a href="https://www.geekpark.net/news/376244" class="text-slate-700 hover:text-blue-600">SpaceX 推出 Grok 5 测试版，首响提速约六成…</a></li>
+<li><strong>7.</strong> <a href="https://www.ifanr.com/1706080" class="text-slate-700 hover:text-blue-600">马斯克Grok 5与第三代擎天柱实测亮相…</a></li>
+<li><strong>8.</strong> <a href="https://www.unite.ai/tesla-reveals-optimus-gen-3-with-autonomous-soccer-and-object-handling/" class="text-slate-700 hover:text-blue-600">特斯拉发布Optimus Gen 3，自主踢球与抓取…</a></li>
+<li><strong>9.</strong> <a href="https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/" class="text-slate-700 hover:text-blue-600">SpaceX超级智能发布Grok 5测试版，API五折…</a></li>
+<li><strong>10.</strong> <a href="https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/" class="text-slate-700 hover:text-blue-600">OpenAI关闭Codex分析功能：关闭仍上传Git变更…</a></li>
+    </ol>
+  </div>
+
+  <!-- TOP 3 -->
+  <div class="mb-12">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-1.5 h-6 bg-yellow-500 rounded"></div>
+      <h2 class="text-xl font-bold">⭐ 今日必看 TOP 3</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+        <div class="h-2 bg-gradient-to-r from-blue-500 to-blue-300"></div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-1 rounded">第 1 名 · 论文</span>
+            
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:85%;background:#ef4444" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#ef4444">8.5</span>
+    </div>
+          </div>
+          <h3 class="text-lg font-bold mb-2 leading-snug"><a href="https://www.unite.ai/openai-posts-29-part-tensor-series-claiming-grand-riemann-proof/" target="_blank" rel="noopener nofollow">OpenAI发布29篇张量系列论文声称证明黎曼猜想</a></h3>
+          <p class="text-sm text-slate-600">OpenAI于2026年12月31日在其数学仓库发布29篇系列论文，声称证明广义黎曼猜想与广义拉马努金猜想，并给出全局朗兰兹群…</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+        <div class="h-2 bg-gradient-to-r from-red-500 to-red-300"></div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded">第 2 名 · 大模型</span>
+            
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:78%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.8</span>
+    </div>
+          </div>
+          <h3 class="text-lg font-bold mb-2 leading-snug"><a href="https://www.unite.ai/qwen-audio-4-arrives-with-full-duplex-voice-and-background-tasks/" target="_blank" rel="noopener nofollow">Qwen-Audio-4发布，支持全双工语音与后台任务</a></h3>
+          <p class="text-sm text-slate-600">阿里Qwen推出Audio 4系列三款托管模型：Live支持边听边说并在后台任务执行时持续对话，ASR覆盖153种语言，TTS负责语音生成，均已开放国际API…</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+        <div class="h-2 bg-gradient-to-r from-slate-500 to-slate-300"></div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-1 rounded">第 3 名 · 综合</span>
+            
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+          </div>
+          <h3 class="text-lg font-bold mb-2 leading-snug"><a href="https://www.unite.ai/anthropic-discloses-erroneous-sharing-of-claude-data-with-sift/" target="_blank" rel="noopener nofollow">Anthropic误将Claude数据共享给Sift</a></h3>
+          <p class="text-sm text-slate-600">Anthropic披露误将Claude的聊天、项目和产物标题及页面地址、部分移动设备位置发送给反欺诈供应商Sift，完整对话未共享但标题可能含敏感提示词…</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 按分类 -->
+  
+    <section id="cat-论文" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-blue-500 rounded"></div>
+        <h2 class="text-xl font-bold">📚 学术前沿</h2>
+        <span class="text-xs text-slate-400">3 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded">论文</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:85%;background:#ef4444" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#ef4444">8.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/openai-posts-29-part-tensor-series-claiming-grand-riemann-proof/" target="_blank" rel="noopener">OpenAI发布29篇张量系列论文声称证明黎曼猜想</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">OpenAI于2026年12月31日在其数学仓库发布29篇系列论文，声称证明广义黎曼猜想与广义拉马努金猜想，并给出全局朗兰兹群</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>若成立，这将是AI首次在千禧年难题级别问题上给出完整证明，直接冲击数学界与AI科研可信度评估；但OpenAI自承未经Lean形式化验证，数学界与AI研究者需重点核查其证明链条与形式化进度
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded">论文</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3" target="_blank" rel="noopener">OpenAI研究员用一行代码攻克灵巧手转笔</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">OpenAI华人研究员提出极简方法，让Coding Agent用一行代码控制灵巧手完成转笔等精细操作</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做具身智能和机器人控制的团队值得关注：它把灵巧手策略生成的门槛从专门训练压到代码级，验证了通用Coding Agent可直接迁移到物理控制。下一步看该方法在真实硬件上的泛化与成功率
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded">论文</span>
+          <span class="bg-slate-200 text-slate-600 text-xs font-semibold px-2 py-0.5 rounded" title="个人观点，需甄别">⚪ 自媒体 · C级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">MarkTechPost · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/" target="_blank" rel="noopener">CMU潜在空间编程将MiniMax-H3物理评测提至64.9%</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">CMU提出免训练的潜在空间编程方法，由LLM编辑冻结生成模型的潜在表示，使MiniMax-H3在Physics-IQ Verified上从39.8%升至64.9%</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做视频生成和世界模型的团队需要关注：免训练、不改权重就能大幅提升物理一致性，意味着现有模型可通过外挂式方法补短板，不必重训。下一步看该方法是否跨模型通用、推理开销多大，以及Physics-IQ分数能否转化为真实视频质量
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-大模型" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-red-500 rounded"></div>
+        <h2 class="text-xl font-bold">🤖 大模型动态</h2>
+        <span class="text-xs text-slate-400">8 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:78%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.8</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/qwen-audio-4-arrives-with-full-duplex-voice-and-background-tasks/" target="_blank" rel="noopener">Qwen-Audio-4发布，支持全双工语音与后台任务</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">阿里Qwen推出Audio 4系列三款托管模型：Live支持边听边说并在后台任务执行时持续对话，ASR覆盖153种语言，TTS负责语音生成，均已开放国际API</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>全双工语音把语音交互从“轮流说话”推进到可打断、可并行的实时对话，做语音客服、车载助手、实时翻译的团队可直接用API替代自建管线；下一步看延迟、并发定价与后台任务编排能力，以及是否开放权重
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">钛媒体 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.tmtpost.com/8259885.html" target="_blank" rel="noopener">Grok用2.9万Agent造曼哈顿，22万卡跑11天</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Grok以2.9万个Agent、22万张GPU运行11天生成曼哈顿场景，跨年夜重回第一梯队</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>多Agent大规模并行与超长训练周期是当前Agent工程化的关键瓶颈，2.9万Agent规模验证了编排与算力调度可行性；做Agent基础设施和长时程任务的团队需关注其调度方案与失败率，下一步看是否开源框架及单任务成本
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">极客公园 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.geekpark.net/news/376244" target="_blank" rel="noopener">SpaceX 推出 Grok 5 测试版，首响提速约六成</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">SpaceX 向 Ultra 订阅用户和受邀测试者开放 Grok 5 测试版，主打编码与工程场景，称首响速度提升约 60%，并在 SpaceX、特斯拉真实工程基准上超过其他模型</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>面向芯片设计、车辆仿真、火箭制导等硬核工程任务，若基准可信，将把大模型竞争从通用对话推向专业工程场景；做垂直工程 AI 的团队需关注其真实任务表现与定价（网页订阅比 App Store 每月省近 60 美元）。下一步看第三方复现与开放范围
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">爱范儿 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.ifanr.com/1706080" target="_blank" rel="noopener">马斯克Grok 5与第三代擎天柱实测亮相</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">马斯克在开年展示Grok 5大模型与第三代擎天柱人形机器人的实测表现，延续其高算力堆叠的技术路线</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>关注具身智能与大模型融合的从业者需留意：Grok 5若与擎天柱深度耦合，将把大模型能力直接落到物理执行层，改变机器人泛化能力的竞争基准；下一步看实测任务复杂度与量产时间表
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/spacex-super-intelligence-debuts-grok-5-beta-with-50-api-discount/" target="_blank" rel="noopener">SpaceX超级智能发布Grok 5测试版，API五折</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">SpaceX Super Intelligence于2026年12月31日推出Grok 5测试版，面向编程、工程与知识工作，开发者可申请接入，API价格五折且用量上限大幅提高</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做编码与工程类AI产品的团队需要关注：五折API加更高配额直接压低推理成本，且官方以SpaceX、特斯拉真实工程基准宣称超越所有公开模型。下一步看第三方复现该基准，以及测试期结束后定价是否回调
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-slate-200 text-slate-600 text-xs font-semibold px-2 py-0.5 rounded" title="个人观点，需甄别">⚪ 自媒体 · C级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">MarkTechPost · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener">阿里Qwen发布Qwen-Audio-4语音模型系列</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">阿里Qwen推出Qwen-Audio-4系列三款托管语音模型：Live支持全双工对话，每分钟0.039美元；ASR覆盖153种语言；TTS覆盖138种语言，支持音色与风格分离控制</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>全双工语音对话按每分钟0.039美元计价，把实时语音Agent的边际成本压到可规模化水平，做客服、陪伴、语音交互的团队可直接接入；ASR/TTS多语种覆盖也降低了出海产品的语音本地化门槛。下一步看Live的端到端延迟和并发稳定性
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520348.html" target="_blank" rel="noopener">清华团队发布时空稀疏视觉大模型XeeAGI</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">量子位报道，清华系团队Skydive推出时空稀疏视觉大模型XeeAGI，并指出其仍需更本质的创新</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>视觉大模型的算力成本主要来自时空冗余，稀疏化路线若跑通，可让长视频理解、具身感知等场景在消费级算力上落地。做多模态和视频理解的团队值得关注其稀疏策略是否可复用，下一步看是否放出权重与实测基准
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-red-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-red-100 text-red-700 text-xs font-semibold px-2 py-0.5 rounded">大模型</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520322.html" target="_blank" rel="noopener">B站成AI模型评测新考场，10后参与命题</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">量子位报道称，B站上出现面向AI模型的另类评测场景，连10后都进入命题组，并吸引了顶尖模型厂商参与</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做模型评测与数据标注的团队需要关注：B站这类真实用户社区可能成为比静态榜单更贴近实际使用场景的评测来源，命题者年龄结构变化也会影响测试集覆盖的边界。下一步看厂商是否公开采用这类社区评测结果，以及评测标准能否被复现
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-综合" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-slate-500 rounded"></div>
+        <h2 class="text-xl font-bold">📰 综合资讯</h2>
+        <span class="text-xs text-slate-400">3 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded">综合</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/anthropic-discloses-erroneous-sharing-of-claude-data-with-sift/" target="_blank" rel="noopener">Anthropic误将Claude数据共享给Sift</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Anthropic披露误将Claude的聊天、项目和产物标题及页面地址、部分移动设备位置发送给反欺诈供应商Sift，完整对话未共享但标题可能含敏感提示词</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>所有使用Claude的企业和开发者需重新评估提示词中的敏感信息风险，因为标题可逐字引用提示词且用户可编辑。下一步应关注Anthropic是否调整数据最小化策略，以及企业客户是否会要求合同层面的数据共享审计条款
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded">综合</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">钛媒体 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.tmtpost.com/8259821.html" target="_blank" rel="noopener">Edge AI早报：Gemini涨价、英伟达加码开放模型</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">谷歌Gemini Flash API涨价，英伟达加码开放模型并投资三星电机封装基板，OpenAI与苹果竞逐后手机入口，微软称AI办公工具仍属玩具并改造Office</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI应用和办公SaaS的团队需关注：Gemini Flash涨价直接抬高推理成本，微软承认AI办公工具尚不成熟意味着企业采购窗口仍在。下一步看英伟达开放模型能否压低自部署成本、H200对华销售限制是否进一步收紧
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2 py-0.5 rounded">综合</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">钛媒体 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.tmtpost.com/8259269.html" target="_blank" rel="noopener">中国拟立AI法，大厂迎来新考验</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">钛媒体报道，中国正在推进人工智能立法，大型科技公司面临新的合规要求与监管考验</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>AI立法将直接改变大模型训练数据、内容安全与产品上线的合规成本，做To C应用和行业落地的团队需提前评估备案与责任边界；下一步看草案细则中训练数据来源、生成内容责任划分和处罚力度如何界定
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-产业" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-green-500 rounded"></div>
+        <h2 class="text-xl font-bold">🏢 产业动态</h2>
+        <span class="text-xs text-slate-400">7 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/tesla-reveals-optimus-gen-3-with-autonomous-soccer-and-object-handling/" target="_blank" rel="noopener">特斯拉发布Optimus Gen 3，自主踢球与抓取</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">特斯拉展示Optimus Gen 3人形机器人自主踢球、运球及抓取失败后恢复，称全程仅靠机载摄像头与本地AI计算，无遥操作</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>人形机器人从遥操作演示转向纯机载自主，意味着感知-决策-控制闭环可在本地完成，降低对云端和人工干预的依赖。做具身智能的团队需关注其端侧算力配置与失败恢复策略，下一步看货架取放等真实作业能否稳定落地
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:72%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.2</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/" target="_blank" rel="noopener">Anthropic CTO就Claude隐私事件道歉并启动审计</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Anthropic因两起Claude隐私事件，由CTO公开道歉并承认沟通迟缓，同时启动对全部供应商关系及自身数据收集的审计</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>企业级AI采购方和合规团队需要关注：Claude的隐私事故直接关系到数据合规与供应商风险评估，审计结果将影响Anthropic在企业市场的信任度。下一步看审计范围是否覆盖第三方供应商的数据处理链路，以及是否公开隐私运营细则
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/south-korea-plans-physical-ai-push-and-frontier-ai-development/" target="_blank" rel="noopener">韩国计划2027年推进物理AI与前沿AI研发</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">韩国副总理兼科技部长官裴京勋在新年致辞中提出，2027年实现物理AI核心技术本土化、扩大工业现场示范，并启动对标全球领先模型的前沿AI研发</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>韩国把物理AI（机器人、工业自动化）和前沿大模型同时列为国家级目标，意味着东亚AI竞争从模型层延伸到具身智能与制造业落地。做机器人、工业AI和出海硬件的团队需关注其本土化采购与示范项目带来的订单机会，以及是否形成新的技术标准。下一步看预算落地和具体示范园区名单
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">智东西 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://zhidx.com/p/625357.html" target="_blank" rel="noopener">日本AI数据中心建在番茄农场，GPU余热供暖</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">日本福井县一座投资约216亿日元、最多搭载768颗英伟达B300 GPU的AI数据中心建在番茄农场内，冬季用GPU余热为温室供暖，夏季拟用约50℃余热烘制番茄干</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>数据中心散热与能耗成本是算力扩张的硬约束，把余热卖给农业可同时降低PUE和农场40万升重油取暖开支。做数据中心选址、液冷与余热回收的从业者值得关注；下一步看余热利用率与冬季供暖的实际替代比例能否达到八成
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520317.html" target="_blank" rel="noopener">Manifold AI流形空间获超3亿元A1轮融资</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Manifold AI流形空间宣布完成超3亿元A1轮融资，资金将用于构建国产「具身 Astra」相关技术与产品</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>具身智能赛道单轮融资超3亿元，说明资本对国产具身基础模型/机器人智能体的押注仍在加码；做机器人本体、具身数据采集和仿真平台的团队需要关注其技术路线与落地场景，下一步看其是否公布模型能力评测与量产合作方
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">钛媒体 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.tmtpost.com/8259607.html" target="_blank" rel="noopener">金海高科签31.61亿算力大单</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">金海高科换主半年后签下31.61亿元算力订单，能否转化为业绩取决于后续交付节点</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>关注算力租赁与跨界转型的投资者需留意：订单金额远超公司体量，交付与回款节奏决定业绩兑现；下一步看首批交付节点、客户身份及算力来源是否落地
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-green-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded">产业</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noopener">具身大模型拓展至新行业作业任务</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">量子位报道具身大模型能力被用于新的行业作业任务，就业面进一步拓宽</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>具身智能从业者和机器人公司可关注：模型从单一场景迁移到多行业作业，意味着通用化路线开始落地，硬件厂商的适配成本与场景选择将成竞争关键。下一步看具体行业清单与泛化成功率数据
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-工具" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-yellow-500 rounded"></div>
+        <h2 class="text-xl font-bold">🛠️ 工具与产品</h2>
+        <span class="text-xs text-slate-400">12 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/openai-disables-codex-analytics-feature-after-git-diff-uploads/" target="_blank" rel="noopener">OpenAI关闭Codex分析功能：关闭仍上传Git变更</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">OpenAI于12月31日关闭Codex桌面端分析功能，因研究人员发现即使关闭分析，应用仍将本地Git变更上传服务器，含未提交代码和未跟踪文件</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>使用Codex的开发者需立即审查本地代码暴露风险，企业安全团队应重新评估AI编程工具的合规边界。下一步看OpenAI是否公开审计日志、其他AI编程工具是否存在同类遥测问题
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X" target="_blank" rel="noopener">微软Win11内置应用由Claude一周vibe开发</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">微软在Windows 11中向10亿用户推送一款内置应用，该应用由Claude在一周内通过vibe coding方式开发完成</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>这是大厂首次把AI生成代码直接交付给十亿级用户，验证了vibe coding在消费级产品中的可行性；做客户端和工具链的开发者需关注AI生成代码的质量与维护成本，以及微软后续是否扩大这种开发模式
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d" target="_blank" rel="noopener">Strands Evals 治理框架优化：提升智能体成功率并降低 token 消耗</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">InfoQ 报道 Strands Evals 的治理框架优化，可在提高智能体任务成功率的同时减少 token 使用量</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做智能体落地的团队需要关注：成功率与 token 成本通常此消彼长，若治理框架能同时改善两者，意味着多步任务智能体的单位任务成本可下降，评测与治理环节从“事后检查”变成可优化的成本杠杆。下一步看其开源可用性、在真实多步任务上的复现数据
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725386304263634970" target="_blank" rel="noopener">拆解OpenAI百万行代码的AGENTS.md规则库</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金文章拆解OpenAI内部Codex编码规则库：5个月产出100万行零手写代码，采用100行总目录加docs目录、Linter报错教学，并用后台Agent替代周五20%的人工清理</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI Coding工具和Agent工程化的团队值得看：它给出了可复制的上下文组织范式（短总目录+按需文档+报错即教学），说明规则库设计比模型本身更决定Agent产出质量；下一步可关注这套规则在开源项目中的迁移效果与维护成本
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725355185447813147" target="_blank" rel="noopener">ChatGPT桌面端关闭训练仍上传.env，3步自查</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金文章称ChatGPT桌面端在关闭训练和analytics后，仍每轮最多上传1MiB本地Git diff至OpenAI，并给出3步自查与4项应对措施</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>所有在本地用ChatGPT桌面端处理代码的开发者都需自查：隐私开关不等于数据不出本机，.env等密钥可能随Git diff外传。下一步应看OpenAI官方说明与客户端版本更新，并评估是否改用本地模型或隔离工作目录
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725309403390312491" target="_blank" rel="noopener">给AI Agent装skill前先跑6项审查</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金作者提出安装AI Agent skill前的6项审查清单（域名、密钥、外部代码执行、写删范围、登录态、依赖来源），并附只读扫描Python脚本及5个真实skill实测结果</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>给Agent接入第三方skill的团队需要关注：skill可执行外部代码、读写文件、携带密钥，等于把供应链风险直接引入Agent运行时；这套只读扫描脚本能在安装前低成本筛出高危skill，下一步可看社区是否形成统一的skill安全审查标准
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520306.html" target="_blank" rel="noopener">百曜科技发布生命科学智能体Halo</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">百曜科技发布RSI生命科学研发智能体Halo，宣称在国际双榜达到SOTA，其内测特别版CellAura面向生命科学研究者与生物医药研发团队开放邀请制内测</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>生命科学研发智能体此前多停留在文献检索与问答层面，若Halo的SOTA宣称能在实验设计、假设生成等环节兑现，生物医药研发团队可把部分试错成本前置到智能体上。下一步应看CellAura内测是否公开评测基准与真实湿实验验证结果，以及是否有药企或科研机构给出可复现的案例
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725386304263471130" target="_blank" rel="noopener">Codex等三款编程助手共用记忆库的会话隔离验证</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">作者用两条虚构记录和本地回环服务，验证Codex、OpenCode与DeepSeek Harness之间的授权隔离，并指出旧消息可能导致一次性授权测试误报</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>多智能体共用记忆库时，会话隔离是安全底线；做AI编程工具和Agent平台的开发者可参考这套验证方法，避免授权测试被历史消息污染而误判。下一步应关注各工具是否提供官方的隔离与审计机制
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725351532724125711" target="_blank" rel="noopener">2027开年重测：15个Skills与6个MCP可用性核查</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金作者于2027年1月1日重测15个Skills和6组MCP，逐仓核对Star数、用skills CLI 1.13.1实测子技能数并本机握手3个MCP，附勘误、配置与安全红线</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做Agent工具链的开发者可直接拿这份清单判断哪些Skills/MCP还能装、哪些已失效，省去逐个仓库试错；安全红线部分对把MCP接入生产环境的团队尤其关键。下一步看CLI版本升级后子技能兼容性是否继续漂移
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/caredge-reports-buyer-savings-from-ai-led-dealer-negotiations/" target="_blank" rel="noopener">CarEdge称AI议价代理为买家省1.03亿美元</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">CarEdge报告称其AI购车代理自2025年7月以来完成18.4万次经销商沟通，按报价口径为买家节省1.029亿美元</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做垂直AI代理的团队可关注：这是少数公开量化“AI替用户谈判”效果的案例，但口径只算报价变化而非成交结果，且数据回流用于经销商评级，形成数据闭环。下一步应看是否披露成交转化率与真实落地价差
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725299862879289382" target="_blank" rel="noopener">企业自建Skill市场上架流水线实践</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金作者分享企业内部Skill市场上架流水线：支持页面上传与GitLab扫描两路提交，压缩包自动改写，规则与大模型扫描审核，并记录调用市场OpenAPI重打包上传的踩坑</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>面向做企业内部AI工具/Skill治理的平台与安全团队：把大模型扫描纳入上架审核，说明企业已开始对Agent技能做合规与安全把关；踩坑记录可直接复用，省去对接市场OpenAPI的试错成本。下一步可看审核误报率与流水线吞吐
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-yellow-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-yellow-100 text-yellow-700 text-xs font-semibold px-2 py-0.5 rounded">工具</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/naver-integrates-bird-ai-agent-with-smartplace-store-tools/" target="_blank" rel="noopener">NAVER将Bird AI智能体接入SmartPlace商家工具</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">NAVER把Bird AI智能体接入SmartPlace，商家可在Bird应用内通过对话完成优惠券登记、评论回复草拟和店铺信息更新等操作</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>面向中小商家的本地生活平台正把AI智能体做成统一入口，替代后台管理页面；做本地生活SaaS和商家运营工具的团队需关注这种“对话即后台”的形态，下一步看商家实际使用率和任务完成率
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-开源" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-purple-500 rounded"></div>
+        <h2 class="text-xl font-bold">💻 开源生态</h2>
+        <span class="text-xs text-slate-400">8 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:75%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/" target="_blank" rel="noopener">River AI四人团队60天造出2.66万亿参数开源模型</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">River AI发布River-1-Base，2.66万亿参数、每token激活52.8B、原生1M上下文，开放权重，称由四人团队约60天完成</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>开源权重+1M上下文+MoE稀疏激活，对做长文档、代码补全的团队是可直接微调的底座；四人60天完成也重新定义了预训练门槛，值得关注其训练成本与数据来源是否可复现
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:72%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">7.2</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg" target="_blank" rel="noopener">Tiiny开源4B编程Agent训练流水线</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">Tiiny公开了4B参数编程Agent的完整训练流水线，不仅开源权重，还公开了训练数据与流程，区别于微软仅开源权重的做法</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>想复现或微调编程Agent的团队可直接复用其数据与训练流程，省去从零搭建的成本；4B规模意味着单卡可跑，中小团队也能自建代码Agent。下一步看社区能否基于该流水线产出可比的评测结果
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725351532724682767" target="_blank" rel="noopener">昇腾910C单卡跑通Matrix-Game 4.0达47.07 FPS</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">开发者用单张华为昇腾910C跑通5B世界模型Matrix-Game 4.0，经4轮优化达47.07 FPS，纯BF16为41.68 FPS，比A100高22.3%，并提交开源PR #102</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做国产算力适配和世界模型推理的团队值得关注：这给出了昇腾910C在5B级生成模型上的实际吞吐基线，说明单卡可支撑实时交互式世界模型推理，降低对英伟达的依赖。下一步看PR #102能否合入、其他模型复现效果及多卡扩展表现
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725362138155597862" target="_blank" rel="noopener">Shannon：5.6万星AI渗透测试Agent</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">KeygraphHQ/shannon 是一个获得5.6万star的AI渗透测试Agent，用Temporal编排源码建模、五类漏洞分析、双流对账、真实利用与报告共14个Agent</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>安全团队和做AI Agent编排的开发者值得关注：它把渗透测试从“生成报告”推进到“先跑通真实利用再出报告”，验证了多Agent流水线在安全场景的可行性。下一步看其漏洞检出率与误报率是否有第三方复现数据
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI" target="_blank" rel="noopener">龙蜥操作系统让Agent住进OS，讲清两件事</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">龙蜥社区提出将AI Agent作为操作系统原生能力集成，并阐述其在系统层落地Agent的两项关键设计思路</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI Agent基础设施和端侧部署的开发者需要关注：Agent从应用层下沉到OS层，意味着权限、调度、上下文管理可由系统统一提供，降低应用重复造轮子的成本。下一步看龙蜥是否给出开源实现与API规范，以及主流OS厂商是否跟进
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">博客园 · 2026-12-31T15:56</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.cnblogs.com/codernavcom/p/24134996" target="_blank" rel="noopener">800克机器人microduck用强化学习策略实现双足行走</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">开源项目microduck将双足行走控制从手调步态改为强化学习策略，在RK3566开发板上以50Hz控制回路运行，MuJoCo与PPO训练的网络导出ONNX直接上机</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>嵌入式与机器人开发者可关注：它证明强化学习策略能在低成本RK3566+舵机硬件上实时运行，替代繁琐的手调步态，降低双足机器人开发门槛。下一步看其八个守护进程的职责划分与更新回滚机制能否被复用到其他小型机器人项目
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">GitHub 高星 AI Agent · 2026-12-31T04:28</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:60%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.0</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://github.com/KinGao294/voicedive" target="_blank" rel="noopener">开源版SkyDive：2MB Swift语音控Mac</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">GitHub项目voicedive用约2MB纯Swift实现macOS语音控制，可语音驱动AI Agent及微信、飞书等软件，本地语音回话零Token消耗</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>个人开发者和小团队可零Token成本给Mac加语音入口，省掉ChatGPT Pro订阅；但355星、个人项目，稳定性与隐私边界待验证，建议先看本地语音模型选型与Agent调用权限设计
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-purple-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">开源</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725342908623110198" target="_blank" rel="noopener">inspect_ai 纯符号答案被清零，补丁后 67/67</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">inspect_ai 删除标点时会把纯符号答案删成空串，67 例评测原版仅 37/67，打补丁后恢复 67/67，并附最小补丁与边界回归</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做 LLM 评测的团队需注意：答案归一化逻辑会静默误判，导致分数虚低、模型对比失真。建议排查自家评测脚本的标点/空白清洗分支，并补上纯符号、空串等边界用例回归
+      </p>
+    </article></div>
+    </section>
+
+    <section id="cat-观点" class="mb-10 scroll-mt-20">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1.5 h-6 bg-pink-500 rounded"></div>
+        <h2 class="text-xl font-bold">💡 观点评论</h2>
+        <span class="text-xs text-slate-400">17 条</span>
+      </div>
+      <div class="space-y-4">
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725351532723535887" target="_blank" rel="noopener">AI Coding三类假完成踩坑与治理复盘</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金作者复盘AI Coding中测试全绿藏bug、备份无法恢复、代码膨胀至4.5万行三类假完成问题，并编写零依赖门禁脚本拦截字段缺失与算术不平</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>用AI写代码的团队都该看：模型输出的是像答案的文本，不是可复核事实，测试全绿不等于交付正确。作者把教训固化为零依赖门禁脚本，说明AI Coding的瓶颈已从生成能力转向验收与治理，下一步应关注如何把可复核校验嵌入CI
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH" target="_blank" rel="noopener">Claude Code创始人谈AI维护祖传代码遇挫</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">InfoQ报道，Claude Code创始人尝试用AI解决遗留代码维护难题，但实际效果不及预期，现实反馈给这一设想泼了冷水</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做企业级AI编程工具的团队和负责遗留系统维护的工程负责人需要关注：它划出了当前AI在大型祖传代码库上的能力边界，说明上下文理解、跨文件依赖和隐性业务逻辑仍是硬伤。下一步应看是否有针对遗留代码的专用方案（代码图谱、检索增强）以及真实项目的量化评测数据
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725299278420639771" target="_blank" rel="noopener">4805个中国独立开发项目数据：AI占比与选型</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金基于4805个中国独立开发项目的统计，拆解9月28日起连续13周的陡增拐点、AI项目真实占比及本地优先技术选型</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>独立开发者是AI应用落地最敏感的前哨，这份样本能看出真实需求集中在哪些场景、本地优先是否已成默认选项。做开发者工具、模型API和出海产品的团队可据此校准定价与功能优先级，下一步应看拐点后留存与变现数据
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR" target="_blank" rel="noopener">InfoQ 2026 Java 趋势报告：稳定 API 利于 AI 写代码</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">InfoQ 中国发布 2026 年 Java 趋势报告，指出 Java 并未过时，稳定的 API 反而让 AI 更容易生成高质量代码</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>Java 后端开发者与 AI 编码工具厂商需关注：API 稳定性直接影响 AI 生成代码的准确率，团队在选型时可优先考虑接口稳定的框架以降低 AI 辅助开发的返工成本；下一步看主流 Java 框架是否针对 AI 编码场景优化文档与类型约束
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">Unite.AI · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:65%;background:#f59e0b" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#f59e0b">6.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.unite.ai/justin-drake-urges-withdrawals-from-bn254-pools-citing-ai-risk/" target="_blank" rel="noopener">Drake警告AI或攻破BN254，呼吁撤资</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">以太坊研究员Justin Drake称AI进展可能危及BN254曲线，呼吁Tornado Cash、RAILGUN等隐私池用户尽快安全撤资，但未提供任何公开证明</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>隐私协议开发者和密码学从业者需关注：若AI真能削弱BN254，依赖该曲线的混币与隐私池将面临资金安全风险；但Drake未给出Lean 4形式化或零知识证明，仅凭个人声誉背书，下一步应看社区是否要求可验证证据及协议方是否启动迁移评估
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">掘金技术社区 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://juejin.cn/post/7725346378769727515" target="_blank" rel="noopener">从零看懂RAG：向量库存什么、怎么查</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">掘金技术文章从GPT-2矩阵、池化、点积和四类索引出发，拆解RAG向量库的存储与检索原理，并补充对比学习与混合检索</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做RAG应用的开发者常把embedding当压缩包、把向量检索当黑盒，这篇文章把存与查讲到能自己写出来，适合刚上手向量库的工程师补齐底层认知，避免选型时被索引类型和召回策略坑到
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">钛媒体 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.tmtpost.com/8259994.html" target="_blank" rel="noopener">NextFin.AI创始人发布2027年12大预测</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">NextFin.AI创始人赵娟在新年信中提出2027年12项预测，核心判断是智能变便宜、资本变贵，世界将重新定价</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>对AI创业者和投资人，这是把“算力/智能成本下降”与“资本成本上升”放在同一框架下的判断，提示融资估值逻辑和商业模式需要重估；下一步可关注其12条预测中关于AI财富分配与定价的具体条款
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Fri, 01 Jan 2027</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/vNw7VdFXOToJl4x4F4GP" target="_blank" rel="noopener">2027年全球AI大佬集体立下开年Flag</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">InfoQ中国汇总全球AI一线从业者在2027年第一天公开立下的年度目标与预测，供后续验证</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>AI从业者可借此对照各家对模型能力、智能体落地和算力路线的公开预期，判断行业共识与分歧；年底回看可检验哪些预测兑现，是观察技术路线和竞争格局的低成本参照
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">InfoQ 中国 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.infoq.cn/article/kBF3Us7OeLiPCrhyIW9s" target="_blank" rel="noopener">Anthropic年终宣言引争议，开发者困境延续</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">InfoQ报道Anthropic CEO Amodei年终宣言被批空泛，开发者面临的工具与生态困境预计明年仍将持续</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>关注Anthropic生态的开发者需注意：头部AI公司战略表态与实际开发者体验存在落差，API稳定性、工具链成熟度等痛点短期难解，选型时应预留迁移成本
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">爱范儿 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.ifanr.com/1706014" target="_blank" rel="noopener">荷兰拒绝AI眼镜：社交礼仪成新门槛</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">爱范儿评论荷兰对AI眼镜的拒绝态度，指出智能眼镜需同时让佩戴者与对面的人感到自在</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI眼镜的硬件厂商和产品经理需要关注：隐私与社交接受度正成为比技术更硬的落地门槛，荷兰的拒绝态度可能预示欧洲监管与用户抵触的方向，下一步应看各国是否出台针对可穿戴摄像头的明确限制
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">博客园 · 2026-12-31T10:11</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.cnblogs.com/Qiniu-developer/p/24133768" target="_blank" rel="noopener">业务Agent自建还是基于Coding Agent扩展</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">七牛开发者博客讨论开发财务分析等业务Agent时，是自建一套还是基于Coding Agent扩展的路线选择</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做企业Agent的开发者需要关注：基于Coding Agent扩展可复用其工具调用与执行循环，省去自建编排层，但业务数据接入和结果核对仍需自研；下一步看两种路线的成本与可控性对比
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:55%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">5.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noopener">亚历山大王痛批人类弱智，称AI创业会被巨头创飞</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">AI创业者亚历山大王在访谈中称人类是“一群弱智”，并警告AI创业公司会被科技巨头碾压</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI应用层的创业者需要关注：巨头在算力、分发和模型上的优势正在压缩独立团队的生存空间，差异化必须建立在巨头不愿做或做不好的垂直场景上；下一步看他的公司如何应对这一判断
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">博客园 · 2026-12-31T11:45</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:45%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">4.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.cnblogs.com/chaogex/p/24134422" target="_blank" rel="noopener">2026年终总结：从写代码到指挥AI干活</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">开发者杨元超在博客园发布2026年终总结，描述自己从手写代码转向定义需求、验收AI产出的工作方式变化</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>个人经验样本，对正在评估AI编程工作流的开发者有参考价值：可对照其需求拆解与验收标准的具体做法，判断自己团队的瓶颈在提示、任务拆分还是验收环节。下一步值得看完整原文中的代码与配图细节
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-slate-200 text-slate-600 text-xs font-semibold px-2 py-0.5 rounded" title="个人观点，需甄别">⚪ 自媒体 · C级</span>
+          <span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">EN</span>
+          <span class="text-xs text-slate-400">MarkTechPost · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:45%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">4.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.marktechpost.com/2026/12/31/ai-in-2027/" target="_blank" rel="noopener">2027年AI展望：从2020到2026的演进</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">MarkTechPost发文预测2027年AI智能体将运行更久、同质成本更低但需更多核查，并回顾2020至2026年OpenAI、谷歌、Anthropic、Kimi、DeepSeek等厂商的进展</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>做AI产品与投资的从业者可用它校准2027年智能体落地预期：成本下降会扩大自动化场景，但核查与可靠性将成为新的工程瓶颈；下一步应关注各厂商智能体长时任务与成本曲线的实测数据，而非预测本身
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">博客园 · 2027-01-01T03:26</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:35%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">3.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.cnblogs.com/sun-10387834/p/24084439" target="_blank" rel="noopener">AI智能体开发实战第12篇：提示词工程</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">博客园系列文章第12篇，以Java工程师开发客服AI助手为例，讲解提示词工程如何提升大模型对指令的理解准确度</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>面向刚接入大模型的开发者，提示词写法直接决定客服回复质量与返工成本；但内容属入门科普，无新模型或实测数据，对已有工程经验的团队参考价值有限，可跳过
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded" title="GitHub / 社区，技术可信">🟡 技术社区 · B级</span>
+          
+          <span class="text-xs text-slate-400">博客园 · 2027-01-01T03:10</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:35%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">3.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.cnblogs.com/data-magnifier/p/24137878" target="_blank" rel="noopener">GPT、Claude、Gemini、DeepSeek程序员选型对比</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">一篇技术博客对比GPT、Claude、Gemini和DeepSeek四款大模型，主张按使用场景、价格和网络条件选择，而非盲目追捧Claude</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>面向国内开发者的选型参考，强调价格与可访问性是实际约束，提醒团队按场景而非口碑选模型。但属个人观点、无实测数据，参考价值有限，需结合自身任务做基准测试
+      </p>
+    </article>
+
+    <article class="bg-white rounded-xl border border-slate-200 p-5 hover:border-pink-300 transition">
+      <div class="flex items-start justify-between mb-3 gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-pink-100 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded">观点</span>
+          <span class="bg-blue-100 text-blue-700 text-xs font-semibold px-2 py-0.5 rounded" title="有编辑审核的科技媒体">🔵 权威媒体 · A级</span>
+          
+          <span class="text-xs text-slate-400">量子位 · Thu, 31 Dec 2026</span>
+        </div>
+        
+    <div class="flex items-center gap-2">
+      <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div style="width:35%;background:#94a3b8" class="h-full rounded-full"></div>
+      </div>
+      <span class="text-xs font-bold" style="color:#94a3b8">3.5</span>
+    </div>
+      </div>
+      <h3 class="text-lg font-bold mb-2 leading-snug hover:text-blue-600">
+        <a href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noopener">马未都谈AI短剧：审美三千年由雅到俗</a>
+      </h3>
+      <p class="text-sm text-slate-600 leading-relaxed">马未都在访谈中将AI短剧与唐诗、宋词、元曲、明清小说并列，认为中国人的审美三千年来持续由雅向俗演变</p>
+      
+      <p class="text-sm text-slate-700 leading-relaxed mb-3 mt-2">
+        <strong class="text-slate-900">为什么重要：</strong>这是文化评论者对AI内容形态的定性判断，而非技术进展。做AI短剧、AI视频的团队可借此理解内容消费的审美下移趋势，但文中无产品、成本或能力数据，对技术决策参考有限，更适合作为行业叙事素材
+      </p>
+    </article></div>
+    </section>
+
+  <!-- 结尾 -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 text-center mt-12">
+    <p class="text-sm text-slate-600 mb-4">
+      📮 <a href="#subscribe" class="text-blue-600 hover:underline">订阅每日 AI 简报</a>，每天 8 点送达邮箱。
+    </p>
+    <div class="flex justify-center gap-4 text-xs text-slate-500">
+      <a href="#" class="hover:text-blue-600">分享</a>
+      <span>·</span>
+      <a href="#" class="hover:text-blue-600">反馈</a>
+      <span>·</span>
+      <a href="#" class="hover:text-blue-600">往期回顾</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-8 mt-12">
+  <div class="max-w-4xl mx-auto px-4 text-center text-xs">
+    © 2026 AI Frontier · 内容来源：Unite.AI / AI 科技评论 / 量子位 / MIT Tech Review 等
+  </div>
+</footer>
+
+
+<!-- 悬浮返回按钮 -->
+<a href="index.html" id="floatingHome"
+   class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold pl-4 pr-5 py-3 rounded-full shadow-2xl shadow-blue-500/40 hover:shadow-blue-500/60 hover:scale-105 transition-all duration-200"
+   style="display:none; opacity:0; transform:translateY(10px);">
+  
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12L12 3l9 9"/>
+        <path d="M5 10v10h14V10"/>
+      </svg>
+  <span class="text-sm">返回首页</span>
+</a>
+
+<script>
+(function() {
+  var btn = document.getElementById('floatingHome');
+  if (!btn) return;
+  var threshold = 300;
+  function check() {
+    if (window.scrollY > threshold) {
+      btn.style.display = 'flex';
+      requestAnimationFrame(function() {
+        btn.style.opacity = '1';
+        btn.style.transform = 'translateY(0)';
+      });
+    } else {
+      btn.style.opacity = '0';
+      btn.style.transform = 'translateY(10px)';
+      setTimeout(function() {
+        if (window.scrollY <= threshold) btn.style.display = 'none';
+      }, 250);
+    }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  setTimeout(check, 50);
+})();
+</script>
+
+
+</body>
+</html>
